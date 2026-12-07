@@ -1,18 +1,18 @@
 {
-  "updated_at": "2026-12-06T08:39:58Z",
-  "count": 1446,
+  "updated_at": "2026-12-07T09:37:38Z",
+  "count": 1457,
   "topics": [
     {
       "name": "LLM Serving",
-      "count": 603
+      "count": 610
     },
     {
       "name": "KV Cache",
-      "count": 723
+      "count": 729
     },
     {
       "name": "Quantization",
-      "count": 218
+      "count": 220
     },
     {
       "name": "Speculative Decoding",
@@ -20,11 +20,11 @@
     },
     {
       "name": "Sparsity / MoE",
-      "count": 238
+      "count": 241
     },
     {
       "name": "Long Context",
-      "count": 376
+      "count": 379
     },
     {
       "name": "Attention & Kernels",
@@ -32,14 +32,636 @@
     },
     {
       "name": "Efficient Inference",
-      "count": 813
+      "count": 821
     },
     {
       "name": "Training Efficiency",
-      "count": 100
+      "count": 101
     }
   ],
   "papers": [
+    {
+      "id": "2612.07902",
+      "title": "CENT$: Cost-Efficient Token Serving at Scale",
+      "authors": [
+        "Hakbeom Jang",
+        "Inho Song",
+        "Younghun Min",
+        "Junki Park",
+        "Hoshik Kim",
+        "Sam H. Noh",
+        "Jongryool Kim"
+      ],
+      "summary": "KV reuse reduces redundant computation in agentic LLM serving, but shifts the economic burden toward retaining and retrieving large amounts of context. DRAM-backed caches provide fast access at high capacity and power costs, while SSD-backed caches offer economical capacity but incur retrieval and host-side I/O overheads. We present CENTS (Cost-EfficieNt Token serving at Scale), a remote KV caching system that co-designs CXL-hybrid memory hardware and serving software for cost-efficient token serving. Its key insight is to manage limited device DRAM as an explicit staging space whose lifecycle follows prefix retrieval and GPU transfer completion. By coordinating KV placement, device-side staging, and GPUDirect RDMA transfers, CENTS serves a terabyte-scale shared KV pool with a small DRAM footprint. Across the Opus 4.5 and Kimi-K2 coding-agent workloads and LMSYS-Chat-1M, CENTS retains 82.7%, 95.2%, and 75.5% of DRAM-only throughput, respectively. A more detailed comparison on the chat workload shows that CENTS achieves 1.70$\\times$ and 2.04$\\times$ higher throughput than optimized software-managed DRAM-SSD and SSD-backed caching, respectively.",
+      "published": "2026-12-04T18:09:30Z",
+      "updated": "2026-12-04T18:09:30Z",
+      "categories": [
+        "cs.DC"
+      ],
+      "abs_url": "https://arxiv.org/abs/2612.07902v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.07902v1",
+      "comment": "",
+      "journal_ref": "",
+      "topics": [
+        "LLM Serving",
+        "Efficient Inference"
+      ],
+      "primary_topic": "LLM Serving",
+      "quality": {
+        "score": 76,
+        "tier": "B",
+        "label": "较高",
+        "stars": 4,
+        "verdict": "工程价值高，但机制增益仍需更严谨归因",
+        "pros": [
+          "面向KV复用成本瓶颈提出软硬件协同方案，问题重要且现实",
+          "在多类工作负载上给出较完整吞吐对比，显示较强规模化潜力"
+        ],
+        "cons": [
+          "摘要缺少成本模型、尾延迟与功耗拆解，难判断收益是否稳健且可泛化"
+        ],
+        "dimensions": {
+          "novelty": 4,
+          "significance": 4,
+          "rigor": 3,
+          "clarity": 4
+        },
+        "source": "llm",
+        "model": "gpt-5.3-codex"
+      },
+      "title_zh": "",
+      "summary_zh": "",
+      "first_seen": "2026-12-07T09:37:38Z",
+      "last_updated": "2026-12-07T09:37:38Z"
+    },
+    {
+      "id": "2612.07778",
+      "title": "What a KV-Cache Trace Must Preserve for Replay",
+      "authors": [
+        "Zixin Jia",
+        "Chengzhu Zhang",
+        "Siwei Chen",
+        "Qianyi Zhou",
+        "Huixuan Liang"
+      ],
+      "summary": "One parent reference and one fresh-block count per request reconstruct which complete prompt prefixes share KV-cache identity. Given a fixed touch sequence, corresponding initial state and policy inputs, this relation preserves serial replay under label-equivariant transitions. Across six public traces, source and decoded releases agree on aggregate counts and parsed-hole digests in twelve x86 PrefixSim comparisons, each policy covering 1,113,046 requests and 1,293,782,180 complete-block occurrences. In two 20,000-request windows, the chronological layout uses 24.7--26.3% fewer compressed identity bytes on TraceB and 10.4--10.7% fewer on Chutes than an exact sorted trie under matched codecs. The size ordering reverses under zstd on a six-request synthetic fixture. In timestamp LRU replay at 8,192 blocks, widening admission from one to 128 workers raises the served-block hit rate and lowers the offered-block rate on TraceA, Thinking and FreeInference. In a pilot comparing one-token SGLang requests with a short-service simulator, client submission and simulator admission orders differ on FreeInference. On the held-out window, final-page-adjusted aggregate errors stay within 0.36% while per-request agreement is 91.13--92.33%.",
+      "published": "2026-12-04T16:41:29Z",
+      "updated": "2026-12-04T16:41:29Z",
+      "categories": [
+        "cs.DC"
+      ],
+      "abs_url": "https://arxiv.org/abs/2612.07778v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.07778v1",
+      "comment": "",
+      "journal_ref": "",
+      "topics": [
+        "LLM Serving",
+        "KV Cache"
+      ],
+      "primary_topic": "LLM Serving",
+      "quality": {
+        "score": 72,
+        "tier": "B",
+        "label": "较高",
+        "stars": 4,
+        "verdict": "问题切中关键，实证扎实但叙述晦涩",
+        "pros": [
+          "提出KV-Cache轨迹最小保真要素，概念上有新意",
+          "跨多公开trace与大规模请求做了较系统的一致性与回放验证"
+        ],
+        "cons": [
+          "摘要术语与设定过密，核心假设（固定touch序列、label-equivariant转移）适用边界不清",
+          "性能收益对工作负载与压缩器敏感，存在排序反转，泛化价值仍需更强论证"
+        ],
+        "dimensions": {
+          "novelty": 4,
+          "significance": 3,
+          "rigor": 4,
+          "clarity": 2
+        },
+        "source": "llm",
+        "model": "gpt-5.3-codex"
+      },
+      "title_zh": "",
+      "summary_zh": "",
+      "first_seen": "2026-12-07T09:37:38Z",
+      "last_updated": "2026-12-07T09:37:38Z"
+    },
+    {
+      "id": "2612.07748",
+      "title": "Distillation Without Completion: Decoupling On-Policy Distillation from Full Vocabularies and Full Rollouts",
+      "authors": [
+        "Yuyang Zhang",
+        "Yuxin Li"
+      ],
+      "summary": "On-policy distillation (OPD) trains a student language model on its own rollouts with teacher supervision, mitigating train-inference mismatch. Standard OPD evaluates full-vocabulary KL at every token and, inheriting the episode loop of reinforcement learning, waits for every rollout to finish before updating. Yet neither constraint is inherent to OPD: a small set of sampled candidates suffices for teacher supervision, and causal teacher feedback depends only on the current prefix, allowing updates without waiting for completion. We introduce Distillation Without Completion (DWC), which decouples OPD updates from both full vocabularies and full rollouts to improve token training efficiency without degrading quality. On the vocabulary side, DWC computes restricted forward KL over a student-sampled candidate subset, eliminating dense output projections for both teacher and student. On the rollout side, DWC submits fixed-length windows early, trims long tails via stochastic boundary stopping, and reuses recomputed prefixes for cheap extra supervision. Across multi-update windows, lagged synchronization with sync-boundary termination avoids cross-version KV-cache rebuilds. On a single H100, DWC raises supervised token throughput by 29.1% over Full OPD (3,634 vs. 2,814 obs/GPU-s), completes math reasoning distillation 1.61x faster (3.32 vs. 5.36 h), and lifts six-benchmark macro-average accuracy from 53.41% to 55.02%. Code is available at https://github.com/dwe-lab/DWC.",
+      "published": "2026-12-04T16:21:14Z",
+      "updated": "2026-12-04T16:21:14Z",
+      "categories": [
+        "cs.LG"
+      ],
+      "abs_url": "https://arxiv.org/abs/2612.07748v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.07748v1",
+      "comment": "24 pages, 9 figures, 9 tables. Code: https://github.com/dwe-lab/DWC",
+      "journal_ref": "",
+      "topics": [
+        "KV Cache",
+        "Efficient Inference"
+      ],
+      "primary_topic": "KV Cache",
+      "quality": {
+        "score": 78,
+        "tier": "B",
+        "label": "较高",
+        "stars": 4,
+        "verdict": "思路实用且有增益，但严谨性仍待更强验证。",
+        "pros": [
+          "抓住OPD两大低效瓶颈并提出解耦方案，工程与算法结合紧密",
+          "在单卡H100上给出吞吐、训练时长与多基准精度的同步提升，应用价值明确"
+        ],
+        "cons": [
+          "摘要对关键消融与稳定性边界（候选集大小、窗口策略、同步滞后）论证不足，泛化与可复现风险仍存在"
+        ],
+        "dimensions": {
+          "novelty": 4,
+          "significance": 4,
+          "rigor": 3,
+          "clarity": 4
+        },
+        "source": "llm",
+        "model": "gpt-5.3-codex"
+      },
+      "title_zh": "",
+      "summary_zh": "",
+      "first_seen": "2026-12-07T09:37:38Z",
+      "last_updated": "2026-12-07T09:37:38Z"
+    },
+    {
+      "id": "2612.07680",
+      "title": "Rider: Effective Acceleration of Rollback-Capable Diffusion Language Models",
+      "authors": [
+        "Xuning He",
+        "Qingyuan Shi",
+        "Binghuan Wang",
+        "Yu Wu",
+        "Xue Jiang",
+        "Yihong Dong"
+      ],
+      "summary": "Rollback-capable diffusion language models (DLMs) can retract and correct erroneous tokens. However, rolling back a single token can change hidden states at other positions. These changes make existing key-value (KV) caches difficult to reuse directly. Local corrections thus require full-sequence recomputation, substantially increasing inference costs. Efficient KV caching that supports rollback is therefore key to faster decoding at lower cost. In this paper, we propose Rider, a Rollback-aware Inference method for Diffusion with Efficient Revision. Rider identifies positions with consistent predictions across consecutive recomputations. It then caches and reuses their KV states and outputs. To keep these cached positions revisable, Rider periodically recomputes them. It also restores local computation after token changes or rollback. Because small confidence fluctuations can trigger frequent, ineffective rollbacks, we roll back only candidates whose maximum prediction probability drops by more than a threshold. Together, these mechanisms preserve revision capability while reducing both per-iteration computation and the extra iterations introduced by rollback. Across multiple models and benchmarks, Rider achieves up to a 7.50x speedup over native decoding with 73.31 percent fewer decoding steps and improves task scores over a SOTA baseline by up to 14.23 percentage points. Speedup over native decoding reaches 7.72x with long prompts, and stricter late-stage filtering cuts remaining steps by 39.1 percent. These results establish Rider as a highly efficient decoder that provides a new paradigm for accelerating rollback-capable DLMs.",
+      "published": "2026-12-04T15:44:26Z",
+      "updated": "2026-12-04T15:44:26Z",
+      "categories": [
+        "cs.SE",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "abs_url": "https://arxiv.org/abs/2612.07680v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.07680v1",
+      "comment": "29 pages, 9 figures",
+      "journal_ref": "",
+      "topics": [
+        "Efficient Inference"
+      ],
+      "primary_topic": "Efficient Inference",
+      "quality": {
+        "score": 78,
+        "tier": "B",
+        "label": "较高",
+        "stars": 4,
+        "verdict": "问题切中痛点，效果亮眼但证据仍需更扎实。",
+        "pros": [
+          "聚焦回滚型DLM缓存复用难题，方法设计有针对性与系统性。",
+          "同时报告大幅推理加速与精度提升，长上下文场景收益突出。"
+        ],
+        "cons": [
+          "摘要对开销分解、稳定性边界与公平对比细节不足，7.5x收益的可复现性与泛化性仍有风险。"
+        ],
+        "dimensions": {
+          "novelty": 4,
+          "significance": 4,
+          "rigor": 3,
+          "clarity": 4
+        },
+        "source": "llm",
+        "model": "gpt-5.3-codex"
+      },
+      "title_zh": "",
+      "summary_zh": "",
+      "first_seen": "2026-12-07T09:37:38Z",
+      "last_updated": "2026-12-07T09:37:38Z"
+    },
+    {
+      "id": "2612.07603",
+      "title": "Run Exact, Rest Compressed: Slot-Efficient Recurrent State Caching for Hybrid LLM Serving",
+      "authors": [
+        "Runguo Li",
+        "Dezhen Lu",
+        "Lingxiang Gao"
+      ],
+      "summary": "Hybrid language models replace most attention layers with linear-attention or state-space layers that carry a fixed-size recurrent state. In serving, this state is the scarce resource: prefix caching needs copies of it, and engines either reserve several full-precision state slots per request, which caps concurrency while memory sits idle, or compress the running state, which costs up to 11 points of reasoning accuracy. We show that this dilemma comes from giving one precision to two different uses of the state. A running state is rewritten at every token, so its rounding errors accumulate in proportion to a head's memory length; a resting state, held as a snapshot or a cached prefix, is rounded once, and we prove that the recurrence contracts this error and bounds it per output channel when the state is quantized along its value axis. StateTier therefore runs exact and rests compressed: each request owns a single fp32 running state, every resting copy is an int8 checkpoint allocated on demand, and one elastic memory pool is shared by running states, checkpoints and the KV cache. On production hybrid models from two architecture families, StateTier preserves fp32 accuracy and delivers up to 2.2x the serving throughput of the best exact configuration of SGLang, with no calibration data and no memory split to tune.",
+      "published": "2026-12-04T14:57:40Z",
+      "updated": "2026-12-04T14:57:40Z",
+      "categories": [
+        "cs.LG",
+        "cs.CL",
+        "cs.DC"
+      ],
+      "abs_url": "https://arxiv.org/abs/2612.07603v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.07603v1",
+      "comment": "15 pages, 7 figures, 5 tables (ICML 2027 allows arXiv preprints during review but the work must not be advertised as an ICML submission: do not mention ICML here or in the PDF until decisions are out.) Runguo Li is the corresponding author",
+      "journal_ref": "",
+      "topics": [
+        "LLM Serving",
+        "KV Cache",
+        "Quantization",
+        "Efficient Inference"
+      ],
+      "primary_topic": "LLM Serving",
+      "quality": {
+        "score": 79,
+        "tier": "B",
+        "label": "较高",
+        "stars": 4,
+        "verdict": "问题定义精准，方案务实且有潜力。",
+        "pros": [
+          "抓住混合模型服务中“运行态/静态副本”精度耦合的核心瓶颈，并提出清晰解耦思路",
+          "宣称在无校准数据、免内存切分调参下保持精度并显著提吞吐，工程价值较高"
+        ],
+        "cons": [
+          "摘要未交代证明假设边界与实验覆盖度，2.2x增益及“零精度损失”的普适性仍需谨慎"
+        ],
+        "dimensions": {
+          "novelty": 4,
+          "significance": 4,
+          "rigor": 3,
+          "clarity": 4
+        },
+        "source": "llm",
+        "model": "gpt-5.3-codex"
+      },
+      "title_zh": "",
+      "summary_zh": "混合语言模型用带有固定大小循环状态的线性注意力或状态空间层替换了大多数注意力层。在服务中，这种状态是稀缺资源：前缀缓存需要它的副本，引擎要么为每个请求保留几个全精度状态槽，这会限制内存空闲时的并发性，要么压缩运行状态，这会导致推理精度损失高达 11 点。我们表明，这种困境来自于对国家的两种不同用途给予一种精度。每个令牌都会重写运行状态，因此其舍入误差与头的内存长度成比例地累积；作为快照或缓存前缀保存的静止状态会舍入一次，并且我们证明，当状态沿其值轴量化时，循环会缩小此误差并将其限制在每个输出通道上。因此，StateTier 运行精确，休息时压缩：每个请求拥有一个 fp32 运行状态，每个休息副本都是按需分配的 int8 检查点，并且一个弹性内存池由运行状态、检查点和 KV 缓存共享。在来自两个架构系列的生产混合模型上，StateTier 保留了 fp32 精度，并提供了 SGLang 最佳精确配置的服务吞吐量的 2.2 倍，无需校准数据，也无需调整内存分割。",
+      "first_seen": "2026-12-07T09:37:38Z",
+      "last_updated": "2026-12-07T09:37:38Z"
+    },
+    {
+      "id": "2612.07395",
+      "title": "MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale",
+      "authors": [
+        "Xunhao Lai",
+        "Vito Zhang",
+        "Yufeng Yang",
+        "Weiqi Xu",
+        "Xiaoyu He",
+        "Xiaolong Li",
+        "Yanxi Wu",
+        "Haichao Zhu",
+        "Qingliang Zhang",
+        "Da Chen",
+        "Zihang Ma",
+        "Xingyi Han",
+        "Yulong Ao",
+        "Songquan Zhu",
+        "Jinkai Hu",
+        "Zhaowu Pan",
+        "Zekun Li",
+        "Jiayao Li",
+        "Ziyao Ren",
+        "Simin Xiong",
+        "Jingkai Zhou",
+        "Haohai Sun",
+        "Pengyu Zhao"
+      ],
+      "summary": "Sparse attention bounds the number of tokens each query attends to, yet reducing theoretical FLOPs does not automatically translate into end-to-end speedups. On modern GPUs, realized efficiency is governed by matrix-units arithmetic intensity, special-function hardware throughput, and the orchestration of computation, communication, and memory access. We present MiniMax Sparse Attention 2 (MSA2), which is co-designed with these hardware constraints. The Main Branch introduces a shared-KV MQA with expanded query heads and larger head dimensions, which elevates arithmetic intensity, amortizes softmax exponential costs, and enables fine-grained block selection. The Index Branch scores blocks by a simple maximum over multi-head logits using only low-precision matrix multiplications and max reductions, and compresses its keys with a learned softmax pooling. A 2-layer lookahead further feeds each indexer from earlier hidden states, moving index scoring and KV loading off the critical path and enabling full KV-cache offloading during decoding. On the systems side, we develop highly efficient kernels for sparse attention, Top-k selection, and the KL loss that achieve high hardware utilization. For training, our context-parallel system, MagiSparse, balances causal workloads and overlaps mask-aware, hierarchical KV communication with computation at low compute-unit cost. Deployed in every attention layer of MiniMax-M4, MSA2 reduces the per-token, per-layer KV cache by 4 times over MiniMax-M3 and achieves 4.48 times and 8.00 times the sparse attention TFLOP/s of MSA in FP8 prefill and decoding.",
+      "published": "2026-12-04T12:44:38Z",
+      "updated": "2026-12-04T12:44:38Z",
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "abs_url": "https://arxiv.org/abs/2612.07395v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.07395v1",
+      "comment": "52 pages, 29 figures",
+      "journal_ref": "",
+      "topics": [
+        "LLM Serving",
+        "KV Cache",
+        "Quantization",
+        "Sparsity / MoE",
+        "Long Context",
+        "Efficient Inference"
+      ],
+      "primary_topic": "LLM Serving",
+      "quality": {
+        "score": 78,
+        "tier": "B",
+        "label": "较高",
+        "stars": 4,
+        "verdict": "硬件协同思路扎实，但证据完整性待验证。",
+        "pros": [
+          "算法与系统协同设计紧扣GPU瓶颈，工程针对性强",
+          "给出训练与推理全链路优化，并报告显著吞吐与KV缓存收益"
+        ],
+        "cons": [
+          "摘要缺少与强基线的端到端延迟、成本与质量权衡细节",
+          "核心机制（索引分支、前瞻层）增益拆解不足，泛化与复现风险仍在"
+        ],
+        "dimensions": {
+          "novelty": 4,
+          "significance": 4,
+          "rigor": 3,
+          "clarity": 4
+        },
+        "source": "llm",
+        "model": "gpt-5.3-codex"
+      },
+      "title_zh": "MiniMax 稀疏注意力 2：前沿规模的硬件高效长上下文建模",
+      "summary_zh": "稀疏注意力限制了每个查询关注的令牌数量，但减少理论 FLOP 并不会自动转化为端到端加速。在现代 GPU 上，实现的效率取决于矩阵单元算术强度、特殊功能硬件吞吐量以及计算、通信和内存访问的编排。我们提出了 MiniMax Sparse Attention 2 (MSA2)，它是根据这些硬件限制共同设计的。主分支引入了共享 KV MQA，具有扩展的查询头和更大的头维度，这提高了算术强度，分摊了 softmax 指数成本，并实现了细粒度的块选择。索引分支仅使用低精度矩阵乘法和最大缩减，通过多头 logits 的简单最大值对块进行评分，并使用学习的 softmax 池化来压缩其键。 2 层前瞻进一步从早期隐藏状态向每个索引器提供数据，将索引评分和 KV 加载移出关键路径，并在解码期间实现完整的 KV 缓存卸载。在系统方面，我们开发了高效的内核来实现稀疏注意力、Top-k 选择和 KL 损失，从而实现高硬件利用率。对于训练，我们的上下文并行系统 MagiSparse 可以平衡因果工作负载，并将掩模感知、分层 KV 通信与低计算单元成本的计算重叠。 MSA2 部署在 MiniMax-M4 的每个注意力层中，比 MiniMax-M3 减少了 4 倍的每令牌、每层 KV 缓存，并在 FP8 预填充和解码中实现了 MSA 的 4.48 倍和 8.00 倍的稀疏注意力 TFLOP/s。",
+      "first_seen": "2026-12-07T09:37:38Z",
+      "last_updated": "2026-12-07T09:37:38Z"
+    },
+    {
+      "id": "2612.07388",
+      "title": "RIHA: An RRAM-in-HBM Architecture for Capacity and Bandwidth Scaling in Long-Context LLM Inference",
+      "authors": [
+        "Haoran Wang",
+        "Jie Ren",
+        "Nazek El-Atab"
+      ],
+      "summary": "Large language model (LLM) inference serves ever longer contexts. In decoding, every new token reads all weights and the keys and values of all earlier tokens, the KV cache. As the KV cache grows, the HBM stacks first run out of capacity for more requests (the capacity wall), and the requests that fit cannot be read fast enough (the bandwidth wall). Between the two walls, the throughput rises little, so the added capacity must also compute. Existing designs cross only one wall, replace the GPU or the DRAM cells, or add a device next to the GPU. We observe that the back end of line (BEOL) of every HBM die holds only wiring, while RRAM crossbars are BEOL-compatible. We therefore propose RIHA, an RRAM-in-HBM architecture that integrates RRAM monolithically on the Base die and on the DRAM dies, without changing the GPU or the stack height. The RRAM stores the KV cache and computes attention in place. A cluster of arrays shares multiply-accumulate units under the arrays, so one read serves all query heads of a group and the arrays are only read. The GPU drives the RRAM with six commands, and the runtime fills it with the data used least per read, including the routed experts of MoE models. On an NVIDIA B200 GPU with eight HBM3E stacks and a logic-process Base die as in AttAcc and Duplex, RIHA raises the capacity per stack from 24 GiB to 50 GiB and the decoding throughput of GPT-3 175B, Llama-3-70B and Qwen3-235B to 4.1-5.3$\\times$ that of the B200 at 21%-42% of the energy per token, 2.7-3.5$\\times$ that of Duplex. With the parameters of fabricated crosspoint memories it reaches 2.7-4.2$\\times$, and on a Rubin GPU with HBM4 2.3-4.2$\\times$, while added capacity alone gives only 1.1-1.3$\\times$. On public request traces, a cell needs at most $1.1\\times10^{7}$ writes in five years.",
+      "published": "2026-12-04T12:32:10Z",
+      "updated": "2026-12-04T12:32:10Z",
+      "categories": [
+        "cs.AR"
+      ],
+      "abs_url": "https://arxiv.org/abs/2612.07388v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.07388v1",
+      "comment": "",
+      "journal_ref": "",
+      "topics": [
+        "LLM Serving",
+        "KV Cache",
+        "Sparsity / MoE",
+        "Long Context",
+        "Efficient Inference"
+      ],
+      "primary_topic": "LLM Serving",
+      "quality": {
+        "score": 81,
+        "tier": "B",
+        "label": "较高",
+        "stars": 4,
+        "verdict": "问题抓得准，方案新颖且潜在影响大，但实证可信度仍待加强。",
+        "pros": [
+          "直击长上下文推理的容量墙与带宽墙，系统价值高",
+          "提出RRAM单片集成入HBM并做KV就地注意力计算，架构创新性强"
+        ],
+        "cons": [
+          "结果高度依赖仿真与工艺参数假设，端到端实现成本、良率与热/时序影响证据不足",
+          "与现有方案对比虽广，但对软件栈改造开销和实际部署复杂度量化不充分"
+        ],
+        "dimensions": {
+          "novelty": 4,
+          "significance": 5,
+          "rigor": 3,
+          "clarity": 4
+        },
+        "source": "llm",
+        "model": "gpt-5.3-codex"
+      },
+      "title_zh": "RIHA：用于长上下文 LLM 推理中容量和带宽扩展的 RRAM-in-HBM 架构",
+      "summary_zh": "大型语言模型 (LLM) 推理可服务于更长的上下文。在解码过程中，每个新令牌都会读取所有权重以及所有早期令牌的键和值（KV 缓存）。随着 KV 缓存的增长，HBM 堆栈首先会耗尽更多请求的容量（容量墙），并且无法足够快地读取适合的请求（带宽墙）。在两堵墙之间，吞吐量几乎没有增加，因此增加的容量也必须计算。现有设计仅跨越一堵墙，更换 GPU 或 DRAM 单元，或者在 GPU 旁边添加一个设备。我们观察到每个 HBM 芯片的后端生产线 (BEOL) 仅包含布线，而 RRAM 交叉开关与 BEOL 兼容。因此，我们提出了 RIHA，一种 RRAM-in-HBM 架构，它将 RRAM 单片集成在基础芯片和 DRAM 芯片上，而无需更改 GPU 或堆栈高度。 RRAM 存储 KV 缓存并就地计算注意力。数组簇在数组下共享乘法累加单元，因此一次读取服务于一组的所有查询头，并且仅读取数组。 GPU 使用 6 个命令驱动 RRAM，运行时用每次读取最少使用的数据填充它，包括 MoE 模型的路由专家。在具有八个 HBM3E 堆栈和一个逻辑处理基础芯片（如 AttAcc 和 Duplex）的 NVIDIA B200 GPU 上，RIHA 将每个堆栈的容量从 24 GiB 提高到 50 GiB，并将 GPT-3 175B、Llama-3-70B 和 Qwen3-235B 的解码吞吐量提高到 B200 的 4.1-5.3$\\times$每个代币能量的 21%-42%，是 Duplex 的 2.7-3.5$\\times$。使用制造的交叉点存储器的参数，它达到 2.7-4.2$\\times$，在具有 HBM4 的 Rubin GPU 上为 2.3-4.2$\\times$，而仅增加容量仅提供 1.1-1.3$\\times$。根据公共请求跟踪，一个单元五年内最多需要 $1.1\\times10^{7}$ 写入。",
+      "first_seen": "2026-12-07T09:37:38Z",
+      "last_updated": "2026-12-07T09:37:38Z"
+    },
+    {
+      "id": "2612.07221",
+      "title": "DepthPivot: Moving the Prefill-Decode Boundary in LLM Serving",
+      "authors": [
+        "Hao Zhou",
+        "Long Zhou",
+        "Mëmëdhe Ibrahimi",
+        "Sebastiano Miano",
+        "Xin Zhang",
+        "Zheng Zhang",
+        "Francesco Musumeci",
+        "Massimo Tornatore"
+      ],
+      "summary": "Prefill-Decode (PD) disaggregation is used to run the two phases of LLM serving on separate GPU pools, but each request is handed off to the decode pool only after the final model layer. Thus, prompt computation is entirely performed on the prefill GPUs, which become a queueing bottleneck under bursty workloads, while decode GPUs retain spare capacity. Existing systems reorder requests, redirect them, or split prompts by tokens, but none considers splitting a single request across the GPU pools by layer. We present DepthPivot, which moves the handoff boundary to an intermediate layer based on the current load of both GPU pools, so decode GPUs run the remaining layers alongside ongoing decoding. Specifically, an online controller adapts the split to the load of both prefill and decode GPU pools, and a decode-side scheduler chooses the chunk size for the remaining prompt computation based on the Time-Per-Output-Token (TPOT) margins of active decode requests. We implement DepthPivot on vLLM and evaluate it on production-derived and synthetic traces across two 4-GPU testbeds and models ranging from 4B to 24B; across 19 settings, it improves global Service-Level-Objective (SLO) attainment over the strongest baseline by a median of 23 and up to 44 percentage points. We will release the source code to support reproducibility and further investigations.",
+      "published": "2026-12-04T10:20:40Z",
+      "updated": "2026-12-04T10:20:40Z",
+      "categories": [
+        "cs.DC"
+      ],
+      "abs_url": "https://arxiv.org/abs/2612.07221v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.07221v1",
+      "comment": "",
+      "journal_ref": "",
+      "topics": [
+        "LLM Serving"
+      ],
+      "primary_topic": "LLM Serving",
+      "quality": {
+        "score": 78,
+        "tier": "B",
+        "label": "较高",
+        "stars": 4,
+        "verdict": "问题抓得准，工程价值高，但方法增量性较强。",
+        "pros": [
+          "提出按层动态移动PD边界，直击预填充瓶颈",
+          "在多模型与多场景下报告了较稳定且可观的SLO提升"
+        ],
+        "cons": [
+          "核心思想偏系统优化增量，理论与最坏情形分析可能不足",
+          "结果主要基于特定测试床与轨迹，跨硬件与超大模型泛化待验证"
+        ],
+        "dimensions": {
+          "novelty": 3,
+          "significance": 4,
+          "rigor": 3,
+          "clarity": 4
+        },
+        "source": "llm",
+        "model": "gpt-5.3-codex"
+      },
+      "title_zh": "DepthPivot：移动 LLM 服务中的预填充-解码边界",
+      "summary_zh": "预填充-解码 (PD) 分解用于在单独的 GPU 池上运行 LLM 服务的两个阶段，但每个请求仅在最终模型层之后才会移交给解码池。因此，即时计算完全在预填充 GPU 上执行，这在突发工作负载下成为排队瓶颈，而解码 GPU 则保留闲置容量。现有系统对请求进行重新排序、重定向或按令牌拆分提示，但没有一个系统考虑按层在 GPU 池之间拆分单个请求。我们提出了 DepthPivot，它根据两个 GPU 池的当前负载将切换边界移动到中间层，因此解码 GPU 可以在正在进行的解码的同时运行剩余层。具体来说，在线控制器根据预填充和解码 GPU 池的负载调整分割，解码端调度程序根据活动解码请求的每个输出令牌时间 (TPOT) 裕度选择剩余提示计算的块大小。我们在 vLLM 上实现 DepthPivot，并在两个 4-GPU 测试台和从 4B 到 24B 的模型中根据生产衍生和合成轨迹对其进行评估；在 19 个环境中，它使全球服务水平目标 (SLO) 的实现率比最强基线提高了中位数 23 个百分点，最高可达 44 个百分点。我们将发布源代码以支持可重复性和进一步的调查。",
+      "first_seen": "2026-12-07T09:37:38Z",
+      "last_updated": "2026-12-07T09:37:38Z"
+    },
+    {
+      "id": "2612.07005",
+      "title": "CED-Loop: Depth Looping for Memory-Bound Decoder Inference",
+      "authors": [
+        "Xinyu Nan",
+        "Zinan Wang",
+        "He Huang",
+        "Zhiyuan Lin",
+        "Zhenzhe Sun",
+        "Peng Geng"
+      ],
+      "summary": "Long-context agentic inference increasingly relies on prefill-decode (PD) disaggregation to separate compute-bound prefill from memory-bound decode. While the Causal Encoder-Decoder (CED) architecture halves prefill computation by splitting the model into an encoder and a decoder that reuses the encoder's global KV cache, it introduces a bandwidth-bound prefill tail where full model weights are read for very few tokens. Conversely, Looped Transformers compress parameter storage by a factor of r via in-place weight reuse without changing logical FLOPs, shrinking the resident weight footprint and easing memory-movement bottlenecks. Together, looping and CED naturally complement each other to boost overall serving throughput. To overcome this memory-movement bottleneck, we propose CED-Loop, a hybrid architecture that trades decoder parameters for recurrent iterations. Specifically, CED-Loop consolidates independent decoder layers into fewer physical blocks executed r times in place, cutting distinct decoder parameters by roughly r-fold while preserving logical depth and per-token FLOPs. To prevent iterative collapse into uniform repetition, each step integrates dedicated normalizations, residual scalers, and a shared loop embedding. Furthermore, a single global KV projection computed at the encoder-decoder boundary is reused across all blocks and iterations. This collapses the KV cache from a dense, layer-proportional state into a single global cache plus bounded local windows, rendering KV memory invariant to r. Despite achieving significant reductions in KV cache and memory footprint compared to non-looped and dense models, CED-Loop maintains on-par training behavior and evaluation results, exhibiting no noticeable degradation in either model quality or convergence.",
+      "published": "2026-12-04T07:36:56Z",
+      "updated": "2026-12-04T07:36:56Z",
+      "categories": [
+        "cs.AI"
+      ],
+      "abs_url": "https://arxiv.org/abs/2612.07005v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.07005v1",
+      "comment": "",
+      "journal_ref": "",
+      "topics": [
+        "LLM Serving",
+        "KV Cache",
+        "Long Context",
+        "Efficient Inference"
+      ],
+      "primary_topic": "LLM Serving",
+      "quality": {
+        "score": 74,
+        "tier": "B",
+        "label": "较高",
+        "stars": 4,
+        "verdict": "方向契合前沿，但证据链仍需更扎实",
+        "pros": [
+          "将CED与参数循环结合，针对PD解耦下的内存瓶颈提出有机统一方案",
+          "通过全局KV投影复用与有界局部窗口，KV缓存设计具有明确系统收益潜力"
+        ],
+        "cons": [
+          "摘要缺少关键定量结果与对比细节，难判断真实吞吐/时延收益幅度",
+          "循环迭代稳定性与泛化风险仅定性描述，缺少充分消融与长程任务证据"
+        ],
+        "dimensions": {
+          "novelty": 4,
+          "significance": 4,
+          "rigor": 3,
+          "clarity": 4
+        },
+        "source": "llm",
+        "model": "gpt-5.3-codex"
+      },
+      "title_zh": "CED-Loop：用于内存限制解码器推理的深度循环",
+      "summary_zh": "长上下文代理推理越来越依赖于预填充解码 (PD) 分解，以将计算限制的预填充与内存限制的解码分开。虽然因果编码器-解码器 (CED) 架构通过将模型分为编码器和重用编码器全局 KV 缓存的解码器来将预填充计算减半，但它引入了带宽限制的预填充尾部，其中只需要很少的令牌即可读取完整的模型权重。相反，循环变压器通过就地权重重用将参数存储压缩 r 倍，而无需更改逻辑 FLOP，从而缩小了驻留权重占用空间并缓解了内存移动瓶颈。循环和 CED 自然地相辅相成，以提高整体服务吞吐量。为了克服这种内存移动瓶颈，我们提出了 CED-Loop，这是一种混合架构，可以用解码器参数进行循环迭代。具体来说，CED-Loop 将独立的解码器层合并为更少的物理块，在适当的位置执行 r 次，将不同的解码器参数大致削减 r 倍，同时保留逻辑深度和每个令牌的 FLOP。为了防止迭代崩溃为均匀重复，每个步骤都集成了专用标准化、残差缩放器和共享循环嵌入。此外，在编码器-解码器边界计算的单个全局 KV 投影可在所有块和迭代中重复使用。这将 KV 缓存从密集的、与层成比例的状态折叠为单个全局缓存加上有界的本地窗口，从而使 KV 内存对 r 不变。尽管与非循环和密集模型相比，KV 缓存和内存占用显着减少，但 CED-Loop 仍保持了同等的训练行为和评估结果，模型质量或收敛性没有明显下降。",
+      "first_seen": "2026-12-07T09:37:38Z",
+      "last_updated": "2026-12-07T09:37:38Z"
+    },
+    {
+      "id": "2612.06874",
+      "title": "RednoteMT:Technical Report",
+      "authors": [
+        "Linjuan Wu",
+        "Yiwen Qiu",
+        "Ye Guo",
+        "Xinze Lyu",
+        "Dingming Li",
+        "Zhongyi Sang",
+        "Hui Yao",
+        "Xing Yue",
+        "Zhe Xue",
+        "Fei Zhao",
+        "Mu Chuan",
+        "Yao Hu",
+        "Xiaobo Wang",
+        "Weiming Lu",
+        "Jun Xiao",
+        "Yongliang Shen"
+      ],
+      "summary": "Social media translation requires preserving cultural meaning, emotional tone, and communicative intent under incomplete context and continually evolving language, making both translation and its evaluation challenging.We present RednoteMT, a model family and development framework that uses cultural effectiveness as a shared objective for evaluation, data construction, post-training, and inference.The framework combines Agent Judger, a domain-specific evaluator augmented with adaptive cultural knowledge retrieval, and Agent Translation, a pluggable workflow in which models decide whether to retrieve external evidence before producing a translation.Building on this framework, we train RednoteMT-pro from GLM-5 (744B-A40B) through supervised fine-tuning and group relative policy optimization, and RednoteMT from Qwen3.6-27B through agentic supervised fine-tuning on refined trajectories covering retrieval decisions, tool use, and evidence-informed translation.On CUE-MT, a human-evaluated set of 980 social media translation examples, RednoteMT-pro achieves state-of-the-art performance among the large models evaluated, with a culturally ineffective translation rate of 4.49%, tied with Kimi-K3.The 27B RednoteMT model achieves a 5.82% culturally ineffective translation rate in non-thinking mode. Together, the two models target a balance between cultural effectiveness and inference efficiency through complementary model scales and training strategies.",
+      "published": "2026-12-04T04:54:31Z",
+      "updated": "2026-12-04T04:54:31Z",
+      "categories": [
+        "cs.CL"
+      ],
+      "abs_url": "https://arxiv.org/abs/2612.06874v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.06874v1",
+      "comment": "",
+      "journal_ref": "",
+      "topics": [
+        "Efficient Inference",
+        "Training Efficiency"
+      ],
+      "primary_topic": "Efficient Inference",
+      "quality": {
+        "score": 71,
+        "tier": "B",
+        "label": "较高",
+        "stars": 4,
+        "verdict": "工程整合较强，但方法新意与证据力度一般。",
+        "pros": [
+          "以“文化有效性”统一评测、数据与训练目标，问题定义贴近真实社媒翻译场景",
+          "提出可插拔的检索决策翻译流程，并给出大模型与27B模型的效率-效果折中路径"
+        ],
+        "cons": [
+          "核心技术更偏系统整合而非算法突破，方法增量创新有限",
+          "结论高度依赖自建评测与Agent Judger，外部可复现性和独立可验证性风险较高"
+        ],
+        "dimensions": {
+          "novelty": 3,
+          "significance": 4,
+          "rigor": 3,
+          "clarity": 4
+        },
+        "source": "llm",
+        "model": "gpt-5.3-codex"
+      },
+      "title_zh": "RednoteMT：技术报告",
+      "summary_zh": "社交媒体翻译需要在不完整的上下文和不断发展的语言下保留文化意义、情感语气和交流意图，这使得翻译及其评估都具有挑战性。我们提出了 RednoteMT，一个模型系列和开发框架，它将文化有效性作为评估、数据构建、训练后和推理的共同目标。该框架结合了 Agent Judger（一个增强了自适应文化知识检索的特定领域评估器）和 Agent Translation（一个可插入的工作流程，模型在其中决定是否在生成翻译之前检索外部证据）。在此框架中，我们通过监督微调和组相关策略优化从 GLM-5 (744B-A40B) 训练 RednoteMT-pro，并通过对涵盖检索决策、工具使用和证据通知翻译的细化轨迹进行代理监督微调从 Qwen3.6-27B 训练 RednoteMT。在 CUE-MT（一组由 980 个社交媒体翻译示例组成的人工评估集）上，RednoteMT-pro 实现了在评估的大型模型中表现最先进，文化无效翻译率为 4.49%，与 Kimi-K3 持平。27B RednoteMT 模型在非思维模式下实现了 5.82% 文化无效翻译率。这两个模型共同致力于通过互补的模型规模和训练策略来实现文化有效性和推理效率之间的平衡。",
+      "first_seen": "2026-12-07T09:37:38Z",
+      "last_updated": "2026-12-07T09:37:38Z"
+    },
+    {
+      "id": "2612.06435",
+      "title": "Exploiting Learned Routing Patterns for Efficient Mixture-of-Experts Inference",
+      "authors": [
+        "Deepak Kumar",
+        "Divakar Kumar Yadav",
+        "Tian Zhao"
+      ],
+      "summary": "Mixture-of-Experts (MoE) models activate only a few experts per token, but their learned routers send far more tokens to some experts than to others. Under expert parallelism, GPUs that host popular experts become stragglers, and tokens routed to remote experts must cross the interconnect. Replicating hot experts addresses both problems at the cost of memory, yet when replication pays off is not well understood. We present ExpertScaler, a simple runtime policy that tracks per-layer expert load with an exponentially weighted moving average, replicates persistently hot experts within a memory budget, and dispatches tokens to local replicas, without changing the model or its routing decisions. We study it in two regimes, obtaining routing by applying each layer's router to token embeddings. Within one NVSwitch node, Mixtral-8x7B is mildly skewed, and the full policy removes at most 4.9% of cross-GPU dispatches. Across two 8xH100 nodes, with replicas selected from profiling batches and then held fixed, replication removes 48-72% of DeepSeek-V3's cross-node transfers on real text and speeds up a stack of 10 routed-expert layers by up to 1.16x over GPUDirect-TCPXO and 1.89x over TCP. The replicas cost about 10-11 GB per GPU and repay their copy cost within 85-187 batches.",
+      "published": "2026-12-03T19:09:00Z",
+      "updated": "2026-12-03T19:09:00Z",
+      "categories": [
+        "cs.AI",
+        "cs.DC",
+        "cs.LG"
+      ],
+      "abs_url": "https://arxiv.org/abs/2612.06435v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.06435v1",
+      "comment": "11 pages, 2 figures, 5 tables. Code available at https://github.com/uwm-se/expert-scaler",
+      "journal_ref": "",
+      "topics": [
+        "Sparsity / MoE"
+      ],
+      "primary_topic": "Sparsity / MoE",
+      "quality": {
+        "score": 72,
+        "tier": "B",
+        "label": "较高",
+        "stars": 4,
+        "verdict": "工程价值明显，但方法创新与证据强度中等。",
+        "pros": [
+          "抓住MoE推理中的热点专家与跨节点通信瓶颈，问题定义准确且实用",
+          "在双节点H100场景给出可观降流量与加速，并量化内存与回本批次数"
+        ],
+        "cons": [
+          "核心方法为预算内复制与本地优先分发，算法创新性偏增量",
+          "关键结果依赖离线剖面后固定副本，在线自适应与分布漂移鲁棒性证据不足"
+        ],
+        "dimensions": {
+          "novelty": 3,
+          "significance": 4,
+          "rigor": 3,
+          "clarity": 4
+        },
+        "source": "llm",
+        "model": "gpt-5.3-codex"
+      },
+      "title_zh": "利用学习的路由模式进行高效的专家混合推理",
+      "summary_zh": "专家混合 (MoE) 模型每个令牌仅激活少数专家，但其学习路由器向某些专家发送的令牌远多于其他专家。在专家并行下，托管流行专家的 GPU 会成为掉队者，而路由到远程专家的令牌必须跨越互连。复制热点专家以内存为代价解决了这两个问题，但复制何时获得回报尚不清楚。我们提出了 ExpertScaler，这是一种简单的运行时策略，它通过指数加权移动平均值跟踪每层专家负载，在内存预算内复制持续热门的专家，并将令牌分派到本地副本，而无需更改模型或其路由决策。我们以两种方式研究它，通过将每层的路由器应用于令牌嵌入来获得路由。在一个 NVSwitch 节点内，Mixtral-8x7B 存在轻微偏差，完整策略最多删除 4.9% 的跨 GPU 调度。在两个 8xH100 节点上，从分析批次中选择副本并保持固定，复制消除了 DeepSeek-V3 在实际文本上的跨节点传输的 48-72%，并将 10 个路由专家层的堆栈速度提高了 1.16 倍（相比 GPUDirect-TCPXO 提高了 1.16 倍），比通过 TCP 提高了 1.89 倍。每个 GPU 的副本成本约为 10-11 GB，并在 85-187 个批次内收回复制成本。",
+      "first_seen": "2026-12-07T09:37:38Z",
+      "last_updated": "2026-12-07T09:37:38Z"
+    },
     {
       "id": "2612.06276",
       "title": "Not Every Token Deserves Softmax",
@@ -96,7 +718,7 @@
       "title_zh": "并非所有代币都值得 Softmax",
       "summary_zh": "Softmax 和线性注意力位于内存权衡的两端，因为它们将令牌与不同的内核进行比较。前者使用指数内核并缓存每个令牌，内存随长度线性增长；后者使用线性内核，通过分解将过去压缩为固定大小的循环状态，但代价是召回率有限。在这两种情况下，内核都是固定的，因此都不会使计算或内存适应输入。我们引入了注意力路由内核（Ark），这是一种在每一层和 KV 组中为每个令牌单独选择内核的架构。学习路由器将每个令牌发送到两个内存之一：需要指数内核的令牌保留在 KV 缓存中，其余的则折叠成固定大小的循环状态。每个查询都会读取两个内存。路由分割控制成本：训练将线性时间循环传递与对保留键的成对关注相结合，而推理则携带固定大小的循环状态加上 KV 缓存中的保留条目。在 400M--2B 参数上，Ark 与 Transformers 以及交错 softmax 和线性注意力层的混合体具有竞争力，同时存储的内存分别减少了约 90% 和 25--53%。 Ark 较小的内存因此可以加速长上下文解码：在 64K 下，2B 模型比 GLA 混合模型快 1.8 倍，比 FlashAttention-4 快 3.8 倍。代码可在 https://github.com/goombalab/ark 获取。",
       "first_seen": "2026-12-05T08:54:20Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.06227",
@@ -146,7 +768,7 @@
       "title_zh": "HeadStart：验证者引导的并行起草推理解码",
       "summary_zh": "DFlash 和 DSpark 等并行起草器可以有效地生成令牌块，但推测性解码仍然会序列化起草和验证：在验证当前块之前，无法起草下一个块。在本文中，我们介绍了 HEADSTART，这是一个重叠这两个操作的验证者引导框架。具体来说，轻量级探针利用中间验证者表示来对可能的验证结果进行排名，共同预测第一个拒绝位置及其校正令牌。然后，冻结的起草者在单个打包过程中准备以结果为条件的延续，并且与最终验证者判决相匹配的延续将被重用。由于每个重用的提案仍然经过标准目标验证，因此 HEADSTART 保留了评估的贪婪解码设置下的顺序解码的输出。在单个 H200 上使用相同设备执行的七个基准测试套件上进行的实验表明，与使用 DFlash 和 DSpark 的顺序绘图相比，HEADSTART 分别将 AR 归一化加速提高了 54 个百分点和 44 个百分点。",
       "first_seen": "2026-12-05T08:54:20Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.06141",
@@ -207,7 +829,7 @@
       "title_zh": "USC AIHub：高等教育共享生成人工智能基础设施的设计和实证表征",
       "summary_zh": "大学面临着对生成式人工智能不断增长的需求，同时还要管理 GPU 容量、服务治理和模型集成方面的限制。我们推出了 USC AIHub，这是一项由大学托管的生成式 AI 服务，在配备四个 NVIDIA H100 GPU 的服务器上集成了 Open WebUI、LiteLLM、Ollama 和 vLLM。我们通过四个具有代表性的工作负载系列来描述该平台：学术问答、代理编程、检索增强生成（RAG）和多模态图像理解，并辅以并发推理基准。在跨 5 个模型的 1,500 个 MMLU 请求中，Nemotron 实现了 92.7% 的端到端任务成功率，而 GPT-OSS-20B 实现了 91.3%，中位延迟为 0.62 秒。直接 GPT-OSS-20B 生成通过了 92.1% 的 HumanEval 任务，优于评估的 Codex 配置，同时在第一次 Codex 运行中需要的运行时间和报告的令牌更少。 RAG 将知识涵盖的 SciQ 问题的任务成功率从 93.9% 提高到 99.0%，将临时 AI 辅助评分下的近期机构文档问题的任务成功率从 14.6% 提高到 53.1%。两种评估的多模态模型都正确回答了所有 360 个受控合成视觉问题，并在视觉证据不可用且允许弃权时适当弃权。本地 vLLM 基准测试表明，在 1--64 并发限制下，输出令牌吞吐量增加了 16.8 倍，同时第一个令牌延迟也增加了。此仅后端测试不包括网关开销。这些结果描述了共享大学人工智能基础设施的能力和局限性，并强调了正确性、响应覆盖范围、检索有效性和推理效率之间依赖于工作负载的权衡。该研究为机构人工智能服务部署和未来容量规划提供了实证基础。",
       "first_seen": "2026-12-05T08:54:20Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.05921",
@@ -264,7 +886,7 @@
       "title_zh": "XPool：用于稀疏注意力 LLM 服务的零冗余、接近零开销的多层 KV 池",
       "summary_zh": "原生稀疏注意力减少了每步计算和 KV 读取，但仍保留完整的 KV 历史记录，在长上下文解码使计算饱和之前耗尽 GPU HBM。现有的卸载器采用主机支持的多层 KV 缓存（GPU-as-Cache），其中 GPU 缓存的条目复制主机 DRAM 副本。随着现代 GPU HBM 接近主机 DRAM 容量，这种范例无法将不断增长的 HBM 转换为运行时 KV 容量，缺乏 HBM 硬件可扩展性，并且会导致卸载开销侵蚀或降低吞吐量。我们提出了 XPool，一种零冗余、接近零开销的多层 KV 池（GPU-as-Capacity），用于预填充解码（PD）分解稀疏注意力服务。通过在稳定状态下将每个主 KV 条目存储在一层中，XPool 将不同的主 KV 容量从 C 扩展到 C + G，并具有线性 HBM 可扩展性。为了使生成的双向写回调用链远离关键路径，XPool 将图内令牌级 KV 管理器（预填充热放置、基于存储桶的驱逐、索引共享层上的 MoE 窗口交换以及索引计算层上的本地分辨率-注意融合）与 PCIe 管理器（暂停门控、分块、双流摄取在 RDMA 继续时隔离紧急写回）配对。在配备 HY4 和 DeepSeek-V3.2 的 8 个 GPU 服务器节点上，XPool 的主动解码批量大小比同引擎仅 GPU 服务高出 3.44 倍，吞吐量提高了 62.6%，并发性比 SGLang + HiSparse 提高了 1.46 倍，吞吐量提高了 2.51 倍，PCIe Manager 的吞吐量提高了 14%。",
       "first_seen": "2026-12-05T08:54:20Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.05815",
@@ -323,7 +945,7 @@
       "title_zh": "RSInfer：重新架构 LLM 服务引擎以实现快速、安全和负责任的自我改进",
       "summary_zh": "在代理驱动的递归自我改进 (RSI) 中，编码代理每隔几分钟就会在实时 LLM 服务引擎上迭代探测、重写和基准测试调度程序、缓存和 GPU 内核。现有引擎（vLLM、SGLang、DeepInfer）将可变代码绑定到上下文绑定的 GPU 权重、内存池、通信器和 CUDA 图，强制在 1-4 个 GPU 上重新启动 1-15.5 分钟，同时就地修补和主机动态更新程序默默地重放过时的图、死锁锁步集体或掩盖残留热状态背后的错误。我们推出 RSInfer，这是一个为快速、安全和负责任的 RSI 重新架构的 LLM 服务引擎。 RSInfer 将早期的 GPU 绑定保留在数据平面上，同时将状态所有权、绑定和身份转变为静态检查的控制平面合约。稳定的、与域无关的微内核将常驻状态单元与无状态逻辑单元解耦，因此所有服务代码都可以在几秒钟内重新加载到位（快速）；类型化 GPU 绑定（实时、按地址、按值）在 TLA+ 检查的纪元对齐多等级事务下驱动最小重建（安全）；规范状态身份将无残留恢复与异步冷启动验证（负责）配对。 RSInfer 在 1.00-2.22 秒内提交 1-GPU 代码和配置编辑（比热 vLLM/SGLang 重启快 32 倍至 99 倍），并在 5.18 秒内重新加载 4-GPU 图形。在三个 27B-1.0T 模型（1-4 个 GPU）上进行 4-12 小时的自主活动中，它阻止了 12 个静默损坏的内核，以零 HBM 残留恢复回归，并捕获了热屏蔽的冷启动错误。所有三个演进引擎的性能均优于 SGLang 和前缀缓存 DeepInfer，在未见过的 256K AgentX 跟踪上达到了 19.0%-31.8% 的高输出吞吐量，在并置 1.0T MoE 流量上达到了 1.74 倍的峰值吞吐量。",
       "first_seen": "2026-12-05T08:54:20Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.05716",
@@ -379,7 +1001,7 @@
       "title_zh": "SiblingAttention：通过张量向量专业化实现高效的预填充解码注意力并行性",
       "summary_zh": "为了提高 GPU 利用率，现代大语言模型 (LLM) 服务系统利用混合批处理和分块预填充技术来一起处理预填充和解码请求。虽然这种批处理自然可以在模型的令牌层中联合处理预填充和解码令牌，但注意力需要专用技术来利用预填充解码并行性。 POD-Attention 可在同一 GPU 流多处理器 (SM) 内实现并发预填充-解码注意力执行，但张量单元（张量核心）的预填充和解码注意力之间的争用会导致序列化，同时使向量单元（CUDA 核心）未得到充分利用。在本文中，我们提出了 SiblingAttention，这是一种注意力内核，可通过张量向量专门化实现有效的 SM 内预填充解码并行性。 SiblingAttention 将每个持久 CTA 中的扭曲组专门化，以执行预填充或解码注意力，将其主要计算分别映射到张量和向量单元，从而减轻计算单元争用。在此基础上，我们引入了片上存储优化，可以减少各个warpgroup的内存占用，并不对称地分配寄存器和共享内存资源，确保在硬件限制下预填充解码注意力共存。此外，我们开发了自适应工作块调度，允许预填充扭曲组切换角色并自动获取剩余的解码工作块，从而缓解解码繁重场景下的工作负载不平衡。对 Hopper GPU 的评估表明，在不同的混合批量配置中，SiblingAttention 在预填充解码注意力方面的平均加速比 POD-Attention 提高了 2.07 倍，并且具有接近最佳的并行效率。当集成到 vLLM 中时，SiblingAttention 比 POD-Attention 进一步将端到端服务吞吐量提高了 15.4%，并将 P95 TTFT 减少了 27.7%。",
       "first_seen": "2026-12-05T08:54:20Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.05672",
@@ -431,7 +1053,7 @@
       "title_zh": "超越起草边界：通过验证者对齐的草案子网进行双粒度自推测解码",
       "summary_zh": "随着大语言模型（LLM）在长序列生成中的广泛部署，核心优化目标正在从单纯提高模型质量转变为平衡生成性能与自回归解码效率。现有的自推测解码方法通过重用目标模型作为其自己的起草者来解决这一挑战；然而，大多数设计依赖于粗粒度的深度或模块快捷方式，导致草图侧的大量细粒度计算冗余未得到充分利用。为此，我们提出了免训练的双粒度自推测解码（Bi-SSD），该框架通过在未更改的目标模型中搜索与验证者对齐的草稿子网来实现草稿侧计算的细粒度优化。具体来说，我们首先在块级别和 MLP 通道级别进行分析，以评估它们对验证者接受率和实际推理延迟的影响，在此基础上我们构建草案子网。然后，Bi-SSD 联合搜索并具体化候选草稿子网，根据验证集性能确定是否启用补偿，并根据草稿验证过程中观察到的实际接受率和推理速度选择有效子网。最后，我们引入了探针感知动态路由（PADR），它可以在候选动态草案子网中自适应地进行选择，并将其与精确的批量验证相结合，以提高推理吞吐量，同时保留目标模型的输出分布。实验结果表明，Bi-SSD有效减少了草稿侧的冗余计算，提高了实际推理吞吐量，无需额外训练或引入独立的草稿模型即可实现对完整目标模型的精确验证。",
       "first_seen": "2026-12-05T08:54:20Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.05654",
@@ -484,7 +1106,7 @@
       "title_zh": "TensorLean：生产 GPU 内核的形式验证",
       "summary_zh": "GPU 内核是现代人工智能的计算核心，但一个单一的正确性错误可能会悄悄地破坏前沿模型和机器学习框架，使训练和推理面临风险。形式验证承诺所有输入、启动配置和时间表的正确性，但从未达到生产 GPU 内核。我们推出 TensorLean，这是第一个正式验证生产 GPU 内核的框架。为了减少手动工作，TensorLean 根据可在内核及其数千个实例之间共享的张量级规范来验证内核的编译 PTX。给定内核的 PTX，TensorLean 在形式化的 PTX 语义上构建一个符号发生前图，以捕获单次运行中的所有有效输入、启动配置和并发调度。在此图中，它首先验证数据竞争自由度和终止，从而将并发执行减少到有限的顺序执行。然后，它使用推/拉模型来计算 PTX 内存更新，并使用 SMT 求解器根据实数规范证明其功能正确性。最后，TensorLean 通过归纳舍入边界推理将正确性保证扩展到内核的实际浮点 PTX。为了可扩展性，TensorLean 进一步自动推断平铺循环不变量，并通过用户提供的断言提示分解证明目标。我们在 Lean 4 中机械化 PTX 语义和健全性证明，并在 2,078 个内核实例上评估 TensorLean，涵盖 FlashAttention-2、-3 和 -4、DeepSeek DeepGEMM 和 LinkedIn Liger Kernel 中的所有 143 个内核。它证明了 1,180 个实例的正确性，并在其余 888 个实例中发现了 66 个独特的、以前未知的正确性错误，所有这些错误均报告给了开发人员。",
       "first_seen": "2026-12-05T08:54:20Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.05572",
@@ -534,7 +1156,7 @@
       "title_zh": "LOON：移动 NPU 上循环语言模型的高效自推测解码",
       "summary_zh": "循环语言模型跨轮重用权重，允许更深入的计算以在固定权重内存预算内改进推理。这使得它们对智能手机具有吸引力。共享权重可以节省参数，但生成每个令牌仍然需要多轮连续计算，从而减慢自回归解码。我们在移动 NPU 上使用自推测解码来加速生成。跨轮方法让草稿令牌开始第一轮，而较早的令牌则进入后面的轮次。这暴露了解码步骤中的并行性，但现有方法很难在移动 NPU 上充分利用它。在同一步骤中准备好的代币可以跨轮共享投影权重，但小批量可以在下一个权重块准备好之前完成计算。即使在相同的批量大小下，当代币跨越更多轮并且必须读取更多不同的历史记录时，注意力也会变得更加昂贵。在输出头，备用矩阵行提供了一种尽早检查草稿并避免对不正确的延续进行进一步工作的方法。我们推出了 LOON，这是一种免训练推理系统，可加速移动 NPU 上循环语言模型的自推测解码。 StepPack 逐步对预测进行批处理以共享权重。它的管道传输并准备下一个块，同时 NPU 乘以当前块。 RoundKV 按轮对查询进行分组，并将 KV 条目写入注意力内核的本机布局中以供直接读取。 TileCheck 使用输出投影中的备用行来检查中间草稿并尽早纠正错误。我们评估了三款商用手机、三款环形型号和三项基准测试的所有 27 种组合。在相同的推测策略下，LOON 在每种配置中提供的解码吞吐量是最快基线的 1.31 至 3.94 倍，没有统计上显着的精度损失，并且每个请求的估计能量较低。",
       "first_seen": "2026-12-05T08:54:20Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.05507",
@@ -614,7 +1236,7 @@
       "title_zh": "VAI-1.3：通过前沿规模的后期培训获得越南主权法学硕士",
       "summary_zh": "为低资源语言开发主权大语言模型需要加强特定于语言的知识，同时又不削弱前沿规模预训练模型的推理、编码、多语言和代理能力。我们展示了 VAI-1.3，这是一个基于预训练 Nemotron 3 Super 120B-A12B 基础模型构建的主权越南法学硕士。 VAI-1.3 没有采用已经对齐的模型，而是重建了端到端的适应和训练后管道：持续预训练（CPT）、两阶段监督微调（SFT-8K 和 SFT-128K）、具有可验证奖励的多环境强化学习（RLVR）以及基于 GRPO 对齐的策略蒸馏（OPD），利用越南数据生态系统提供超过 80B 个越南代币敞口训练阶段。 CPT 建立越南语知识，同时限制灾难性遗忘； SFT 培养遵循指令、长上下文和工具使用技能； RLVR 提高推理能力和任务完成度； OPD 迁移了实力更强的教师的行为，同时使模型与越南的部署保持一致。随后，我们重新校准多令牌预测头以加速推测解码。与 Nemotron 3 Super 指令调优模型相比，VAI-1.3 将 VMLU 从 76.56 提高到 85.47，将 Vi-Safety 从 81.54 提高到 97.99，同时保留了强大的总体性能，包括 AIME 上的 93.33 和 Tau2-Airline 上的 78.00。在我们的越南法律框架基准上，最终检查点达到 88.78 的文档召回率，击败了较大的 DeepSeek-V4-Flash (87.19) 和 RLVR 检查点 (80.15)，而 RLVR 检查点实现了最佳的组合 F1 (66.25)。这些结果表明了通过保留能力的语言适应获得前沿规模主权法学硕士的实用途径。",
       "first_seen": "2026-12-05T08:54:20Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.05420",
@@ -665,7 +1287,7 @@
       "title_zh": "面向大型语言模型生成推理的自适应优化器",
       "summary_zh": "LLM 推理系统暴露了越来越多的内存、计算、调度和执行优化，使得手动调整系统以适应不断变化的生成工作负载变得越来越困难。我们主张为生成执行引入逻辑物理分离。我们的愿景是通过逻辑状态、运算符和约束来表示推理，并将可接受的逻辑计划映射到成本优化的物理实现。由于推理状态和资源条件在生成过程中不断变化，因此规划必须是状态相关的和自适应的，并支持物理和逻辑重新规划。该抽象旨在为构建现有的 LLM 服务优化以及构建更加自主和成本感知的推理系统提供通用基础。",
       "first_seen": "2026-12-05T08:54:20Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.05370",
@@ -718,7 +1340,7 @@
       "title_zh": "华为CloudMatrix上的层优先前缀KV缓存加载以实现低延迟推理",
       "summary_zh": "KV 缓存管理对于高效的 LLM 服务至关重要，可减少自回归解码中的计算量并实现请求级重用。然而，随着上下文长度和模型大小的增加，主机到设备的 KV 缓存传输已成为延迟关键瓶颈。传统系统采用针对横向扩展网络中的批量 RDMA 传输进行优化的令牌优先布局，要求所有层在推理开始之前到达，从而大大增加了首次令牌时间 (TTFT)。我们通过利用华为 CloudMatrix384 等纵向扩展架构中可用的高带宽 UnifiedBus (UB) 互连来解决这一限制。我们提出了两种关键方法：将 KV 缓存重新设计为层优先布局，以实现每层的独立读取，并用细粒度 AIV 加载/存储操作替换批量 SDMA 传输，这为小传输提供了显着更低的延迟。这种设计能够有效地预取早期层的 KV 数据，同时将后续层的传输与计算重叠。在服务于具有 6,912 个令牌前缀的 Qwen3-32B 的 8-NPU CloudMatrix 实例上进行评估，与传统的批量 SDMA 相比，我们的方法将 P50 热启动 TTFT 减少了 11.4%，证明了为扩展 LLM 服务架构共同设计缓存布局和传输机制的有效性。",
       "first_seen": "2026-12-05T08:54:20Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.05322",
@@ -769,7 +1391,7 @@
       "title_zh": "再看一遍，然后信任：低分辨率 VLM 推理的问题条件缩放",
       "summary_zh": "视觉语言模型 (VLM) 将大部分推理成本花在视觉标记上，因此自然的策略是从低分辨率视图中进行回答，并仅在需要时再次查看。我们研究了一种免训练的第二次观察、问题条件视觉缩放：在低分辨率通道中计算出的问题到图像注意力选择一个区域，并且该区域的全分辨率标记被附加到相同的 KV 缓存中，大约是全图像时间的 0.45 倍。在匹配的测量时间上，它与重新编码该区域的 ViCrop 风格的裁剪相当，同时预填充了大约一半的视觉标记；只有给予更多时间，裁剪才会更准确。我们的主要发现涉及第二次查看所揭示的内容：第二次查看稳定性，即答案是否在缩放后仍然存在，预测与全图像推理的一致性比置信度更好（在四个系列的六个模型上预先注册，除了例外），并且比随机缩放、重新提示、采样一致性、P(True) 和测试的语义熵更好；擦除该区域的像素会消除该优势。作为一项行动，变焦对图像的回报远高于全图像上限：在 V* 和 HR-Bench 4K/8K 上，它在 Qwen2.5-VL-3B 和 -7B 上的匹配时间统一提高分辨率，并且在两个模型之一上使用门击败了置信级联；门本身几乎没有增加。我们会报告哪些地方再次检查无效，并列出所有已注册的测试，包括失败的测试。",
       "first_seen": "2026-12-05T08:54:20Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.05252",
@@ -828,7 +1450,7 @@
       "title_zh": "CurveK：批量推测解码的吞吐量曲线估计",
       "summary_zh": "推测性解码通过起草多个标记并同时验证它们来加速大型语言模型推理，但其效率关键取决于选择适当的草案长度 $k$。这种选择在批量服务环境中尤其具有挑战性，其中不同的请求共享共同的草稿长度，但表现出不同的接受模式。现有方法使用臂级奖励、选秀侧统计数据或接受估计来动态调整 $k$。然而，我们从理论上表明这些信号仍然是粗糙的：它们并不直接代表当前批次中草稿位置的接受程度如何变化。这个特定于位置的视图定义了候选草稿长度的吞吐量曲线，其最大值给出了我们的目标选择的草稿长度。受这种洞察力的启发，我们将动态草稿长度选择制定为估计批量吞吐量曲线并选择其峰值。我们提出了 CurveK，一种轻量级且易于实现的方法，可以根据验证者已返回的接受令牌深度来估计该曲线。重要的是，CurveK 不需要额外的培训，也不需要更改验证过程。 vLLM 中 8B 和 70B 模型的实验表明，不同工作负载（包括混合工作负载设置）的吞吐量较基准有所提高。消融研究验证了 CurveK 的设计，进一步分析表明，其曲线估计始终选择高通量草稿长度。",
       "first_seen": "2026-12-05T08:54:20Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.05210",
@@ -882,7 +1504,7 @@
       "title_zh": "SpecWAM：通过草稿和正确解码在一 GPU 小时内解锁实时世界动作模型",
       "summary_zh": "在具有缓存视频特征的世界动作模型（WAM）中，动作专家仍然通过十个连续的去噪步骤生成每个动作块，这主导了推理时间。推测性解码通过让廉价的草稿提出块和原始模型（即老师）验证它来降低这种成本。然而，它把草稿和老师视为二选一，忽略了被接受的草稿仍然可以改进，被拒绝的草稿仍然包含有用的信息。为了解决这个问题，我们提出了 SpecWAM，这是一个草稿和校正框架，其中草稿和冻结的教师一起生成每个执行的块。具有缓存意识的草稿学生读取教师的缓存并一次性起草整个块。然后，批量检查和重画将草稿噪音调节到低和高水平，并在单个批量调用中对每个草稿采取一名教师步骤：低噪音副本纠正已接受的草稿，高噪音副本重新绘制已拒绝的草稿。仅训练 330 万个 LoRA 参数，训练时间不到 1 个 GPU 小时，比单步学生报告的时间少 180 多倍。在相同的草稿中，SpecWAM 在 RoboTwin 2.0 上比推测解码高出 18.84%，同时使用一个教师调用而不是 2.70。它基于两个缓存视频 WAM 构建，在 RoboTwin 2.0 和 LIBERO 上的性能与十步教师相当，在 LIBERO-Plus 上的零样本性能相当。凭借位不变执行引擎，它的运行速度比官方老师进一步快了 23.7$\\times$。",
       "first_seen": "2026-12-05T08:54:20Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.05145",
@@ -940,7 +1562,7 @@
       "title_zh": "xInfer：长尾离线 LLM 推理的弹性并行性和负载平衡",
       "summary_zh": "离线 LLM 推理一次发出固定批次的请求，并优化整批完成时间，而不是任何单个请求的延迟。它支持许多法学硕士应用，例如数据管理、模型评估和强化学习推出。它们高度倾斜的长尾输出长度暴露了推理引擎的两个弱点，其 TP/DP 布局在启动时就已固定：(I) 算术强度低：不断增长的 KV 缓存缩小了可运行批次，将其推到硬件脊点以下，并导致解码内存受限。 (II) 负载不平衡：一些长请求在其对等方完成后继续运行，并且由于生成长度不可预测，因此任何静态调度都无法避免这种情况。我们推出了 xInfer，这是一个推理系统，可以在运行时调整其并行布局和请求放置。为了提高算术强度，灵活并行切换将数据并行副本合并为更大的张量并行组，但代价是额外的节点内全归约通信。这种权衡是否有利取决于不断变化的工作负载，因此提前安装的性能模型（五倍交叉验证的 R^2 >= 0.96）可以让运行时协调器预测候选布局完成时间，并仅在预期收益超过重新配置成本时进行切换。专用的重新分片优化进一步将该成本降低了 2.6 倍。仅靠布局适应无法解决实例之间的负载不平衡问题，因此两级分布式溢出队列会在关键解码路径之外的节点内和节点之间重新分配请求。据我们所知，xInfer 是第一个通过基于算术强度的性能模型来驱动运行时并行切换的推理系统。在多达 32 个 H100 GPU 上使用 Qwen3-8B/14B/32B 的三个长尾离线工作负载中，xInfer 实现了比 vLLM 高达 1.46 倍、比 SGLang 高达 1.49 倍的端到端加速。",
       "first_seen": "2026-12-05T08:54:20Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.05100",
@@ -990,7 +1612,7 @@
       "title_zh": "从干预到技能：不断发展的小-大语言模型协作",
       "summary_zh": "小-大语言模型协作通过将常规决策分配给较小的模型并在需要额外功能时调用更强大的模型来提高推理效率。现有方法主要针对当前交互优化这种分配，而大型模型干预的价值在很大程度上是暂时的。我们研究过去的干预措施是否可以促进合作的发展。我们引入了干预技能（I2S），它将执行支持的大模型干预转化为可重用的技能。 I2S 定位需要更强协助的决策机会，将其影响基于环境反馈，并使用轨迹上下文来识别可重用的程序残差。由此产生的技能在不同的任务中持续存在，并随着新的证据而发展，从而允许有效的小模型政策得到改进，同时两种行动模型保持不变。在 ALFWorld、WebShop 和 ScienceWorld 中，Qwen3-8B 与 Qwen3-32B、DeepSeek-V4-Flash 和 Gemini-2.5-Flash 配合使用，I2S 在强大的路由和基于技能的基线上不断提高任务质量。与SkillGen相比，任务质量提升达到27.1分，加权令牌使用量减少高达63.2%。随着技能的积累，任务质量会提高，而大模型的参与会减少，并且获得的技能会在以后的小模型决策中重复使用。这些结果将小型与大型合作建立为一个累积的适应过程，其中先前的援助重塑了模型之间未来的分工。",
       "first_seen": "2026-12-05T08:54:20Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.05048",
@@ -1041,7 +1663,7 @@
       "title_zh": "编码时代推测解码的本机草案架构",
       "summary_zh": "现代人工智能越来越依赖于通过迭代生成和编辑代码来解决任务的语言模型代理。重复生成长代码块使得逐个令牌解码成为主要的延迟瓶颈。推测性解码通过将快速草稿模型与并行目标验证相结合来加速生成，同时保留模型输出。与自然语言不同，可执行代码主要由可预测的语法和偶尔被分支点破坏的重复标识符组成。然而，现有的推测解码方法未能利用代码的独特结构。学习起草者依赖于专为单步文本预测而设计的无状态 Transformer 块，而检索方法则停留在精确的子字符串副本上。我们介绍 Spancast，一种具有 Masked Parallel Tree Decoding 的原生非 Transformer 草案架构。 Spancast 用分组状态通道替换 Transformer 层，以实现跨令牌的状态循环，并使用空键注意通过零值键跳过前缀。屏蔽并行树解码草案并行跨越并以恒定的步骤扩展可能的分支。 Spancast 在平均接受长度方面超越了现有的学习和检索基线，降低了目标模型之间的令牌间延迟，并将零样本转移到未见过的目标模型。",
       "first_seen": "2026-12-05T08:54:20Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.04928",
@@ -1098,7 +1720,7 @@
       "title_zh": "通过强化学习实现流视频理解的学习内存更新策略",
       "summary_zh": "流视频理解需要紧凑的内存，以便在新观察到达时保留有用的信息。现有的免训练方法通常使用启发式标准来压缩视觉记忆，而传统的 KV 缓存修剪对混合主干的线性注意层的适用性有限。我们提出了 MURL（内存更新强化学习），这是一个通过强化学习学习递归内存更新的视觉标记保留策略的框架。随着视觉语言主干的冻结，轻量级选择器从保留的历史和新到达的观察中对标记进行评分。历史门将当前上下文分数与存储的重要性估计相结合，以指导重复压缩。我们使用来自冻结主干网的视频级字幕反馈来训练策略。在流协议下的 StreamingBench、OVO-Bench 和 Video-MME 上使用 Qwen3.5-4B 和 Qwen3.5-9B 进行的实验证明了学习内存更新对于流视频理解的有效性。",
       "first_seen": "2026-12-05T08:54:20Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.04869",
@@ -1148,7 +1770,7 @@
       "title_zh": "预算决定起草者：推测解码的交叉熵率",
       "summary_zh": "推测性解码可以让小型起草者提出由大型目标模型验证的标记，而无需更改其输出分布。服务系统以从三个代币链到数百个节点的树的预算运行一名起草者，但起草者经过培训并与单个数字进行比较。我们表明，正确的数字取决于预算。单个草稿标记被接受，其概率由总变异设置，而包含起草者最有可能的前缀的 $B$ 草稿节点树接受大约 $\\log B/C_T(q)$ 标记，其中 $C_T(q)$ 为起草者在目标文本上的交叉熵。我们证明了相关文本的这个速率。预算还选择协议，在小预算下采样链，在大预算下采样树，并且协议规定了起草者应该有多敏锐。我们通过将其概率提高到幂来设置起草者的敏锐度。在三个系列的 13 个起草者中，八个令牌链的最佳清晰度高于 256 个节点树。在测试前固定每个选择的情况下，为 256 节点树校准锐度的成本比重新校准在 8 节点树上多花费不到 1%，但在 8 令牌采样链上多花费 3% 到 7%。在三个较大的 Qwen3 和 Gemma 绘图仪上，从 10 个校准响应中选择的清晰度比未经调节的绘图仪将树对保留响应的目标调用减少了 10% 到 14%。在温度为 1.5 且采用 Llama-3.2-1B 草图模型的 vLLM 中，采样草图运行速度比自回归解码快 1.94 倍，而默认贪婪草图运行速度较慢。因此，起草者应该根据他们的服务预算进行评估，并根据其协议进行调整。",
       "first_seen": "2026-12-05T08:54:20Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.04814",
@@ -1203,7 +1825,7 @@
       "title_zh": "DStreamer：用于高吞吐量服务和在线 RLVR 的接受对齐扩散流式传输",
       "summary_zh": "长格式生成日益成为高通量法学硕士服务和具有可验证奖励的在线强化学习（RLVR）的主要成本。推测性解码通过并行验证多个提案来增加每个目标模型调用的令牌进度，但在面向吞吐量的批量大小下，其有效性取决于随着并发和上下文的增长而保持提案和状态开销较低。在线 RLVR 增加了一个明显的挑战：随着目标策略在训练过程中发生变化，曾经校准过的起草者可能会逐渐变得陈旧。我们引入了 DStreamer，这是一种无损推测解码框架，具有基于单通道扩散的模型内适配器，可重用目标模型的缓存 KV 状态，并且不需要单独的草稿 KV 缓存。 DStreamer 通过一致性蒸馏来热启动适配器，然后在自回归验证下使用与接受一致的强化学习目标来优化提案路径，直接针对确定推测效用的前缀敏感标准。我们在面向吞吐量的机制中评估 DStreamer，其中推测性解码最受提议和状态开销的限制：连续批处理服务、长格式生成和同步在线 RLVR。在 Qwen 和 GPT-OSS 模型中，DStreamer 在并发数为 64-1024 的情况下扩展了服务前沿，在整个评估范围内的性能优于 DFlash 和 EAGLE-3，并且在匹配的每个请求速率下达到比自回归解码高出 3.8 倍的聚合吞吐量，同时不需要单独的草稿 KV 缓存。DStreamer++ 将面向接受的训练扩展到不断发展的策略，同时保持精确的策略推出，在同步 8xH100 训练下在 Qwen3-4B、8B 和 14B 上实现 1.93-2.15 倍的端到端 RLVR 加速，同时保持最终策略质量。",
       "first_seen": "2026-12-05T08:54:20Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.04759",
@@ -1254,7 +1876,7 @@
       "title_zh": "Nostos：在互动世界一代中迈向地方永久性",
       "summary_zh": "当用户探索交互式视频世界并返回到之前的视点时，即使角色和车辆继续移动，周围的场景也应该仍然存在。当前的流媒体世界模型缺乏这种位置的持久性：即使具有完整的终身键值（KV）缓存，过去的令牌仍保留在其原始摄像机视图中，因此场景在返回时会发生漂移。我们推出了 Nostos，一种用于流视频扩散变换器 (DiT) 的视图对齐投影存储器，它仅添加 0.115% 的可训练参数，而无需修改主干或其 KV 缓存。在每个片段中，Nostos 通过 3D 视锥体重叠检索最近和长期滞后的过去视图，将它们扭曲到像素空间中的实时摄像机中，并使用因果可靠性线索重新编码它们。简单地注入扭曲的视图会将移动的主体拖回到过去的姿势。相反，受过因果过去前缀训练的读者使用静态表面先验和空槽交叉注意来重用静态结构并保持前景参与者的连贯性和移动性。仅调节高噪声去噪步骤锚定粗略的 3D 布局，而未调节的低噪声步骤避免在单目扭曲误差下模糊精细纹理。 Nostos 将第三人称游戏循环中的重访背景 PSNR 从原生 Hy-Nomas 的 10.78 dB 提高到 16.46 dB，将 CARLA 中的重访背景 PSNR 从 8.55 dB 提高到 14.46 dB，并将保留的第一人称端点 PSNR 从 9.72 提高到 13.67 dB。在这些基准测试中，它在重访保真度方面也优于 Matrix-Game 3.5、Memorizo​​n 和 SANA-WM，即使它们在纯文本提示上接收到初始帧，并推广到单图像初始化的世界。",
       "first_seen": "2026-12-05T08:54:20Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.04608",
@@ -1303,7 +1925,7 @@
       "title_zh": "更便宜的 LLM 服务基准何时会选择错误的部署？跨车型和发动机的预注册测试",
       "summary_zh": "LLM 服务基准通常将多调用应用程序扁平化为独立的请求。我们将分数保真度与部署选择质量区分开来，测量跨延迟期限内实时校准基线上的平局感知过度选择损失。经过探索性分析后，我们冻结了确认协议，并在 RTX A6000 上跨八种配置、两个 7B 模型以及 vLLM 和 SGLang 评估了新的 GSM8K 测试问题。在所有三个模型引擎块中，保留依赖性的重放在任何截止日期都没有产生正的超额损失；自举上限最多为 3.7 个百分点 (pp)。这是相对于实时校准而言的，实时校准本身的损失达到了 6.7 pp。在最差成员平局损失下，与重放的协议通过集合遏制继承了这一结果，而不是提供独立的证据。 Flattening 的平局集承认 Qwen 部署，vLLM 上的超额损失高达 23.8 pp，SGLang 上的超额损失高达 30.8 pp，两者均为 45.4 s。然而，预先注册的假设，即分歧期限造成的平均损害超过 5 个百分点，在两台发动机上都失败了，而米斯特拉尔则没有表现出积极的超额。探索性平均值从 11.9 个百分点缩减至 4.2 个百分点。事后分析发现，延迟压缩使慢速配置的基准分数饱和，从而产生错误的联系。在统一随机或默认优先的平局决胜法下，Qwen 的峰值超额为 6.1-11.0 pp，超过分歧截止日期的平均超额为 1.9-2.4 pp。重放需要的 GPU 运行时间比扁平化多 5%。证据仅限于一个任务系列、一种 GPU 类型和两次重复；任务引导边界以测量的运行为条件。该研究通过跨期限的选择损失并确认对新任务的探索性影响来评估服务基准。",
       "first_seen": "2026-12-05T08:54:20Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.04363",
@@ -1359,7 +1981,7 @@
       "title_zh": "闪电上下文并行",
       "summary_zh": "上下文并行 (CP) 通过在 GPU 之间对序列进行分片并在它们之间交换查询、键、值或部分输出来扩展对长序列的关注。现有的实现保持注意力内核不变，并通过单独的集合和布局副本交换数据，这使得内核等待传输或在与另一个流重叠时与集合竞争流多处理器。我们提出了 Lightning Context Parallel (LCP)，它将这种通信融合到单个 FlashAttention-4 内核中，支持 Ulysses、K/V 全收集、pass-Q 和统一 CP 算法。在每个线程块中，FlashAttention-4 未使用的扭曲会按照注意力预期的布局通过 NVLink 将 Q、K 和 V 复制到对等 GPU 中，而计算扭曲会在块到达时对其进行处理。在 GPU 计算对另一个 GPU 令牌的注意力的算法中，内核将完成的输出图块写回到该对等点的内存中，并在内核中合并部分输出。这消除了单独的集合和中间布局副本，同时保持所有流式多处理器的专注。在 2、4 和 8 个 NVIDIA B200 GPU 上的双向、流式传输、因果预填充和分块预填充工作负载中，LCP 比 13 个最快的开源 CP 库中最快的 CP 库实现了 1.12 倍、1.23 倍和 1.39 倍的几何平均内核加速。在 vLLM-Omni、SGLang 和 FastFrames 中，LCP 在双向视频上将变压器前向传递延迟减少高达 15%，在流视频上减少 28%，在图像扩散上减少 35%，在 LLM 预填充上减少 4-17%。项目页面：https://a-r-r-o-w.github.io/lightning-context-parallel/",
       "first_seen": "2026-12-04T01:52:43Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.04294",
@@ -1411,7 +2033,7 @@
       "title_zh": "Cadence：规范 LLM 服务中的投机外部性",
       "summary_zh": "推测性解码 (SD) 加速 LLM 推理：一个小模型起草多个标记，目标模型一次性验证这些标记。推测平均吞吐量隐藏了成本：批次中的每个请求都会等待相同的解码步骤，因此一个请求的草稿令牌可以延长所有请求的步骤，而只有草稿令牌被接受的请求才会得到偿还。我们将这种共享成本称为投机外部性：该步骤的延迟超出一个自回归 (AR) 步骤，每个请求生成一个令牌。接受程度因请求和时间而异，接受草稿令牌太少的请求会退化，运行速度比 AR 解码时慢。在 112 个请求的一步中，SGLang 的默认 SD (SGL-SD) 比 AR 解码提高了 13% 的吞吐量，同时 26% 的请求出现了退化。我们引入了 Cadence，这是一种每步控制器，它限制了每个请求的延迟，即与 AR 步骤相比所损失的时间。每个步骤都会为每个请求生成至少一个令牌，因此每个步骤对任何请求延迟的最大影响就是其超出一个 AR 步骤的延迟（在起草之前已知）。因此，上限减少到一个允许的步骤延迟，由最接近其上限的请求设置。在此限制内，只要每个请求有一个空间，“全有或全无”下限将使每个推测步骤验证每个请求的第一个草稿令牌。然后，Cadence 使用一条离线接受曲线（对于每个请求都相同），使用预计会增加最多效用的草案代币来填充此限制内每个可能步骤的其余部分，并运行操作员效用得分最高的曲线。在高负载下的 Qwen3-32B 上（平均 33.8 个请求/秒），Cadence 的吞吐量比 AR 解码提高了 1.30 倍，比 SGL-SD 提高了 1.26 倍，同时降低了回归率（回归请求的比例），从 SGL-SD 的 31.4% 降低到 0.53%。",
       "first_seen": "2026-12-04T01:52:43Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.03959",
@@ -1468,7 +2090,7 @@
       "title_zh": "VP-OBS：多目标最优脑外科医生的视觉标记修剪",
       "summary_zh": "视觉标记修剪减少了多模态语言模型的预填充计算和 KV 缓存成本，但单独选择紧凑子集并不能解决视觉覆盖和注意力聚合的变化。我们提出了 VP-OBS，它通过其与最佳脑外科医生（OBS）的删除补偿原理的结构对应将视觉标记修剪建模为耦合选择和补偿。共享重建目标捕获视觉覆盖、注意力归一化和固定参考输出响应。对于选择，条件内核覆盖迭代地有利于尚未由保留标记表示的信息，并减少密集、冗余视觉方向的影响。为了补偿，有界约束的二次程序计算正重加权系数，调整注意力贡献，同时保留原始保留的嵌入。我们通过任务比较以及对选择和补偿的有针对性的分析来评估跨模型系列、模型大小和视觉标记保留率的 VP-OBS。在 Qwen3-VL-30B-A3B 上，VP-OBS 在 50% 视觉标记保留下实现了 84.36% TextVQA 准确率，而密集模型为 84.72%，在 25% 保留下实现了 88.01% POPE F1 准确率，而密集模型为 88.60%。这些结果突出了通过共享重建目标耦合令牌选择和补偿的价值，以在有限的令牌预算下保留有用的视觉信息。",
       "first_seen": "2026-12-04T01:52:43Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.03685",
@@ -1524,7 +2146,7 @@
       "title_zh": "高带宽闪存是否具有成本效益？对 LLM 服务何时何地获得回报的跨层分析",
       "summary_zh": "随着模型大小和上下文长度的增长，高带宽闪存 (HBF) 为满足大型语言模型 (LLM) 服务的容量需求提供了一种有前景的解决方案。与 HBM 相比，HBF 以更低的每比特成本提供相当的带宽。然而，这些存储成本优势在多大程度上转化为推理成本节省仍不清楚。评估HBF的经济效益需要对其对服务的影响进行跨层分析。现有研究对成本效益的关注有限，要么采用粗略的 HBF 抽象，要么采用耗时的事件驱动模型，并关注孤立的架构或场景。这损害了公平比较，限制了支持成本分析的准确和高效的建模，并使多层次设计空间得不到充分探索。为了解决这一差距，这项工作提出了 HBFCostSim，这是一种用于 HBF 增强 LLM 服务中成本分析的跨层框架。所提出的成本模型量化了每个代币的资本支出，考虑了 SLO 约束的吞吐量、获取成本、生命周期和残值。 HBFCostSim 集成了本机 vLLM 调度、多样化架构和数据放置以及捕获内部闪存机制的高效行为 HBF 模型。通过对调度执行反馈和详细闪存行为进行建模，该框架相对于 GPU 测量的平均误差为 2.01%，相对于内部事件驱动的 HBF 模型的平均误差为 5.10%。对 HBF 组织、架构设计和系统配置的多层次探索提供了从经济角度的设计见解。",
       "first_seen": "2026-12-04T01:52:43Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.03651",
@@ -1586,7 +2208,7 @@
       "title_zh": "AutoCache：LLM 前缀缓存压缩的代理搜索",
       "summary_zh": "存储和重用计算状态允许 LLM 服务系统避免共享前缀的冗余预填充计算，从而减少第一个令牌的时间。然而，随着上下文长度和可重用前缀数量的增长，有限的缓存容量迫使驱逐和昂贵的重新计算，使得存储效率变得至关重要。现代混合架构除了 KV 缓存之外还维护循环和滑动窗口状态，从而需要考虑模型架构、工作负载特征和重建成本的压缩策略，使这一挑战变得更加复杂。我们提出了 AutoCache，一个代理驱动的框架，可以自动发现前缀缓存的压缩和重建程序。给定模型、数据集和准确性目标，AutoCache 探索压缩技术的大组合空间，以组成有效的缓存压缩配方、改进现有方法并发现特定于数据和模型架构的压缩机会。在具有 32K 上下文的 RULER 基准测试中，AutoCache 在 Qwen3.5-9B 上实现了 291.1 倍的 KV 缓存压缩，而最强评估基准的压缩率为 16.0 倍。它通过以难以手动设计的方式组合分解、量化、熵编码和高显着性缓存条目的保护来实现这一点。更重要的是，AutoCache 可以无缝地将压缩从 KV 缓存扩展到混合模型中的循环状态。通过发现和利用这些循环状态中以前未利用的低秩结构，AutoCache 实现了总缓存内存占用量的 222.6 倍压缩。这些结果证明了自动发现针对模型架构和工作负载量身定制的压缩算法的潜力，从而为 LLM 服务提供存储效率更高的前缀缓存。",
       "first_seen": "2026-12-04T01:52:43Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.03576",
@@ -1641,7 +2263,7 @@
       "title_zh": "远，而不仅仅是长：是什么限制了长上下文推测解码",
       "summary_zh": "推测性解码可加快大型语言模型的速度：一个小型起草者提出几个标记，目标模型一步验证它们。然而，对于目标处理良好的长输入，广泛使用的绘图器的接受度急剧下降。我们发现，这种下降主要来自于距离：当起草者需要的文本远在其有效范围（即训练中遇到的并且可以关注的最远距离）内时，起草者会保持其接受性，而一旦文本位于更远的地方，起草者就会失去大部分接受性。较长的输入也会降低接受度，但程度较小。我们在几个目标的 EAGLE-3、DFlash 和 DSpark 起草者中观察到了这种邻近法则，无论是训练还是注意力窗口设置的范围。这就引出了一个放置原则：当一种方法将所需的文本放置在有效范围内时，它可以恢复大部分失去的接受度。作为应用这一原则的一种方法，我们提出了 FreeLong，一种免训练且无损的方法，可将所需文本移动到起草者的有效范围内。目标用自己的注意力选择所需的句子，起草者在 2K 令牌工作集中仅读取这些句子和最新的令牌。在 32K 和 128K 代币的十个发布的起草者中，FreeLong 将 RULER 上的接受度提高到原始起草者的 1.8-2.6 倍，在 AgentLongBench 上提高到 1.2-2.6 倍。在 SGLang 中，它的解码速度比单独的目标快 1.6-6.6 倍，比原始起草者快 1.2-2.3 倍。",
       "first_seen": "2026-12-04T01:52:43Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.03418",
@@ -1691,7 +2313,7 @@
       "title_zh": "LoopD：循环语言模型的扩散起草",
       "summary_zh": "循环 Transformer 通过跨循环深度重复应用 Transformer 块的共享堆栈，以紧凑的参数大小实现强大的性能。然而，与参数大小相当的标准 Transformer 相比，它们会产生更高的解码延迟，因为每个令牌必须按顺序通过所有循环深度，并且在每个深度再次访问共享权重。最近的流水线自推测解码方法通过从早期循环状态起草令牌并在同一批次中以不同深度推进令牌来减少这种延迟，但它们没有充分利用浅循环来并行起草多个令牌，并且仍然花费可能与验证重叠的连续步骤进行起草。因此，我们提出了 LoopD，一种自推测解码框架，其中目标模型的单个浅循环采用轻量级低秩参数，充当扩散起草者，并行提出未来令牌块。为了保持起草远离关键路径，我们将其嵌入到令牌树调度程序中：每个块都以相同的前向步骤起草，该前向步骤在更深的循环深度上推进较早的令牌，并且来自浅循环的提前退出预测被保留为后备分支，因此起草不花费顺序步骤，并且被拒绝的草案不需要拖延管道。在 Ouro-1.4B 上跨五个推理和编码基准的贪婪解码下，LoopD 与具有相同位输出的自回归解码相比，实现了高达 5.76$\\times$ 的解码加速，在每个基准上都优于 LoopSpec 和 LoopAhead，并将每个令牌的顺序递归步骤数减少了高达 8.7$\\times$。",
       "first_seen": "2026-12-04T01:52:43Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.03240",
@@ -1742,7 +2364,7 @@
       "title_zh": "策略强制：学习用于 AR 视频生成的 KV 缓存屏蔽策略",
       "summary_zh": "现有的强制策略通过保留选定的历史键值 (KV) 缓存条目来减轻自回归视频扩散模型中的漂移。然而，这种基于规则的保留可能会限制动态场景的演变，引入视觉伪影，并在迅速变化的情况下传播错误。这些限制源于未能区分有用的历史和冲突的历史，并解释了其在去噪步骤和提示更改中的不同效用。为了解决这些限制，我们在这里提出了一个框架，策略强制，它学习一种轻量级策略，在每个去噪步骤中选择性地屏蔽缓存的帧，使其免受冻结生成器的关注。由于每个缓存条目的效用取决于其他缓存条目的剩余，因此单个视频级奖励无法对单个屏蔽决策提供足够的监督。因此，我们将缓存屏蔽制定为马尔可夫决策过程（MDP），该过程在共享条件下使用反事实比较顺序删除缓存的帧。我们表明，我们的策略提高了一分钟长视频的时间一致性和视觉质量，无需重新训练即可转移到其他生成器，并与单独的特定于任务的策略组合用于多提示生成。",
       "first_seen": "2026-12-04T01:52:43Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.03052",
@@ -1791,7 +2413,7 @@
       "title_zh": "Strassen-Winograd 矩阵乘法和苹果芯片：两个快速结合的东西",
       "summary_zh": "在 Apple Silicon 上服务的本地大语言模型 (LLM) 中，矩阵乘法占提示处理（预填充）运行时间的 84--94%。统一内存 Apple M1--M4 系统的设计具有相对平衡的计算/内存带宽比，这使得使用 Strassen-Winograd 式次三次矩阵乘法算法是值得的：这些算法以额外内存流量为代价减少了总计算量。 DropKS 是系统 GEMM 库的轻量级包装器，可加速大型（大约 2,048 x 2,048 及更大）矩阵乘法。它将优化的 Strassen-Winograd 实现与 LLM 特定的反量化折叠到相邻运算符相结合，并通过选择性地剥离具有大值的行（<bos> 剥离）来纠正 SW 算法在低精度下容易受到影响的重要数值误差源。在 mlx-lm 中端到端，DropKS 将 Llama-3 中的首次令牌时间 (TTFT) 缩短了 5.5--12.3%。在 4 位和 8 位量化 8B (Llama-3) 和 27B (Qwen 3.8) 模型上，它提供的技术组合可将 TTFT 减少 8.5--20%，同时保留语料库困惑度和令牌一致性。",
       "first_seen": "2026-12-04T01:52:43Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.03029",
@@ -1841,7 +2463,7 @@
       "title_zh": "KV 缓存的局部仿射量化：从共享范围到预测误差",
       "summary_zh": "本地四位 KV 缓存量化在某些模型上保留了语言模型质量，但在其他模型上却严重失败。在八个模型中，我们发现值损失较小，但键敏感度差异很大。我们调查了这种变化的根源：消耗共享密钥范围的持久通道偏移。固定偏移量会取消精确的 softmax 注意力，但舍入可以将其转变为位置变化误差，从而改变相对 logits。本机密钥测量表明，罕见的舍入代码变化导致了大​​量的时间误差能量。在两种偏置架构中，旋转键投影偏置几乎解释了所有测量到的第一层键能量。在量化之前减去它并在量化之后恢复它可以修复严重的四位退化； StableLM 还受益于跟踪其位置轨迹，而不是仅删除其固定均值。为了定位预测效果，我们先拟合完整的基线和中心网格，然后再将重构输出替换到移位坐标或其块邻居上。移位坐标输出足以满足 Qwen2.5 中几乎所有的四位恢复。在两位上，相邻输出变得重要，其属性取决于所选坐标。局部重建误差和注意力分散可以改善，而预测损失会恶化。整个模型比较建立了一个实际限制：居中修复了保留的通道分组布局，而令牌分组则在测试面板上的两位键上提供了较低的损失。该研究将共享范围与预测误差联系起来，并将固定偏移去除与位置分量的重建分开。",
       "first_seen": "2026-12-04T01:52:43Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.03021",
@@ -1893,7 +2515,7 @@
       "title_zh": "LLM 服务的多信号内部状态在线质量监控",
       "summary_zh": "内部状态探测器可以在 LLM 仍在生成时标记幻觉、不安全输出和提示注入，而成本只是文本法官的一小部分。生产部署同时需要许多此类探测器，根据请求选择并读取不同的层和令牌。然而，服务引擎通过连续批处理的请求重播 CUDA 图，没有留下干净的方式来实现激活：主机挂钩放弃图重播，图内探测内核减慢每个解码步骤，并且无论监视器是否需要它们，数据收集层都会复制固定层。我们提出了 MISO（\\emph{多信号内部状态在线}监控），这是一种基于一个想法的 LLM 服务系统：集成每个 \\emph{观察} 的监控，一个请求在一层和步骤的激活，而不是每个探测。由于探测需求稀疏且重叠，MISO 将所有活动监视器编译为每步捕获计划，在未更改的 CUDA 图形内捕获每个计划的观察结果，并在图形外部的监视器之间共享。在 vLLM 上，MISO 默认情况下最多增加 0.4% 的 TPOT 中位数，在 16 台显示器压力下增加 1.4--3.8%，而对于仅支持 16 台显示器中的 9 台的图内内核，增加 8.6--13.4%。它导出的字节数比静态捕获少 67 倍，并支持多代理防护，将 AutoGen 中的劫持传播从 52% 减少到 8%。",
       "first_seen": "2026-12-04T01:52:43Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.02987",
@@ -1949,7 +2571,7 @@
       "title_zh": "PACER：通过资源感知专家预取和缓存加速高带宽闪存上的专家混合 LLM 推理",
       "summary_zh": "前沿专家混合 (MoE) 大型语言模型 (LLM) 的权重超过了现代加速器的封装内存容量。高带宽闪存 (HBF) 通过以高带宽内存 (HBM) 的形式堆叠 NAND 闪存芯片来解决这一容量差距。然而，MoE 模型的稀疏和动态专家选择限制了需求驱动的 HBF 控制器的性能。一种可能的解决方案是提前预取专家，就像 MoE 卸载系统所做的那样。我们的目标是通过有效地将专家从 HBF 预取到 HBM 来提高配备 HBF 的推理加速器上 MoE LLM 推理的解码吞吐量。为此，我们提出PACER（在读干扰下预取和缓存专家）。 PACER的核心思想是让专家预取资源感知，这样预取只使用推理加速器空闲的HBM带宽、KV缓存不占用的HBM容量以及HBM中存储专家节省的闪存读取。 PACER 在软件和硬件中利用了这一关键理念。在软件中，PACER 运行时通过提示保护的替换策略来管理 HBM 专家缓存，该策略可以保护预取的专家不被逐出，直到其层的专家内核完成。在硬件中，PACER 控制器包括 (i) 复制保留读取单元，该单元根据预取专家的需求读取，而不是从 HBF 读取这些专家；(ii) HBM 写入节流引擎，限制预取专家的 HBM 写入；以及 (iii) 生命周期控制引擎，将无用预取的闪存读取限制为在 HBM 中存储专家保存的闪存读取。",
       "first_seen": "2026-12-04T01:52:43Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.02985",
@@ -2002,7 +2624,7 @@
       "title_zh": "LinearSpec：从目标内存中起草，用于混合视觉语言模型中的长上下文推测解码",
       "summary_zh": "推测性解码可在不改变输出的情况下加快视觉语言模型 (VLM) 的速度，但 DFlash 等块起草器在上下文方面的扩展性很差：每个起草器都保留自己的提示键值 (KV) 缓存，这会消耗 GPU 内存和预填充，并且随着文档的增长，其接受度也会下降。混合 VLM 已经保存了上下文的记忆：门控 DeltaNet (GDN) 层的固定大小状态和一些全注意力层的 KV 缓存。我们提出了 LinearSpec，一个绘图器，可以就地读取该内存，而不是构建自己的内存。它的四层从目标 VLM 的前四层（三个 GDN 层和最后一个注意力层）开始，继续目标的 GDN 状态并关注该注意力层的 KV 缓存，因此 LinearSpec 不需要 KV 缓存或自己的预填充。入口投影估计这些层的输入，而连续的 GDN 头则根据较早的草稿来调整每个草稿。 LinearSpec 使用与 DFlash 和 DSpark（带有顺序头的 DFlash 骨干网）相同的数据进行训练，并在 Qwen3.5-4B 上的 SGLang 中运行，LinearSpec 在短提示上与 DFlash 相匹配。在以页面图像形式提供的 128K 令牌文档上，它的解码速度比 DFlash 快 17%，比 DSpark 快 9%。对于有关表格、图表和图形的文档问题，增益有效，对于没有字幕的视频，增益较小。如果没有草稿 KV 缓存，GPU 内存中可以容纳更多并发请求。收益延续到 Qwen3.5-2B 和 9B。",
       "first_seen": "2026-12-04T01:52:43Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.02954",
@@ -2050,7 +2672,7 @@
       "title_zh": "超越路由翻转：MoE 强化学习的非对称沉默、相位分岔和按位精确诊断",
       "summary_zh": "先前的工作将训练推理失配与 RL 不稳定性和 MoE 路由翻转联系起来，但仍然没有解决路由重放中存在多少失配、上游 BF16 发散如何与固定权重的 PPO 裁剪相互作用，以及为什么更大的失配在网上表现得非单调。使用跨三个 MoE 系列（16-48 层）和 15 次 GRPO 运行的按位精确参考，我们定量地解决了所有三个问题。我们的行缩放 Ozaki 整数参考将 BF16 路由翻转从 OLMoE-1B-7B (16L) 上的 40.4%、DeepSeek-V2-Lite (26L) 上的 59.7% 和 Qwen3-30B-A3B-Base (48L) 上的 95.8% 减少到 0.000% ($|Δ\\mathrm{ppl}| \\le 0.04\\%$)，RTX 4090、A100、H100 和 487 万个在线 RL 代币之间的分歧为零；全层整数 KV 缓存将其 A100 解码器速度提高了 14.16 美元\\times$（223.5 至 15.6 秒，0/788.6M BF16 差异）。当不匹配进入截断的 GRPO 比率时，PPO 截断（而不是单独的比率重新加权）会引起不对称沉默，抑制高熵正优势信号 ~2:1 相对于负信号（-3.17% 与 -1.66%，由 3,427 个未剪辑的 $A<0，r>1.2$ 代币驱动；100/100 批次）。路由翻转在深度上级联 $14.7\\times$，但解释了约 70% 的沉默，在单步路由重放之外留下了约 30% 的零翻转底限；矛盾的是，低熵令牌在 0.00% 沉默的情况下翻转路线更多（48.3% vs. 42.1%），并且在预填充位置 0 (1.09%) 处沉默峰值而不是序列尾部。最后，温暖的 AdamW 曲率抑制了步长 50 参数的偏移 $4.6$--$14.5\\times$，低于冷启动探针，并且在线部署将本地剪切与端点解耦：本机记录的运行在 3/3 种子中过度锐化（探索性 -2.58 pp，可靠解决项目上净下降的 74.5%），而 $10\\times$ 较重的噪声剪切块锐化3/3 种子，产生正交相分岔和零预注册相互作用（+0.20 pp，90% CI [-5.60，+6.00]）。",
       "first_seen": "2026-12-04T01:52:43Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.02898",
@@ -2109,7 +2731,7 @@
       "title_zh": "$μ$Smith：最快的专业 LLM 服务引擎的代理工厂",
       "summary_zh": "软件工程长期以来一直围绕人类专家工作的稀缺性进行组织，这导致了通用性和模块化，将系统分为抽象层。作为一个典型的例子，通用 LLM 服务引擎（例如 vLLM 和 SGLang）被分成可重用的组件，以支持来自同一代码库的许多模型、硬件和用例。然而，最佳性能需要跨越边界的专业化，而通用引擎则在性能上留下了很大的空白。我们表明，编码代理通过规避人类专家努力的潜在稀缺性来解决这种紧张局势。如果提供正确的指导，代理可以从头开始为给定的模型、硬件和用例构建专门的服务引擎，应用对人类来说令人筋疲力尽的优化，例如复杂的内核融合和重叠。我们提出 $μ$Smith，一个服务引擎工厂，其中包含引擎构建块和代理优化方法。在 $μ$Smith 中，每个服务步骤都是从源代码编译的内核的显式图，以便代理控制每个内核的实现方式、哪些内核被融合以及它们如何重叠。在我们对 NVIDIA GB300 上的六个模型进行的实验中，代理构建的专用引擎在整个帕累托前沿上优于已发布的最佳 vLLM、SGLang 和 TensorRT-LLM 结果。它们以相同的每用户速度为每个 GPU 提供高达 16.0 倍的吞吐量，并为单个用户提供高达 1.70 倍的速度。 $μ$Smith 还涵盖通用引擎不支持的部署。对于较旧的 NVIDIA A100 上的 DeepSeek-V4.1-Flash，代理们在 3 天内构建了一个引擎，该引擎的每个 GPU 吞吐量是较新的 NVIDIA H100 上已发布的最佳 vLLM 结果的 1.72 倍。这些结果预示着一个充满活力的未来，与当今的通用发动机相比，专用服务发动机是“定制”的，具有惊人的性能。",
       "first_seen": "2026-12-04T01:52:43Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.02447",
@@ -2171,7 +2793,7 @@
       "title_zh": "SpatialPaw：将空间推​​理委托给快速、轻量级的免训练代理",
       "summary_zh": "多步空间代理通过跨轮规划和编写工具调用代码来实现强大的 3D/4D 推理，但这种迭代循环即使在大型模型上也会导致大量的多轮解码和工具延迟，并且由于未恢复的代码错误、重复的感知调用和误读的视觉输出，在轻量级视觉语言模型 (VLM) 上陷入困境。我们提出了 SpatialPaw，这是一种免训练的代理框架，它将 3D 空间计算从 VLM 委托给外部模块，用紧凑文本的直接回答取代多轮代码生成。给定一个问题，VLM 选择相关对象、关键帧和视点，然后计算其 3D 位置和运动并将其汇总在紧凑的文本图中。 VLM 仅预填充视频、问题和文本图一次，并重用生成的 KV 缓存来并行生成多个答案以进行多数投票，从而大大减少冗余计算和推理延迟。无需任何训练，SpatialPaw 就能泛化整个模型系列和骨干网，从 0.8B 到 125B。凭借 4B 主干，它在七个基准测试中排名第一，优于空间微调模型和基于训练的代理，同时运行速度比无训练代理快 2.7 倍至 7.1 倍，在 125B 时，它实现了与最新的多步代理竞争的准确性，同时运行速度提高了 10.6 倍。",
       "first_seen": "2026-12-02T22:32:48Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.02425",
@@ -2224,7 +2846,7 @@
       "title_zh": "表征法学硕士中的潜在推理动态",
       "summary_zh": "LLM 中的推理通常通过两种不同的机制来解释：离散标记的自回归生成和连续潜在状态的循环细化。两者都通过增加推理时间计算来提高性能，但现成的、基于令牌的模型推理背后的连续计算动态尚未被直接观察到。我们通过将基于令牌的推理形式化为 KV 缓存前缀上的状态转换，并使用 KV 缓存 VAE 压缩这个高维空间来弥补这一差距。我们更广泛的目标是表征这些推理动态并更好地理解驱动它们的底层计算。分析由此产生的状态空间动力学，我们发现标准自回归 LLM 隐含地执行潜在推理：它们的轨迹密切模仿误差盆地的下降。特定的令牌驱动这种下降，一些快速利用误差梯度，另一些则逃离局部最小值进行探索。我们发现轨迹相对稳定，在偏离策略扰动后迅速恢复其下降路径。应用这些机制见解，我们通过优化轨迹深度和广度之间的代币预算权衡来改善推理时间缩放。具体来说，我们证明了初始化不同的潜在“随机种子”，就像普通梯度下降一样，将轨迹引导向不同的局部最小值，并在正确答案中产生更大的多样性。最后，我们发现强化学习后训练重塑了潜在空间以包含更少的盆地，同时更快、更有可能收敛到与性能改进相关的盆地。",
       "first_seen": "2026-12-02T22:32:48Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.02368",
@@ -2274,7 +2896,7 @@
       "title_zh": "更短的序列，更快的模型：序列长度压缩作为 LLM 训练和推理的可堆叠原语",
       "summary_zh": "仅解码器 LLM 的效率通常通过降低每个 token 的注意力成本来提高：减少 KV 缓存大小、限制感受野或替换注意力运算符。所有这些都使得流经网络的 token 数量保持不变，因此 FFN 和 token-wise 投影继续随着完整序列长度的扩展而扩展，并且在大多数情况下，注意力成本也是如此。确实缩短序列的现有方法通过重组生成、单独的解码器或事后应用于冻结模型的压缩在其他地方付出了代价。我们证明这两者都不是必要的：嵌入层和其他不变的变压器主干之间的单个归一化投影模块足以预训练仅解码器的LLM，该LLM在压缩序列上本机运行，包括它生成的令牌。一次覆盖每个自回归解码状态的训练结构消除了训练推理不匹配，并且不需要超出压缩因子 $X$ 的超参数。在 79M--537M 规模的受控实验中，测量的吞吐量高达 7B 个参数，随着模型的增长，质量接近与未压缩的基线相当（在 $2\\times$ 压缩和 537M 参数下接近同等），而序列长度压缩同时加速预填充、解码和训练，并与 GQA 相乘叠加，在 1M 上下文中预填充加速接近 $X^2$，所有这些都不需要新的推理内核。因此，序列长度是模型的可训练属性：压缩序列长度可以缩短网络的每个部分，并与现有的效率方法相结合。",
       "first_seen": "2026-12-02T22:32:48Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.02283",
@@ -2328,7 +2950,7 @@
       "title_zh": "锚点：程序技能的摊销 KV 缓存压缩",
       "summary_zh": "LLM 代理越来越依赖于长程序技能：提示打包工具模式和调用指令，这些指令在每个请求上消耗大量上下文。 KV 缓存压缩有望通过在单次前向传递中为看不见的技能发出压缩的 KV 前缀来回收此预算，但现有方法在程序技能方面表现不佳，会产生丢失或不准确的工具调用。我们确定了这背后的一个关键训练机制，即锚定效应：当顺序训练知识保存（重建）和指令遵循（工具调用）目标时，第二阶段会擦除第一阶段存储的大部分内容，导致最终工具调用准确性不理想。因此，我们提出了 ANCHOR（带有保留重建的摊销神经 KV 压缩），这是一种通过在策略蒸馏进行训练的发射器网络，以低权重重建目标为锚定，可以保持存储的知识完整，同时提高工具调用的保真度。我们还发现，评估技能压缩仍然是一个悬而未决的问题：在一些现有的代理基准上，强基础模型在没有上下文技能的情况下得分几乎一样好，没有留下空间来衡量压缩前缀保留的内容。因此，我们建议 DomainBench：来自 100 种程序技能的 716 个任务，仅根据上下文中的技能来回答，并按三个嵌套粒度（工具名称、参数键和参数值）的工具调用进行评分。在 4 倍压缩时，ANCHOR 在两个 LLM 主干上恢复了 65.1% 和 58.9% 的全上下文工具使用保真度，而四种基线方法的恢复率为 5.5--45.0%。",
       "first_seen": "2026-12-02T22:32:48Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.02229",
@@ -2395,7 +3017,7 @@
       "title_zh": "格子：从表格基础模型到通用预测系统",
       "summary_zh": "大规模的预训练使基础模型能够获得可转移的生成能力。作为内容生成的补充，预测旨在从观察到的数据推断未知结果，并构成智能系统的基本能力。我们推出了 Lattice，这是一系列表格基础模型，被设计为通用预测系统的预测核心。通过大规模的综合预训练，莱迪思获得了可转移的预测能力，并通过上下文学习无需微调即可适应新任务。我们开发了具有大约 10M 和 38M 参数的分类和回归模型。对 TabArena、TALENT、BeyondArena 和 TabBench-Bio 的评估表明，Lattice 的性能优于强大的特定任务表格方法，并且与同等大小的表格基础模型具有竞争力，并且在预测准确性和推理效率之间具有有利的权衡。我们的原生多输出模型 Lattice-MT 可跨目标共享计算，从而大幅降低推理成本，同时保持有竞争力的预测质量。 Lattice 仅针对合成表格任务进行预训练，还可以直接转移到冻结图像和音频嵌入，以进行少样本分类，而无需进行特定于模态的训练。对于更广泛的应用，我们引入了预测框架，它将特定于领域的问题映射到统一的上下文查询预测接口，并将预测转换为特定于应用程序的输出或决策。我们展示了其在机器人操作、基于游戏的决策、EEG 解码、SAT 求解器选择、因果效应估计和黑盒优化方面的有效性。这些结果证明了预训练预测能力在目标结构、输入模式和应用领域的可重用性，为通用预测系统奠定了基础。",
       "first_seen": "2026-12-02T22:32:48Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.02056",
@@ -2447,7 +3069,7 @@
       "title_zh": "超越Pointwise：学习全球排名偏好以实现高效的LLM重新排名",
       "summary_zh": "大型语言模型重新排序主要遵循逐点或列表范式。逐点重新排序器独立地对查询-段落对进行评分，因此支持并行推理，但传统的逐点训练并不直接限制查询内候选排序。列表重排序器联合公开候选者并学习此类全局排名偏好，但它们的候选窗口和顺序排名生成会导致更高的延迟。学习全球排名偏好是否一定需要昂贵的列表推理？我们用 GloP 来回答这个问题，它将比较感知训练与列表部署分离开来。在训练期间，GloP 通过查询对候选者进行分组，导出每个观察到的候选者排序所隐含的所有严格排名偏好，并将 RankNet 应用于令牌衍生分数以及令牌交叉熵。在推理时，查询分组和排名损失被删除，并且模型独立地对候选者进行评分，就像逐点重新排名一样。在 BEIR、BRIGHT 和 TREC-DL 的三个主干网中，GloP 始终优于其点式和列表式同行，同时保持点式推理效率。在强大的基线下，它在每个基准上实现了最高的平均 NDCG@10，优于代表性的逐点和列表重排序器以及通过思想链推理增强的重排序器。作为插件目标，GloP 还改进了现有微调重新排序器的 12 个聚合结果中的 11 个。这些发现表明，全局排名偏好可以增强排名有效性，而无需将列表计算导入到部署中。",
       "first_seen": "2026-12-02T22:32:48Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.02036",
@@ -2503,7 +3125,7 @@
       "title_zh": "SealKV：精确的低位 KV 压缩，可实现更快的 LLM 推理",
       "summary_zh": "长上下文推理和代理工作负载使键值 (KV) 缓存成为 LLM 服务的主要成本：它在每个解码步骤中都会重新读取，并随着每个生成的令牌而增长，限制了解码速度和并发性。仅当它结合了高质量、低内存使用和快速服务时，对其进行压缩才有意义，但现有的量化方法至少会牺牲一个：它们需要离线校准，在低位宽下会失去精度，或者在没有测量加速的情况下节省内存。我们引入 SealKV，这是第一个通过将网格编码量化引入持续增长的缓存来实现这三个目标的 KV 缓存压缩方法。我们的主要见解是，量化可以在密封块中进行，每个块仅在其所有代币到达后才进行编码；密封将网格编码与最新的令牌解耦，并公开由相邻令牌共享的可减去的每通道偏移量，仅旋转无法消除该偏移量；减去它还可以将 GPT-OSS-120B 检索中的三个现有量化器提升最多 32 个点。我们还观察到，较短的网格在网上是可以承受的，而且损失很小：代码的质量对窗口大小的影响远小于其编码成本对窗口大小的影响。共同设计的融合反量化注意力内核直接读取代码并重建寄存器中的值，而不将它们写回内存。在没有校准的情况下，SealKV 在三位及以上位上实际上是无损的，在两位位上是最先进的，它将 KV 缓存内存缩小了 6.6 倍，同时在 Qwen3-14B 上损失了 0.37 分，并超过了所有评估的基线。 SealKV 端到端集成到 vLLM 中，将 64K 环境下的峰值解码吞吐量提高到 BF16（4 位）的 2.81 倍和 2 位（2 位）的 3.44 倍，领先于所有评估的基准。",
       "first_seen": "2026-12-02T22:32:48Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.01990",
@@ -2555,7 +3177,7 @@
       "title_zh": "RIVET：用于 MoE 自推测解码的路由器通知、验证者引导的专家定制",
       "summary_zh": "自推测解码通过从目标模型派生的低成本起草器加速大型语言模型推理，避免单独的训练、存储和部署。现有方法主要针对密集模型并跳过整个层或模块，没有充分利用专家混合模型的专家级稀疏性。此外，它们的加速潜力通常会随着批量大小的增加而减弱。因此，关键的挑战是为教育部法学硕士构建免训练的稀疏草案路径，以适应输入环境和投机轮动态。我们推出了 RIVET，这是一种适用于 MoE LLM 的免训练且无损的自推测解码框架。 RIVET 通过三级决策层次结构构建稀疏草案路径：历史验证者反馈识别影响较小的 FFN 层以供后轮跳过，路由器统计数据分配每层专家预算，路由器分数选择活跃专家。完整的目标模型使用标准推测接受规则验证这些草稿，保留其输出分布。我们使用端到端挂钟测量来评估不同生成任务中的 RIVET。与普通 MoE 自回归解码相比，RIVET 实现了高达 1.55 美元的加速，并且随着批量大小的增加，保留了较大比例的第一批加速。",
       "first_seen": "2026-12-02T22:32:48Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.01902",
@@ -2610,7 +3232,7 @@
       "title_zh": "PickPack：通过稀疏注意力将上下文扩展扩展到数百万个代币",
       "summary_zh": "由于应用范围不断扩大，人工智能的长上下文处理和长格式生成变得越来越普遍，特别是随着向代理工作负载的过渡。代理是长期存在的，持续生产和消耗令牌流，并根据其整个交互历史记录做出后续响应；多代理系统可以进一步放大这个代币数量。因此，能够处理长上下文的模型越来越有必要，但使用较大上下文窗口进行训练的成本很高，因此大多数模型都使用 32K 到 256K token 的窗口进行训练。应用程序需求可以扩展到数百万个令牌，这就产生了免训练上下文扩展的需求。免训练上下文扩展提出了两个关键挑战：（1）分布外上下文嵌入，其中不可见的上下文长度可能会将注意力分布从训练期间看到的分布转移开，（2）计算复杂性，因为注意力的二次成本使得处理数百万个令牌变得昂贵。我们提出了 PickPack，它在单个 FlashAttention 过程中使用两个可组合运算符来解决这两个挑战：Pack 将每个查询密钥对映射到训练窗口内的相对位置，而 Pick 使用 pre-softmax logits 来动态决定要跳过哪些关键块。在稀疏度为 50% 的情况下，PickPack 在八个 Qwen3 模型大小和上下文长度中的七个上比单独的 Pack 更准确，并且速度提高了 1.2 倍。与发布 Qwen2.5、Qwen3.5 和 Qwen3.8 模型附带的配方相比，从 128K 到 100 万个令牌，它的准确度提高了 1.0-11.0 点，速度提高了 1.2 倍，在 400 万个令牌时准确度提高了 11.6 点，是 Qwen3.5-9B 训练窗口的 16 倍。",
       "first_seen": "2026-12-02T22:32:48Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.01823",
@@ -2669,7 +3291,7 @@
       "title_zh": "双频注意力：通过轻量级块稀疏性估计进行高效的 LLM 推理",
       "summary_zh": "随着大型语言模型（LLM）扩展到更长的上下文窗口，自注意力的二次复杂度在推理预填充阶段造成了严重的延迟瓶颈。现有的稀疏注意力方法常常难以平衡计算效率和推理精度。为了解决这个问题，我们提出了双频注意力（DBA），一种免训练的动态稀疏注意力机制。 DBA 采用轻量级估计器，利用双频带采样和张量折叠来有效识别高重要性的注意力块。此外，它还引入了紧凑块掩码（CBM），可减少块掩码存储并指导硬件对齐的块稀疏内核跳过未选定块的计算和内存访问。使用 Llama-3.1-8B-Instruct 进行的评估表明，在 NVIDIA A100 GPU 上，DBA 的整体模型预填充速度比 FlashAttention 2 提高了 2.07 倍，在 NVIDIA H20 GPU 上比 FlashAttention 3 提高了 1.82 倍，上下文长度均为 128K 令牌。与密集注意力相比，DBA 在 6 个输入长度上的 RULER 上平均得分低 0.5 分，在 LongBench 上得分高 0.23 分。此外，在HunyuanVideo实验中，DBA使用密集注意力输出作为参考，获得了与XAttention相当的帧级相似度得分。总体而言，DBA 为加速长上下文 LLM 预填提供了实用的解决方案。",
       "first_seen": "2026-12-02T22:32:48Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.01782",
@@ -2722,7 +3344,7 @@
       "title_zh": "AlignKV：通过未来使用的蒸馏和块对齐 KV 选择来恢复精确的证据",
       "summary_zh": "KV 缓存压缩减少了长上下文 LLM 推理的内存占用和内存访问开销，同时通常保持聚合推理质量。大多数现有方法依赖于手工设计的启发式方法，例如累积的注意力分数或固定的位置规则，来估计令牌的重要性并驱逐低价值的令牌。然而，我们的实证分析表明，令牌级保留决策可能会破坏关键证据的连续性，导致低冗余跨度不完整且常常支离破碎，这与较差的精确召回性能相一致。我们将这种结构化故障模式称为保留碎片，并构建了 Flag-in-Haystack，这是一个针对连续低冗余跨度（包括 UUID 和 Base64 字符串）的诊断基准，以测量缓存驱逐后的精确恢复。我们提出 AlignKV，它选择连续的块作为主要保留单元，并将 FullKV 未来使用注意力提炼成轻量级的 75,778 参数块对齐评分器以及固定预算的结构化选择。在 $B = 512$ 的 Llama-3.1-8B-Instruct 上，AlignKV 实现了 90.6% (116/128) 的精确跨度恢复，接近 FullKV 的 95.3% (122/128)，并远远超过我们匹配的启发式控制的 14.8% (19/128；SnapKV：9.4%，12/128)。与三个预先指定的压缩比较器相比，它在验证性 RULER-Test 分割上也达到了 84.89（相对于 72.22--76.03），在 LongBench 上达到了 47.70（相对于 47.67--47.82），四种方法之间没有可检测到的总计 LongBench 差异。消融表明，对于 UUID 等高熵字符串的学习评分器来说，即时负对数似然特别有用。提取未来注意力而不是使用跨度标签在更广泛的 RULER 任务组合上提供了最明显的好处，而不是在 Flag 精确恢复上。",
       "first_seen": "2026-12-02T22:32:48Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.01720",
@@ -2775,7 +3397,7 @@
       "title_zh": "PéPITE：保留位置的图像令牌排除，以实现高效的 GUI 接地",
       "summary_zh": "GUI 基础模型将自然语言指令和屏幕截图映射到点击位置，是计算机使用代理的核心，而图像令牌占据了其大部分服务成本：预填充计算、KV 缓存和图像嵌入缓存容​​量。我们引入了位置保留图像标记排除（PéPITE），这是一种免训练方法，通过视觉编码器嵌入的平均成对余弦相似度对每个图像标记的冗余进行评分，并丢弃最冗余的部分 $ρ$。大多数令牌缩减方法会合并令牌或对剩余令牌重新编号，这会丢弃定位所依赖的空间标识；并发 GUI 特定方法保留位置，但从像素统计数据或根据指令条件的训练有素的记分器中选择标记，这会阻止缓存。 PéPITE 将每个剩余的标记保留在其原始 2D 位置，并单独对图像进行评分，因此修剪后的图像将被编码一次并在请求之间重复使用。我们在 ScreenSpot-v2 和 ScreenSpot-Pro 上评估了七个开源接地模型，以对比相同代币预算和缩小规模的随机修剪。在 $ρ=0.5$ 时，其中 5 个模型在 ScreenSpot-v2 上平均损失 1.2 分，在 ScreenSpot-Pro 上平均损失 3.0 分，而另外两个模型则严重退化；我们分析他们的错误并为每个错误提出解释。在模拟代理工作负载中，在没有 vLLM 嵌入缓存的情况下，服务吞吐量平均提高了 29%，在使用 vLLM 嵌入缓存的情况下，服务吞吐量平均提高了 44%。 KV 缓存和嵌入缓存内存的节省对于 3B-9B 接地模型本地运行的消费者和边缘硬件来说最为重要。对混合注意力 Qwen3.5 架构的机制分析为分数选择良好的原因提供了可能的解释：模型的循环更新门已经降低了高冗余标记的权重，并且剪枝不会减少基础目标上的注意力质量。我们发布了 vLLM 实现和实验代码。",
       "first_seen": "2026-12-02T22:32:48Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.01605",
@@ -2824,7 +3446,7 @@
       "title_zh": "用于语法错误纠正的基于提示的推测解码",
       "summary_zh": "推测性解码通过起草目标模型并行验证的标记来加速 LLM 推理，使输出与标准解码完全相同。语法错误纠正 (GEC) 是一种自然的选择——输出很大程度上重用了输入的范围，因此可以从提示本身获取草稿。之前基于提示的 GEC 推测工作，最显着的是激进解码 (AD)，目标仅在批量大小 1 下评估 seq2seq 模型。我们提出了第一个针对 GEC 的基于提示的推测性解码的系统研究，在批处理服务下仅使用解码器 LLM，涵盖英语、德语和乌克兰语文档级数据集的积极解码和 n-gram 起草，批量大小高达 128。基于提示的起草在批量大小为 1，而草稿模型基线在 60 个配置中的 53 个配置中比自回归解码慢。我们进一步介绍了 PAN-SD，这是 n-gram 起草的一种位置感知变体，它通过与源而不是最早出现的对齐来打破同等长的匹配之间的联系。它提高了所有配置的接受率和大多数配置的吞吐量，而无需额外成本。我们发布我们的代码、数据和模型。",
       "first_seen": "2026-12-02T22:32:48Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.01575",
@@ -2901,7 +3523,7 @@
       "title_zh": "Xing-Audio4.0-ASR技术报告",
       "summary_zh": "传统的自动语音识别 (ASR) 主要关注逐字转录，限制了其支持文本规范化、不流畅消除、方言翻译和上下文适应的能力。我们介绍生成语音识别 (GSR)，这是一种遵循指令、基于音频的范式，具有四个渐进级别：逐字转录、规范化重构、语义重构和基于语音的结构。基于GSR，我们提出了Xing-Audio4.0-ASR，这是一个集成了语音编码器、专家混合（MoE）适配器、CTC辅助分支和预训练大语言模型（LLM）的统一语音基础模型。我们进一步提出了 Domino，一种推测性解码框架，通过并行块起草和低秩 logit 空间校正将自回归生成加速 3.67x-7.98x。 Xing-Audio4.0-ASR在涵盖13个语言和方言类别、60个地域品种的大型语料库上进行训练，采用ReCoT自蒸馏、结构化微调和可验证奖励的强化学习三阶段流程。我们使用 GSREval、公共基准和内部电信数据集评估模型，涵盖 ASR、方言翻译、上下文理解、摘要、说话者分类和转弯状态检测。结果显示出具有竞争力的性能，包括在 GigaSpeechBench 上的 25.48% WER、在 WenetSpeech 方言子集上的 11.95% WER、在公开会议基准上的 4.61%-5.90% DER 以及高达 98.92% 的转弯检测准确率。将发布评估脚本和协议以支持可重复的研究。",
       "first_seen": "2026-12-02T22:32:48Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.01437",
@@ -2961,7 +3583,7 @@
       "title_zh": "锚定和老化：深入研究注意力下沉在下一代视觉自回归中的作用",
       "summary_zh": "注意力池是指吸引过多注意力的代币。在对它们的水槽进行剖析后，前沿法学硕士现在可以通过设计来处理它们。下一代视觉自回归是图像生成的主要途径，也需要相同的基础。它还使水槽更容易隔离。一维序列将位置、书写时间和内容联系在一起。下一个尺度预测将它们分开：每个尺度占据一个 2D 网格，其单元格可以自由地保存不同的图像内容，并且其 KV 缓存只写入一次并由每个更精细的尺度读取。先前的研究定位了汇并测试了发电对扰动的反应。缓存方法保留了最早的比例，但其工作原理仍然悬而未决。为 LLM 汇构建的工具可能会产生误导，因为一个 softmax 对大小非常不同的尺度进行标准化。我们构建了一个分析镜头，对位置、写入时间和内容进行单独控制。在 Infinity-2B 的所有 512 个头中，它显示水槽已固定且老化。当图像内容移动时，早期的接收器遵循模型的网格，并且它们仍然携带图像内容。随着更精细的尺度的添加，我们遵循的每个冻结缓存（从 4x4 到 24x24）逐步从合成新内容转变为充当图像已包含内容的粗略参考。同样的模式也适用于另外四个下一代模型（Infinity-8B、STAR、Switti 和自回归扩散混合 HART），具有特定于模型的网格，超出该网格，接收器不再领先于承载参考。因此，下一代模型中的汇并不是闲置的出口，而是模型回读自己的过去的地方，这是下一代预测的未来架构应该建立的基础。",
       "first_seen": "2026-12-02T22:32:48Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.01389",
@@ -3016,7 +3638,7 @@
       "title_zh": "更少随机，更不连贯：LLM 量化的贪婪 Hadamard 对齐",
       "summary_zh": "Hadamard 预处理广泛应用于大型语言模型 (LLM) 量化中，以减少激活相干性并抑制峰值。现有方法通常依赖于哈达玛变换之前的随机符号翻转，这不使用来自目标数据分布的信息。我们提出了贪婪哈达玛对齐（GHA），这是一种简单的免训练方法，用于根据校准数据构建符号排列预处理器。 GHA 使用汇集的代表性激活、对平面目标的贪婪搜索以及一旦目标固定后分析上最佳的有效对齐步骤。我们还研究了一个共享的 GHA 预处理器何时可以跨 LLM 激活进行转移。当激活在校准源之间定向对齐且稳定时，GHA 效果最佳。总体而言，GHA 相对于随机 Hadamard 基线提高了量化后模型质量，KV 缓存量化的增益最强，隐藏状态的增益更适中，并且推理期间的计算开销很小。",
       "first_seen": "2026-12-02T22:32:48Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.01288",
@@ -3069,7 +3691,7 @@
       "title_zh": "CARVE：具有任务感知重新计算和 KV 缩放功能的高效缓存融合 RAG",
       "summary_zh": "检索增强生成 (RAG) 通过将检索到的上下文合并到提示中来提高 LLM 生成质量。然而，随着检索的上下文的增长，处理完整 RAG 提示的完整提示预填充变得越来越昂贵，从而增加了首次标记时间 (TTFT)。现有系统通过独立预填充检索到的块并在请求时缝合其缓存的 KV 状态来降低此成本，但这忽略了跨块交互。最近的系统通过令牌级选择性重新计算来部分修复这些交互，重新计算令牌位置的子集，同时重用剩余的缓存 KV 状态。然而，这种位置明智的选择可能会错过与任务相关的跨块交互。它还会破坏连贯的上下文，而重复使用的内容会分散生成的注意力。为了解决这些限制，我们提出了 CARVE，这是一种 KV 缓存重用系统，可以在块对粒度上执行任务感知的跨块修复。 CARVE 使用实体链接规划器（由离线实体块图和在线查询条件规划器组成）来识别和重新计算与任务相关的修复对，同时利用位置感知 KV 缩放来缩放重用的 VALUE 向量，以减少重用内容对生成的干扰影响。块重新排序和流水线执行进一步减少了服务开销。在三个数据集和五个模型中，CARVE 在相当的重新计算率下比 CacheBlend 平均提高了 4.1 个点，并且比完全提示预填充实现了 8.71--62.31$\\times$ TTFT 加速。",
       "first_seen": "2026-12-02T22:32:48Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.01267",
@@ -3124,7 +3746,7 @@
       "title_zh": "循环层和注意力层如何在混合语言模型中分工？",
       "summary_zh": "混合语言模型将线性循环层与稀疏全局注意力堆叠在一起，以减少 KV 缓存。在受控混合体和 Qwen3.5 的联想回忆探测中，上游 RNN 通过局部移位和循环状态传输携带上下文来组装目标键，而全局注意力则处理匹配和复制。删除共享残差流均值可减少块平均密钥偏差和循环状态偏移。在我们的五种子 Web+Python 比较中，使用 ShortConv-2 + Q-Split 的标量衰减实现了最低的远程代码困惑度。 HybridGDN-FLA 使用双边 Ruiz 缩放将循环状态存储从 48.0 MiB 减少到 12.4 MiB，同时在固定输入上与未压缩的 Qwen3.5-4B 和 9B 保持 98.78% 和 98.80% 宏 top-1 下一个令牌协议。在测试配置中，将编解码器扩展到集中注意键和值可将每 2K 令牌的联合状态 KV 有效负载减少 3.7 至 5.0 倍。代码可在 https://github.com/ckpassenger/hybrid-gdn-fla 获取",
       "first_seen": "2026-12-02T22:32:48Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.01233",
@@ -3175,7 +3797,7 @@
       "title_zh": "AttnEx：具有每层头分配和流式 Top-k 的稀疏注意力索引",
       "summary_zh": "可训练的稀疏注意力通过使用多头索引器为每层中的每个查询选择固定数量的键 k 来减少长上下文推理成本。索引器仍然以统一的头数对每个前面的键进行评分，这使得长预填充计算量很大，并且其评分矩阵与 GPU 内存的键值 (KV) 缓存竞争。现有方法通过跨层重用或粗块过滤来减少评分，但这两种方法都可能会丢失相关密钥。 Attention Express (AttnEx) 通过注意力覆盖范围（所选键捕获的注意力概率质量的份额）来调整每层索引器的大小。 AttnEx 还将关键评分与精确的 top-k 选择融合在一起，并只写入幸存的候选者。每层大约有 15 个头，而不是 DeepSeek-V3.2 中的 64 个头和 GLM-5.1 中的 32 个头，AttnEx 在 8 个 128K 令牌基准上保持与原始索引器相当的质量。在 8 个 H200 GPU 上的 vLLM 中，AttnEx 在本机上下文窗口内将第一个令牌 (TTFT) 的时间加快了 1.52 倍，在默认 512 MB 分数矩阵预算下将 1M 令牌加快了 1.76 倍。",
       "first_seen": "2026-12-02T22:32:48Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.01168",
@@ -3227,7 +3849,7 @@
       "title_zh": "具有权重空间编程的神经工程：法学硕士构建的高效表格预测器",
       "summary_zh": "表格基础模型 (TFM) 是最准确的表格预测器，但它们在每次预测时都为这种准确性付出了代价：再次对训练数据进行每个查询条件，并且数据或从中派生的缓存必须随模型一起提供。更便宜的预测器，例如树集成和蒸馏网络，放弃了准确性，并且所有这些预测器都通过优化来设置参数。我们问，未经优化而获得的小预测器是否可以取得更好的平衡。我们提出了 CoreTab，一种权重空间编程 (WSP) 框架，其中通用大型语言模型 (LLM) 代理根据训练数据设计稀疏 ReLU 网络的每个权重，并签订了禁止拟合的合同。仅部署此网络；它不需要法学硕士，不需要训练数据，也不需要缓存。在 TabArena 的 30 个二元分类任务中，工程网络位于 ROC-AUC 和推理时间的帕累托前沿。它们的非零权重中位数为 238，与 EBM、调整后的 RealMLP 和默认 CatBoost 持平，略落后于调整后的 CatBoost；它们的预测速度比相同 CPU 上的每个树模型都快，比 GPU 上具有 KV 缓存的 TabPFN-3.5 快 238 倍。通过梯度下降训练，相同的架构在 30 个任务中的 22 个上表现较差，这支持了我们的假设，即阻碍小型网络发展的是其权重的设置方式。最后，以 TabPFN-3.5 作为教师，工程学生的准确度与经过蒸馏的 MLP 一样，同时保持更稀疏和更快。",
       "first_seen": "2026-12-02T22:32:48Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.01130",
@@ -3279,7 +3901,7 @@
       "title_zh": "法律检索增强生成的小语言模型基准测试：结构有效性、引文合规性和推理效率",
       "summary_zh": "检索增强生成（RAG）可以根据外部证据调节语言模型响应，但它在法律环境中的有用性不仅仅取决于流畅的文本生成。本研究使用 FIRE 2019 法律援助人工智能 (AILA) 语料库上的 BM25 检索并通过 llama$.$cpp 进行推理，对当地法律 RAG 管道中的五种小语言模型 (SLM) 进行基准测试。对于每个查询，系统都会检索先前的案例文档，构建受限提示，并评估生成的响应的结构可用性、引用行为和推理效率。基于引文的响应率定义为结构上可用的响应至少包含对检索到的文档的一次引用的查询的比例；引用精度分别衡量引用检索到的文档的提取引用的比例。这两种措施都无法验证所引用的案例是否实质上支持法律主张。 Qwen2.5-1.5B 的结构可用性为 1.00，但基于引文的响应率为 0.16。 Llama-3.2-1B 实现了 0.92 的结构可用性和最高的平均端到端吞吐量（6.21 个令牌/秒），而 Phi-3 Mini Q4 具有最高的基于引用的响应率（0.38），但获得第一个令牌的平均时间最长（69.11 秒）。这些结果表明，结构可用性、引用行为和推理效率是基于 SLM 的本地法律 RAG 的独特属性。该研究提供了共享检索和生成协议下的受控比较，并强调需要将引用行为与流畅性和延迟分开评估。",
       "first_seen": "2026-12-02T22:32:48Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.01105",
@@ -3333,7 +3955,7 @@
       "title_zh": "CAR-KV：用于分类边缘 VLM 服务的条件视觉 KV 增量交付",
       "summary_zh": "由于大型视觉 KV 缓存，在带宽有限的边缘网络上提供服务的分解视觉语言模型 (VLM) 会产生大量的节点间键值 (KV) 传输开销和解码节点内存压力。现有的视觉 KV 驱逐方法通过静态重要性分数对 KV 条目进行排名，忽略了保留条目之间的语义冗余。在多轮对话中，这迫使重复的 KV 重传和粗粒度缓存保留之间进行严格的权衡，严重限制了有限的边缘带宽和解码内存。为了克服这些限制，我们从静态的按请求驱逐转向状态感知的 KV 选择和交叉重用。在每个请求中，条件注意力重建（CAR）根据已保留状态的边际注意力重建增益迭代地选择视觉 KV 条目，并随着保留集的增长动态调整候选优先级。在共享视觉前缀的多轮查询中，任务条件 KV 重用 (TCR) 直接在此选择的基础上构建，通过重用已缓存在解码节点的有效 KV 状态并仅传输丢失的任务相关条目，重建精确的特定于任务的 KV 视图，而无需额外的近似。这些机制共同构成了 CAR-KV，一个用于增量 KV 缓存交付的免训练框架。在 Qwen2.5-VL-7B 和 LLaVA-NeXT-7B 上跨四个视觉问答基准的实验表明，CAR-KV 在 KV 预算紧张的情况下提高了准确性，比 TGV-KV 提高了 3.26 分。在共享视觉上下文的多轮查询中，TCR 将累积逻辑 KV 传输减少高达 40.74%，同时保留精确的解码输出。与独立的稀疏 KV 交付相比，系统原型进一步实现了高达 973 毫秒的后续延迟中值节省，并且相对于密集前缀重用，持久 KV 内存减少了 89.3%。",
       "first_seen": "2026-12-02T22:32:48Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.01084",
@@ -3385,7 +4007,7 @@
       "title_zh": "VeriPower：代理芯片设计和验证的螺旋方法",
       "summary_zh": "我们介绍 VeriPower，一种用于编码代理的芯片前端开发方法，作为通用代理线束的插件实现。基于芯片前端开发的正式模型和分析，VeriPower 采用螺旋方法，其中设计和检查在共享需求下的迭代中一起发展。特定领域的技能指导设计、验证和 PPA（功率、性能和面积）评估中的技术工作。他们通过早期检查基于原始需求的反馈来支持设计改进，并通过诊断和变更影响评估来指导修订。工作流引擎通过工件依赖关系来协调受影响的工作，并维护检查结论和当前工件之间的对应关系，支持后续迭代和当前交付的完成度评估。我们在三个任务上评估 VeriPower：Transformer 推理核心 gatewayGPT、FlashAttention 核心 FSA 和 Coral-NPU 处理器子系统。编码代理通过 VeriPower 对两项任务的完全验收，而单独运行时则没有。在 Coral-NPU 上，两种配置都没有通过完全验收，但代理通过了 VeriPower 的 19 项独立功能检查中的 12 项，而单独通过了 6 项。代码可在 https://github.com/chipweaver/veripower 获取。",
       "first_seen": "2026-12-02T22:32:48Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.00909",
@@ -3435,7 +4057,7 @@
       "title_zh": "评估 LLM 代理的 KV 缓存逐出策略：对共享系统提示的影响",
       "summary_zh": "大型语言模型 (LLM) 代理运行长时间会话，所有会话均以相同的系统提示符开始，其中包含代理的说明及其工具文档。服务引擎会为所有会话存储一次此共享前缀，因此从一个会话的键值 (KV) 缓存中删除它不会释放任何内存，但会话会丢失代理调用其工具所需的文档。已发布的 KV 缓存驱逐策略根据内存预算以相同的方式对待每个缓存的令牌，因此它们像任何其他文本一样删除共享前缀。在本文中，我们在编码代理 SWE-agent 的记录会话上测量了七种已发布的驱逐策略，并以服务引擎的方式对每个会话的内存进行计数，并对所有会话计算一次共享前缀。我们测试了 Qwen2.5 和 Llama-3.1 系列的四个模型，具有 1.5 到 140 亿个参数。当会话保留其缓存的八分之一时，其中四个根据注意力或位置选择令牌的策略最多保留 14% 的共享前缀，并且模型很少能回忆起如何调用其工具。在前缀缓存下，保留整个前缀不会在每个会话中花费额外的内存，并且它可以让模型在几乎所有情况下调用其工具文档。在三个模型上，保留前缀还可以将代理的下一个命令遵循系统提示中记录的命令格式的频率提高 10 到 22 个百分点。对于我们测试召回的六种策略中的五种，它从未显着降低会话自身历史记录（共享前缀之后的输入部分）中事实的召回率。我们的结果表明，具有前缀缓存的服务引擎可以在不消耗内存的情况下使共享前缀免于被驱逐，然后代理会调用其工具文档并更频繁地写入有效命令。",
       "first_seen": "2026-12-02T22:32:48Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.00829",
@@ -3487,7 +4109,7 @@
       "title_zh": "线索：单通道深度不确定性估计的相关潜在不确定性",
       "summary_zh": "我们提出了相关潜在不确定性估计（CLUE），这是一种单通道深度不确定性量化框架，它将有效的摊销神经预测与跨输入的贝叶斯式信息传播相结合。 CLUE 引入了基于内核的先验，允许对潜在变量的交叉输入依赖，同时保持测试时推理效率。 CLUE 既不需要后验采样，也不需要集成，并且在推理过程中避免了矩阵求逆，但恢复了类似于传统贝叶斯模型的后验收缩行为。在内核的白噪声限制下，CLUE 简化为标准证据深度学习~（EDL）。这种限制情况揭示了标准 EDL 作为具有独立潜在结构的摊销变分推理，为先前工作中确定的 EDL 的几种病理提供了概率解释。根据经验，CLUE 在合成和现实世界基准中表现出一致的贝叶斯式不确定性收缩和改进的不确定性质量，同时保持有竞争力的预测准确性和快速单通道推理。",
       "first_seen": "2026-12-02T22:32:48Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.00673",
@@ -3541,7 +4163,7 @@
       "title_zh": "RONDO：用于多租户流-VLA 服务的段级连续批处理",
       "summary_zh": "基于流的视觉语言动作 (VLA) 模型通过迭代去噪生成动作。在多租户服务中，不同的机器人任务自然需要不同数量的去噪步骤。然而，作为不可分割的单元执行完整的轨迹会限制不同步数之间的批处理效率，而每步连续批处理会产生令人望而却步的内核启动和调度开销。我们提出了 RONDO，一个将去噪轨迹划分为可调度段的服务框架。 RONDO 使可恢复执行适应 Flow-VLA，无需主机往返即可维持持久的零拷贝加速器驻留状态。通过在最早的请求完成边界处终止分段，RONDO 可以平衡高批量计算摊销与即时操作交付，以满足物理机器人控制节奏。 RONDO 与动态剩余工作分桶相结合，消除了段碎片。在 8 个 Ascend 910C NPU 上使用 $π_{0.5}$ 进行评估，RONDO 相对于 Native 减少了高达 73.5% 的服务延迟。在最多 48 个并发机器人的实时闭环车队模拟中，RONDO 实现了高达 79.1% 的目标成功率，并且任务完成率比基于回合的基线高出 9.4 倍（比单片后端高出 15 倍以上），在基线系统遭受灾难性缓冲区不足的情况下，仍能大规模维持稳健的动作交付。",
       "first_seen": "2026-12-02T22:32:48Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.00644",
@@ -3594,7 +4216,7 @@
       "title_zh": "SpecRouter：用于成本感知推测解码的可重用收益预测",
       "summary_zh": "推测性解码以多种方式获取草稿令牌 - 从上下文复制、n-gram 查找、小型草稿模型或学习树起草器 - 哪个起草器最快取决于生成的文本以及硬件和批量大小。我们引入 ReFit 来分离这两个因素。 0.58M 参数预测器读取目标模型的隐藏状态并估计每个起草者的提交令牌；单独校准的成本模型为当前硬件上的每个起草者定价；只有每个承诺令牌的预测成本最低的起草者才会运行。训练不需要探索：使用确定性绘图器和贪婪验证，无论哪个绘图器运行，输出都是相同的，因此每个绘图器在每个前缀处的承诺长度都可以精确离线计算；在推测性采样下，其期望以封闭形式遵循一次目标传递。我们评估 16 个工作负载，每个工作负载有 100 个保留请求。平均负载情况下，ReFit 在 Llama-3.1-8B 上将解码速度提高了 2.75 美元，在 Qwen3-8B 上提高了 2.95 美元，分别击败了最强的固定起草器 EAGLE-3 30% 和 27%；每个起草者都根据验证数据进行调整，其比调整后的 EAGLE-3 的裕度分别为 27.5% 和 24.2%。事后看来，它还超过了每个工作负载选择的最佳固定绘图员，并且在启用思维模式的采样下以及 Qwen3-32B 和 Llama-3.3-70B 目标上，其增益保持不变。明确比较成本是这种收益的最大单一来源。 ReFit 的性能也优于在生成过程中学习绘图员选择的在线方法，在领域专业绘图员池中达到 $4.16\\times$，而 $3.79\\times$。从未重新训练的单个预测器是在批量大小为 1、4 和 16 的 A40 和 H200 GPU 上部署活动中最快的策略；只是它的成本模型被重新校准，并且在批量服务中它满足任何固定策略满足的每个延迟目标，这是任何单一固定策略都无法做到的。",
       "first_seen": "2026-12-02T22:32:48Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.00550",
@@ -3646,7 +4268,7 @@
       "title_zh": "原生压缩注意力：具有非均匀 KV 压缩的可训练注意力",
       "summary_zh": "随着代理工作负载需要更长的上下文，KV 缓存已成为服务的主要瓶颈，因为它的内存限制了 GPU 可以服务的请求数量以及保留缓存以供重用的早期提示数量。免训练的 KV 压缩缩小了现有模型的 KV 缓存，而不需要使模型适应它，而 DeepSeek 的压缩稀疏注意力被引入到使用压缩注意力进行预训练的模型中。我们引入了原生压缩注意力（NCA），这是一种可训练的注意力机制，它使现有模型能够通过简短的微调，在预填充和解码中参与分块压缩的 KV 缓存。基于 KV token 和注意力头的一小部分子集承载了大部分测量重要性的观察，NCA 采用两种方式的非均匀压缩。在令牌中，学习评分器将每个块的重要令牌单独保留为锚点，并将其余部分合并到块摘要中。在注意力头中，每个头根据其测量的压缩敏感度接收自己的锚预算。我们将 NCA 应用于三个 4B 模型：Qwen3-4B-Instruct-2507（全注意力）、Qwen3.5-4B（与 Gated DeltaNet 混合）和 Nemotron-3-Nano-4B（与 Mamba2 混合），每个模型有 2,000 个训练步骤和 0.2-1.4% 的额外参数。平均而言，在长上下文和长推理基准测试中，NCA 在所有三个模型上以 4-8 倍压缩的方式获得了与未压缩模型相当的分数，同时在大多数设置中大大优于现有的 KV 压缩方法。在具有 4 倍压缩的 Qwen3.5-4B 上，测量的预填充和解码时序在静态批处理下产生高达 3.5 倍的估计吞吐量增益，将更快的注意力与内存中更大的批次相结合。",
       "first_seen": "2026-12-02T22:32:48Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2611.41862",
@@ -3702,7 +4324,7 @@
       "title_zh": "采样器重播：在强化学习中训练采样器而不是训练器并提供可验证的奖励",
       "summary_zh": "训练推理不匹配是一个众所周知的问题，它会降低可验证奖励强化学习 (RLVR) 的性能。该问题目前被定义为使用来自自身不完美版本的样本来训练训练器：经过优化以满足某些效率标准的采样器。因此，当前的 RLVR 算法旨在解决由于采样器的离策略推出而导致的训练器梯度差异。在本文中，我们重新构建了这个问题：我们认为 RLVR 应该努力\\emph{训练采样器}，因为我们最终关心的是采样器在测试时的性能。因此，我们仅将训练器视为获得采样器真实梯度近似值的机制。我们提出 \\emph{Sampler Replay}，一种在训练器的前向传递中重播采样器的隐藏状态、逻辑和路由决策的算法，以更好地近似采样器的梯度。在任务和模型规模上，我们表明 Sampler Replay 在由量化（权重、激活、KV 缓存）、权重扰动和陈旧引起的严重训练推理不匹配下稳定了训练，优于强基线。此外，我们还表明，采样器重放是文献中广泛用于解决 TIM 问题的技术的概括，但到目前为止，这些技术已被单独处理。值得注意的是，我们在数学上证明了分数居中是采样器重放的一个特例，其中仅重放 logits。",
       "first_seen": "2026-12-01T17:10:46Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2611.41820",
@@ -3757,7 +4379,7 @@
       "title_zh": "使用开放权重模型进行精益证明重构的自托管、时间预算代理",
       "summary_zh": "我们描述了 Lean Refactor Arena 中的开放式入口，这是一个用于形式定理证明和证明重构的通用 LLM 代理工具，而不是经过训练的模型：它适用于任何 Lean 4 证明（包括基于 Mathlib 的项目），并且其提示不包含为特定问题编写的证明技术或内容。 FP8 版本中的一个开放式权重 LLM Qwen3.8-Flash-Next 未经微调，在四个 A100 80 GB GPU 上与 vLLM 一起提供服务，并为每个问题驱动一个工具调用代理，而节点的 CPU 则围绕它进行编译、测量和搜索。代理通过在问题自己的精益项目中对其进行编译和评分的工具来编辑参考证明，并且每个有效的证明都被保留为评分候选者。每个问题都会经历一个发现阶段，然后是一个细化阶段；从检查点重建长对话，无模型通过改进最佳候选，最终选择在问题列出的每个精益版本上编译候选。所有问题在一个作业中同时运行，并在 48 小时限制内结束，包括设置（包括选择在内，提交的校样从第一个设置步骤开始花了 47.8 小时）。 A100 上的自托管需要三个兼容性修复，并且重建对话的上下文长度有一个最佳点：较短的上下文每个请求的得分较低，而较长的上下文会溢出 GPU KV 缓存并在 60 个并发问题时驱逐缓存的前缀（在 80k 时，吞吐量从大约 1,700 个输出令牌/秒下降到 530 个输出令牌/秒）。提交的运行使用 60k 并进行 CPU KV 卸载。提交的证明综合得分为 79.25（长度减少 62.48%、心跳减少 76.96%、零样本 98.3%），并且每一项都经过 Lean 内核的全面检查。代码：https://github.com/grenadeComing/lean-refactor-arena",
       "first_seen": "2026-12-01T17:10:46Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2611.41819",
@@ -3813,7 +4435,7 @@
       "title_zh": "Prefix-LM：用于宽度自适应渐进推理的前缀不变变压器",
       "summary_zh": "LLM 在自回归生成过程中需要大量资源，但并非所有代币都是相同的。令牌预测是一项难度各异的任务，但无论预测难度如何，整体架构都会分配相同的计算。渐进式推理（根据需要增量计算和细化表示）可以解决这一挑战。传统上，这是通过沿网络深度维度运行的早期退出方法来实现的。沿宽度维度运行的弹性网络可以为每个输入选择不同的计算预算，但生成的输出无法逐步细化。我们将缺失的属性识别为前缀不变性：较小子模型的中间表示是较大子模型的前缀。为此，我们提出了 Prefix-LM：一种架构设计，通过强制块三角映射来实现前缀不变性，从而实现 KV 缓存共享和中间计算的完全重用。我们在 1B 规模上应用 Prefix-LM，展示了实际的加速并建立了前缀不变性作为自适应计算的有用基础。",
       "first_seen": "2026-12-01T17:10:46Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2611.41720",
@@ -3867,7 +4489,7 @@
       "title_zh": "启动快，完成慢：重新审视推理模型的位置无关缓存",
       "summary_zh": "当提示以不同的顺序共享文本块时，前缀缓存很少会起作用。位置无关缓存 (PIC) 会离线单独预填充每个块，在任何位置重用这些已编译的 KV 缓存，并在线重新计算一小部分令牌以恢复跨块注意力。 PIC 缩短了简短答案的第一个令牌延迟，但对于较长的推理链，该延迟不再反映节省的时间。因此，我们在四个推理模型和三个 QA 基准上统一重新实现了八种 PIC 方法。在重新计算 20% 或更少的情况下，已发布的方法相对于完全预填充会失去准确性，并在 12 个模型基准单元中的大多数单元中生成更多标记。在服务中，其中两个甚至可以在完全预填充之后完成请求。为了跟踪 PIC 缓存如何损害推理，我们在缓存上重放完整预填充的输出。损坏始于独立编译，其位移很大程度上在提示之间共享。因此，在一个固定文本后面进行编译会抵消掉大部分离线文本，而将其余文本留给在线重新计算。由于重新计算的标记揭示了它们的块的变化，传播它们的平均变化进一步减少了损害。我们将这三个步骤组装成一个免训练的配方，该配方在 12 个单元格中的 10-12 个单元格中以相同的 20% 重新计算次数超越了每种已发布的方法，并在 9-11 个单元格中生成更少的标记。在 H20 GPU 上运行时，该配方达到了测试负载的 1.6-2.5 倍完全预填充的峰值完成率。",
       "first_seen": "2026-12-01T17:10:46Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2611.41446",
@@ -3923,7 +4545,7 @@
       "title_zh": "ReSQue：流视频 KV 缓存压缩的代表性代理查询",
       "summary_zh": "流视频理解需要多模态大语言模型 (MLLM) 在得知未来问题之前压缩不断增长的 KV 缓存，从而冒着丢失相关信息的风险。我们引入了 ReSQue（代表性代理查询），它直接学习可重用的查询以保留未来问题所需的信息。我们将预言机注意力定义为对未来可能的问题的平均注意力，其得分最高的标记最大化了固定缓存的预期注意力保留。由于该预言机不可用，ReSQue 通过平均每个校准视频的问题注意力来构建目标注意力，并直接优化头级查询向量以匹配其分布。一旦学习，这些查询将在视频和压缩轮次中重复使用，对缓存的密钥进行评分，而无需额外的模型或评分网络前向传递。我们在三个 MLLM 主干和四个视频 QA 基准上评估 ReSQue。 ReSQue 在 27 种长视频设置中的 25 种中实现了最佳或并列最佳准确度。进一步的分析表明，它与未来问题注意力更紧密地结合在一起，并且具有低重复计算开销的高效流压缩。",
       "first_seen": "2026-12-01T17:10:46Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2611.41395",
@@ -3976,7 +4598,7 @@
       "title_zh": "HeadMem：将法学硕士的检索头变成紧凑的内存以供以后的问题使用",
       "summary_zh": "文档、代码库和代理历史记录在他们的问题到达之前就已被阅读，然后被多次查询。他们的记忆可以为以后的任何问题提供帮助。在提问之前压缩 KV 缓存可以保持内存较小，但会丢失证据。存储完整的缓存可以保留证据，但每个文档的成本为千兆字节，而密集检索器会带来自己的嵌入模型和索引。我们证明了法学硕士已经包含了一个检索器，它可以保持较小的内存，但仍然可以找到证据。每个模型检测一次的检索头即使在单独阅读问题时也能找到证据。它们是标记匹配的头部，屏蔽它们对模型自身的长上下文阅读的伤害远远大于屏蔽随机头部。 \\ours{} 仅存储这些头的压缩密钥，使用的内存比 Llama-3.1-8B 的 KV 缓存少 290 倍。对于每个问题，负责人自己的 softmax 选择模型重新读取的标记。它不需要培训，除了法学硕士之外不需要模型，也不需要传递每个问题的上下文。在多问题 RULER 风格的上下文中，仅 \\ours{} 就大幅击败了四种 KV 压缩方法。因为它只建议重新读取令牌，所以它很容易与已经使用的记忆结合起来。在 Llama-3.1-8B 上，它可以共享由 StreamingLLM 或 SnapKV 压缩的 KV 缓存的令牌预算，并在每个长度上保留其完整预算分数的 90% 以上。与 BM25 或密集检索器融合，它击败了 BM25，并在此模型和 Qwen2.5-7B 上以 128k 标记对密集 RAG 进行了重新排序。当问题和证据不共享单词、聊天历史较长且超出模型的上下文窗口时，\\ours{} 也适用。",
       "first_seen": "2026-12-01T17:10:46Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2611.41127",
@@ -4035,7 +4657,7 @@
       "title_zh": "IndexServe：将索引器分解为高效的稀疏注意力 LLM 服务的服务",
       "summary_zh": "稀疏注意力通过仅关注历史标记的一小部分来减少注意力计算。然而，引入对所有历史令牌进行评分的索引器仍然需要随序列长度线性增长的 HBM 存储。在长上下文服务场景中，我们发现索引状态不断增长的内存需求在低请求并发性下耗尽了 HBM，限制了批量大小并导致服务吞吐量较低。我们推出了 IndexServe，这是一个索引器即服务系统，它将索引器的 HBM 存储和选择计算从其原始服务引擎中分离出来。我们的主要见解是，索引选择不需要模型权重，从而允许单独的索引服务跨多个推理实例池化索引内存和计算。分解索引器具有挑战性，因为远程选择位于每个稀疏注意力层的关键路径上，而共享服务必须处理不同长度的动态增长索引。为了应对这些挑战，IndexServe 利用直接的设备到设备通信并构建图形兼容的运行时，以最大限度地减少远程选择开销，同时引入 PagedIndex 和长度感知动态调度，以实现跨共享服务的高效索引分配和调度。因此，IndexServe 从服务引擎的 HBM 中删除了最后一个上下文增长状态，从而实现了更大的批次和更高的吞吐量。在使用 DeepSeek-V3.2 和 GLM-5.1 的 Ascend A3 上进行评估，IndexServe 的峰值输出吞吐量是 vLLM、SGLang 和 ECHO 的 2.46-10.35 倍。",
       "first_seen": "2026-12-01T17:10:46Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2611.41045",
@@ -4097,7 +4719,7 @@
       "title_zh": "AdaptShift：在不断变化的负载和可变时钟转换延迟下减少 LLM 服务中的 GPU 能耗",
       "summary_zh": "对 LLM 推理的需求不断增长，增加了 GPU 能耗和服务成本。最节能的 GPU 频率随服务负载而变化，并且频率更改可以在工作负载再次转移后生效。我们推出了 Adaptshift，这是一种迭代级 GPU 频率控制器，它可以在延迟服务级别目标 (SLO) 下选择节能操作点，并考虑达到这些目标所需的时间。迭代延迟预测器组成可重用的内核性能模型来预测跨频率的延迟。双目标频率选择器使用这些预测和 GPU 功率模型来选择迭代延迟预算内的最低能量频率。调整决策者将预期的工作负载持续时间与降档有效时间的测量分布相结合，以估计降档是否会尽早生效以节省能源。我们在 SGLang 中实现 Adaptshift，并使用两种生产跟踪在三种 GPU 类型上对其进行评估，涵盖密集模型、专家混合模型、共置服务和预填充解码分解。相对于 NVIDIA 的默认频率管理，Adaptshift 可节省高达 40.2% 的 GPU 能量，并实现每焦耳 (TPJ) 高达 1.67$\\times$ 的输出令牌。与 throttLL'eM 和 GreenLLM 相比，它实现了高达 1.41$\\times$ TPJ，同时将首次令牌时间 (TTFT) 和每个输出令牌时间 (TPOT) SLO 违规率分别降低了高达 2.67$\\times$ 和 22.5$\\times$。",
       "first_seen": "2026-12-01T17:10:46Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2612.00081",
@@ -4150,7 +4772,7 @@
       "title_zh": "何时推测，何时学习：在线自我演化推测解码的工作负载感知控制",
       "summary_zh": "在线训练可以帮助推测性解码起草者适应服务流量，但共享 GPU 上的每次更新都会消耗可以满足当前请求的容量。更新是否能收回成本取决于负载、可达到的草案接受度以及工作负载持续的时间。我们提出了一个控制器，它共同决定何时进行推测、为训练分配多少 GPU 时间以及何时在延迟目标下停止训练。它将依赖于负载的性能前沿与校准的学习曲线相结合，将可达到的接受度映射到服务吞吐量，并以输出令牌表示未来收益和即时培训成本。轻负载时，控制器利用闲置容量进行训练。在争用情况下，它预测在估计的剩余工作负载持续时间内的净代币增益，考虑到训练数据的可用性和完成更新所需的时间。我们在 vLLM 中实现控制器并将其移植到 SGLang。在使用 EAGLE-3 起草器、三个工作负载和九个策略的 81 次运行中，控制器将 Qwen3-8B 代码上的静态推测的饱和吞吐量提高了 18.0%，在 Qwen3-8B 中文生成上提高了 87.7%，在 Qwen3-30B-A3B 代码上提高了 8.0%。其吞吐量在每个工作负载的最佳评估策略的 4.7% 范围内。在中国流量上，禁用推测开关相对于完全控制器降低了 43.8% 的饱和吞吐量。在密集代码上，基于回报的分配将平均训练任务周期从 16.0% 降低到 6.7%，同时保持有竞争力的吞吐量。在跨 35 个看不见的跟踪窗口的模拟中，短视野变体在每个窗口中实现了延迟受限的良好吞吐量，其误差在最佳评估的简单策略的 0.6% 之内。混合流量实验暴露了训练在推测盈亏平衡点附近的局限性，而模拟域突发表明，更长的工作负载可以让起草者有更多的时间来偿还训练成本。",
       "first_seen": "2026-12-02T22:32:48Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2611.40679",
@@ -4204,7 +4826,7 @@
       "title_zh": "通过视觉条件规划弥合 KV 缓存通信中的模态差距",
       "summary_zh": "代理间通信已成为增长的多代理系统效率的关键因素。 KV 缓存通信最近成为一种有前途的替代方案，因为它避免了重复预填充的计算开销并支持分层信息传播。然而，我们发现 KV 缓存通信严重降低了 VLM 到 LLM 机制中的跨模式性能。我们将此故障追溯到传输缓存中持续存在的视觉语言分布间隙。这种差距表现为跨模式注意力衰减，由于接收者查询和发送者密钥之间的不匹配，接收者对发送者提供的视觉状态的关注不足。在这种见解的指导下，我们提出了有条件的视觉语言缓存中继（Civil-Relay）。 Civil-Relay 在视觉环境下引发一个简短的规划阶段，将附加信息编码到 KV 缓存中，然后由轻量级投影仪将其映射到接收器的解码前缀。在五个多模式基准测试和两个模型尺度上，Civil-Relay 始终优于现有方法，在 4B 和 8B 下，平均准确度比朴素 KV 缓存投影分别提高了 7.21 和 4.82 点。",
       "first_seen": "2026-12-01T17:10:46Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2611.40486",
@@ -4254,7 +4876,7 @@
       "title_zh": "KV 缓存驱逐关键空间中的共享未来注意力方向",
       "summary_zh": "长上下文推理越来越受到键值 (KV) 缓存的内存和计算的限制。我们证明，累积的未来注意力可以通过关键空间中的单个线性方向精确地近似。在校正 RoPE 引起的旋转后，该方向表现出在每个模型、层和 KV 头内的输入之间共享的主导成分。基于这一发现，我们提出了 FAS-KV，它离线学习共享的未来注意力方向，并在运行时使用单个键空间投影对缓存的令牌进行评分。在推理时，该方法既不需要将来的查询，也不需要访问注意力矩阵，使其轻量级且与 FlashAttention 兼容。在 LongBench、RULER 和大海捞针中，FAS-KV 在驱逐方法中实现了最佳或接近最佳的性能，同时保持了较低的评分开销。",
       "first_seen": "2026-12-01T17:10:46Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2611.40469",
@@ -4309,7 +4931,7 @@
       "title_zh": "KVSeal：使用无损压缩的 KV 缓存为长上下文 LLM 提供服务",
       "summary_zh": "长上下文让法学硕士可以服务真正的工作负载：单个请求可以承载整个存储库、文档集合或长代理轨迹。它还使 KV 缓存（而不是模型权重）成为主要的服务成本，因为缓存随上下文线性增长，并且每个解码步骤都会重新读取所有内容。驱逐、稀疏注意力和低位量化通过改变注意力看到的 K/V 条目或它们携带的值来缩小这种成本，因此短提示的准确性可能会在这些系统目标的长上下文任务上崩溃。无损压缩可以减少 KV 存储，同时保留每个原始 K/V 位。无损压缩的先前用途包括缩小静态权重和减少工作人员之间的 KV 传输。然而，将其应用于驻留 KV 需要服务系统在页面填充时在线压缩页面，随着请求的进展独立管理它们，并保持它们可访问以解码注意力。我们推出了 KVSeal，它使无损压缩成为 KV 缓存的常驻形式。我们利用 BF16 KV 指数的高度集中来设计具有固定长度代码和有界转义存储的无损页面格式。每个压缩页面都带有自己的编码值和转义记录，允许其被存储、逐位重建，并被独立于其他页面的注意力所消耗。随着缓存的增长，压缩感知页面生命周期会管理原始页面和压缩页面。在解码过程中，注意力会读取两种格式并在消耗压缩值时重建它们。 KVSeal 实现了约 $1.3\\times$ 驻留 KV 压缩，比 FlashAttention-2 高达 $1.27\\times$ 解码注意力加速，以及比 Stock vLLM 高达 $1.19\\times$ 端到端解码加速。",
       "first_seen": "2026-12-01T17:10:46Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2611.40457",
@@ -4364,7 +4986,7 @@
       "title_zh": "TAMER：控制写入放大和磨损，延长 LLM 服务的高带宽闪存寿命",
       "summary_zh": "高带宽闪存 (HBF) 提供的读取带宽与高带宽内存相当，容量更高，足以容纳大型语言模型 (LLM) 的权重和键值 (KV) 缓存。然而，闪存在有限次数的编程/擦除周期后就会磨损，而且HBF集成在封装中并且无法更换，因此磨损均衡对于基于HBF的LLM服务系统至关重要。然而，现有的 HBF 设计还没有提供这种功能，并且设备的故障时间远远早于其擦除预算允许的时间，因为每个请求的 KV 驱逐会放大写入，块选择会忽略擦除计数，并且持有权重的块永远不会被擦除。为了应对这些挑战，我们提出了 TAMER，这是第一个没有硬件闪存转换层的 HBF 运行时级磨损均衡框架，它不需要硬件修改，通过会话打包和垃圾收集消除几乎所有的写入放大，并通过磨损感知块选择来平衡磨损。此外，TAMER 引入了周期性的权重-KV 轮换，将静态权重迁移到严重磨损的块上，从而允许所有块均匀地共享擦除预算。对四个法学硕士和四个生产跟踪的评估表明，TAMER 将写入放大降低至最多 1.01，并将 HBF 寿命延长 8.5$\\times$ 至 123.1$\\times$，而开销可以忽略不计，展示了基于 HBF 的耐用下一代 AI 基础设施的强大潜力。",
       "first_seen": "2026-12-01T17:10:46Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2611.40264",
@@ -4422,7 +5044,7 @@
       "title_zh": "PrefixChain：混合 LLM 的紧凑前缀缓存",
       "summary_zh": "混合法学硕士将线性注意力与长上下文推理期间绑定内存增长的充分注意力结合起来。每个线性注意力层以固定大小的循环状态而不是不断增长的 KV 缓存来总结令牌历史记录。然而，这种设计给前缀缓存带来了严重的容量瓶颈。由于循环状态被就地覆盖，因此回滚到前缀需要重复保存庞大的状态检查点。我们引入了 PrefixChain，这是一个适用于混合 LLM 的紧凑型前缀缓存系统。我们的主要见解是，循环状态在具有强状态间冗余的令牌之间演化，因为每个线性注意力步骤在应用增量更新之前都会衰减先前的状态。受帧间视频编码的启发，PrefixChain 将检查点组织成锚点 I 状态和低秩残留 P 状态的闭环链，通过离线读出错误分析来分配每个头的等级。为了高效地在线服务链，PrefixChain 在前向路径上异步管道化层分组编码，在单个融合 GPU 内核中重建多步链，并与 KV 缓存协调依赖感知驱逐。在三个混合 LLM 和四个工作负载中，PrefixChain 将检查点缩小了 $31.3\\times$ 至 $55.7\\times$，质量损失可以忽略不计，并且与 SGLang、vLLM 和 Marconi 等最先进的服务系统相比，平均 TTFT 减少了高达 $5.03\\times$，同时在线编码开销较低。",
       "first_seen": "2026-12-01T17:10:46Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2611.40234",
@@ -4474,7 +5096,7 @@
       "title_zh": "MEROS：ViT 看到的越多，需要关注的精确度就越低",
       "summary_zh": "视觉基础模型依赖于全局自注意力来实现密集表示，其四次成本主导着高分辨率感知的计算。现有的免训练加速方法要么选择标记，要么选择平均标记组，两者都会引入系统性注意偏差。我们发现高分辨率注意力将尖锐的局部峰值与分散但占主导地位的远场结合在一起：尽管分散在远处的标记上，但仍保持大部分注意力质量。对于这种扩散远场，反速率加权随机采样产生的无偏估计甚至可以与最佳的相同大小的密钥选择相媲美。我们进一步证明，随着像侧加倍，其误差范围减半。基于这一发现，我们引入了 MEROS，一种无需训练的算子，用于替代预训练模型中的自注意力。它精确计算每个查询的局部图块并在分层位置对远场进行采样。由于采样与输入无关，因此图块中的所有查询在一次密集传递中共享相同的远场样本。在 2048 px 时，每个补丁查询读取的键数减少了 $7.2\\times$。在 7 个基础模型上超过 17 个分段设置，MEROS 的中值损失仅为 0.17 mIoU，同时将主干网速度提高了超过 3.8 美元\\倍$。在操作员级别，MEROS 的运行速度比优化良好的 FlashAttention-2 快 $4.0\\times$ (1024 px) 到 $24.8\\times$ (8192 px)。",
       "first_seen": "2026-12-01T17:10:46Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2611.40049",
@@ -4529,7 +5151,7 @@
       "title_zh": "AstraLLM：跨轨道数据中心卫星提供多轮法学硕士课程",
       "summary_zh": "随着大型语言模型 (LLM) 的电力需求激增，数据中心正在迁移到太空以利用丰富的太阳能。然而，在轨道上提供多轮 LLM 对话打破了地面服务系统的基本假设，地面服务系统依赖固定服务器来重用每个会话的键值 (KV) 缓存。在太空中，持有会话 KV 缓存的卫星在用户轮次之间不断漂移，成为漂移持有者。尽管这种漂移只增加了单轮的微小延迟，但幼稚的调度决策严重超载了稀缺的板载 GPU 并拥塞了卫星间链路，从而降低了后续请求的性能。我们推出了 AstraLLM，这是第一个专为跨轨道数据中心的多轮 LLM 服务而设计的调度程序。 AstraLLM 通过对 GPU 工作和缓存传输对后续请求造成的拥塞进行定价，联合选择每个回合的服务卫星和 KV 缓存操作，同时按概率在独立网关之间分散流量。在根据真实 Starlink 轨道和生产 LLM 轨迹构建的数据包级 ns-3 模拟中，与最强大的服务系统相比，AstraLLM 将首次令牌平均时间 (TTFT) 减少了 2.5 倍，每秒处理的请求比 SGLang 和 Mooncake 多 1.7 倍和 2.3 倍。",
       "first_seen": "2026-12-01T17:10:46Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2611.40037",
@@ -4583,7 +5205,7 @@
       "title_zh": "半路迎接未来：循环变压器的前瞻引导推测解码",
       "summary_zh": "循环变压器通过重复使用共享层获得有效深度，但顺序循环使得自回归生成成本高昂。现有的自我推测管道将浅层预测与全深度验证重叠，而它们的前瞻仍然是令牌明智的。我们提出 \\textbf{LoopAhead}，这是一个免训练的解码框架，它使用早期奖励 logits 来维持更长的草稿，并将它们作为块通过管道推进。在线选秀自动机在最终验证完成之前整合了第一阶段的 top-k$ 预测，为紧凑的选秀树提供了新的上下文候选。浅层验证选择令牌序列，其计算状态通过块波前管道中的剩余循环一起前进，将绘图与验证重叠。在六个模型和五个基准测试中，我们的方法在贪婪生成下比 SGLang 自回归解码实现了 $3.75$--$7.97\\times$ 的平均加速。代码：https://github.com/whucs21Mzy/loopahead。",
       "first_seen": "2026-12-01T17:10:46Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2611.39994",
@@ -4639,7 +5261,7 @@
       "title_zh": "概览：在移动边缘推测解码中利用草案注意力进行带宽高效验证",
       "summary_zh": "部署在边缘设备上的大型语言模型 (LLM) 在自回归解码过程中面临严重的内存带宽瓶颈，而新兴代理工作负载的不断增长的 KV 缓存进一步加剧了这种瓶颈。基于树的推测解码 (SD) 仅将此瓶颈转移到验证，其中必须在每一步重新加载完整的前缀 KV 缓存。我们观察到，大多数前缀标记对验证的贡献可以忽略不计，但加载成本相同，而草案模型的注意力分数为选择性 KV 加载提供了免费的重要性代理。基于这一见解，我们提出了 Glimpse，这是一种算法-硬件协同设计，可将草稿注意力转化为移动边缘推测解码的验证带宽节省。在算法层面，Glimpse引入了两遍验证方案。有损传递仅加载由累积草稿分数引导的排名靠前的前缀块，而周期性无损传递将有损接受链与缩减草稿树合并为一个全注意力重新验证，恢复目标模型的贪婪输出并将其带宽成本分摊到许多接受的令牌上。在硬件层面，Glimpse 使用轻量级重要性选择单元扩展了传统的边缘 NPU，该单元以可忽略不计的开销执行片上分数累积和 top-K 块选择。根据 6 个目标 LLM 和针对最先进 (SotA) EAGLE-3 的三个基准进行评估，Glimpse 在 2K-64K 环境中提供 1.33-1.74 倍的加速和 1.40-1.76 倍的能效，且面积开销仅比基准边缘 NPU 低 2.7%。",
       "first_seen": "2026-12-01T17:10:46Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2611.39925",
@@ -4690,7 +5312,7 @@
       "title_zh": "RAVEL-KV：KV 缓存压缩中违规事件的请求级分析",
       "summary_zh": "键值 (KV) 缓存压缩可降低长上下文大语言模型 (LLM) 推理的内存成本，但平均任务分数可能会掩盖请求级故障。我们提出了 RAVEL-KV，一种异构 KV 缓存压缩的受控请求级表征。我们评估了 1,331 个 LongBench 请求、9 个任务、4 个压缩机制和 5 个保留代币预算中的 27,951 个 Mistral-7B-Instruct v0.2 代。在 FullKV 相对质量损失容限为 0.10 时，16.26% 的压缩请求配置对违反阈值，其中故障强烈依赖于机制和预算。轻量级预测器在压缩执行之前识别这些违规行为，在五个重复的请求分组评估中实现 0.8719\\pm0.0026 AUROC 和 0.5941\\pm0.0098 AUPRC。请求式预言机在零违规的情况下实现了 94.17% 的平均名义保留代币节省，揭示了巨大的自适应执行空间。这些结果促使我们将 KV 缓存压缩视为请求级风险问题，而不仅仅是平均质量问题。",
       "first_seen": "2026-12-01T17:10:46Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2611.39751",
@@ -4747,7 +5369,7 @@
       "title_zh": "HBFWeave：协调 DRAM 和高带宽闪存以实现稀疏 LLM 推理",
       "summary_zh": "长上下文稀疏注意力减少了计算和读取流量，但仍必须存储完整的 KV 缓存。高带宽Flash（HBF）提供了所需的容量，但不规则的稀疏KV访问可能会浪费Flash页面读取中的数据并导致平面不平衡。连续的 KV 写入可能会在闪存编程和耐压期间停止读取。为了应对这些挑战，我们推出了 HBFWeave，一种混合​​ DRAM-HBF 系统。它用 DRAM 取代了一些闪存芯片，以缓存经常重用的 KV 页面，同时保留大部分闪存容量和读取带宽。 HBFWeave 使用重用感知准入来减少此缓存预算内的闪存读取，并使用就绪平面调度来服务残余未命中，而无需在繁忙的平面后面等待。读取优先的程序波和请求分组的块进一步限制写入干扰和垃圾收集（GC）复制。在四个稀疏模型和 16 个工作负载中，HBFWeave 与仅 HBF 相比，平均吞吐量加速为 2.65$\\times$，P50/P90 TPOT 加速为 2.55$\\times$/3.81$\\times$。",
       "first_seen": "2026-12-01T17:10:46Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2611.39694",
@@ -4805,7 +5427,7 @@
       "title_zh": "使用共享令牌潜伏打破循环变压器中的 KV 缓存瓶颈",
       "summary_zh": "循环 Transformer 以固定的参数数量扩展计算深度，但它们的键值 (KV) 缓存在标准注意力下随递归深度线性增长。因为递归处理相同的序列，所以它们的 KV 表示可以编码共享的和递归特定的信息。通过在预训练期间学习内存共享策略，我们发现在模拟存储压力下，早期的 KV 表示被广泛重用，而中间表示仍然有用。这促使将 KV 表示分离为共享基础和紧凑的阶段特定潜伏。跨物理层扩展基础共享可以提高模型质量，同时减少 KV 存储。我们提出了令牌锚定潜在注意力（TALA），它从每个令牌的初始表示中派生出单个基础潜在，在所有层和递归中共享它，并用紧凑的阶段潜在来补充它。每个物理层将基础阶段和当前阶段解码为键和值，并在注意之前添加它们。与等令牌预训练中的普通循环 Transformer 相比，TALA 实现了大约 $12\\times$ KV 缓存压缩，并减少了 28.4% 的训练 FLOP，同时在常识和 RULER-NIAH 基准上获得较低的验证 NLL 和较高的平均分数。我们的 IsoFLOPs 扩展实验证明了在预算范围内相对于所有三个基线的一致优越性，并且在拟合的计算最佳前沿中没有预测交叉。训练轨迹显示，TALA 在匹配的训练 NLL 中实现了普通循环 Transformer 训练计算效率的 1.92 倍。它的优势在积极的 KV 压缩下不断增强，并扩展到传统的 Transformer。我们的机制分析表明，共享令牌潜伏吸收了可重用的特定于令牌的匹配功能，减少了表征冗余并释放了上下文信息的阶段潜伏能力。",
       "first_seen": "2026-12-01T17:10:46Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2611.39543",
@@ -4857,7 +5479,7 @@
       "title_zh": "SplitVerify：精确长上下文解码的 CPU-GPU 推测验证",
       "summary_zh": "当长上下文的 KV 缓存超过 GPU 内存容量时，必须将其卸载到主机内存并通过 PCIe 传输，这通常会成为性能瓶颈。推测性解码将传输成本分摊到多个起草的代币中。然而，一些现有系统要么将整个卸载的 KV 缓存传输到 GPU 以进行每个验证步骤，要么在 CPU 上执行近似关注。尽管前者读取 KV 缓存的速度比 PCIe 快 6-12 倍，但后者并未充分利用 CPU，而后者则损害了模型准确性。我们观察到，推测性解码的验证阶段通过增加内存重用为高效 CPU 注意力创造了机会：验证一次处理 $γ+1$ 令牌，允许 CPU 跨多个查询令牌重用每个获取的 KV 块。在本文中，我们提出了 SplitVerify，它在主机 CPU 和 GPU 之间划分每一层的验证注意力，允许 CPU 就地处理部分卸载的 KV 缓存。我们开发了一个简单的成本模型来确定 CPU-GPU 分区何时有益以及如何在两个处理器之间最佳地分配注意力计算。由于 SplitVerify 仅修改验证阶段，因此它与任何起草者兼容，并通过计算整个 KV 缓存的全部注意力来保持准确性。在具有 128K 令牌上下文的 A100 和 H100 服务器上，使用 TriForce 自己的评估模型，SplitVerify 的解码吞吐量比我们重新实现的 SpecStream 高出 2.5 倍，比 TriForce 高出 4.3 倍。",
       "first_seen": "2026-12-01T17:10:46Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2611.39521",
@@ -4911,7 +5533,7 @@
       "title_zh": "LoSpAttn：视觉和扩散变压器的快速免训练混合注意力",
       "summary_zh": "Softmax 注意力是现代视觉和扩散变换器的核心，但其令牌的二次复杂度仍然是主要的计算瓶颈。在大型预训练模型中，用线性或稀疏注意力统一替换 softmax 注意力通常会降低性能，因为注意力等级和稀疏度在头和层之间以及扩散变压器中的去噪时间步长之间存在差异。我们表明，有选择地利用这两种互补结构可以在大型预训练模型中实现推理加速，同时保持有竞争力的任务性能，在长令牌序列上收益最大。特别是，我们提出了低秩和稀疏注意力（LoSpAttn），这是一种免训练的混合框架，它使用快速、一次性校准来选择低秩或块稀疏替换，在两者都不够准确时保留精确的softmax。为了实现可靠的低秩替换，我们使用对称核提升和预处理开发了数值稳定的 Nyström 近似，并为归一化注意力提供了理论误差保证。 ViT-Large、DiT-XL/2 和 PixArt-$Σ$ 上的实验证明了推理加速，同时保持了与原始预训练模型相当的分类精度和生成质量。例如，在 2K 分辨率的 PixArt-$Σ$ 上（$16{,}384$ 代币），LoSpAttn 比 FlashAttention-2 实现了高达 $1.4\\times$ 的端到端加速和 $11\\times$ 的注意力加速。代码位于 https://github.com/J-Karthik-palaniappan/LospAttn",
       "first_seen": "2026-12-01T17:10:46Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2611.39333",
@@ -4967,7 +5589,7 @@
       "title_zh": "MergeASR：利用基于轻量级缓存的令牌合并实现高效自动语音识别",
       "summary_zh": "自动语音识别 (ASR) 模型中的密集声学标记导致大量的计算需求。令牌合并广泛应用于视觉 Transformers，是一种很有前途的解决方案，可以通过合并相似的令牌来减少令牌的数量，同时保持输出准确性。然而，由于 ASR 的异构编码器-解码器架构和不同的声学标记相似性模式，直接将标记合并应用于 ASR 很难在推理效率和转录质量之间实现良好的权衡。在本文中，我们提出了 MergeASR，这是一种硬件软件共同设计的令牌合并框架，用于高效的 ASR 推理。 MergeASR 采用组件感知合并策略，以避免不同 ASR 组件中的冗余匹配。然后，应用基于缓存的令牌匹配方法，通过利用声学令牌之间的时间局部相似性模式来有效地识别相似令牌。最后，我们设计了一个轻量级、即插即用的令牌合并引擎，它以最小的硬件开销隐藏了 ASR 执行期间的匹配和合并延迟。实验表明，对于实时转录，MergeASR 提供​​了 $1.49\\times$ 的推理加速，在具有挑战性的语音录音中，单词错误率仅略微增加了 0.38 个百分点。",
       "first_seen": "2026-12-01T17:10:46Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2611.39201",
@@ -5021,7 +5643,7 @@
       "title_zh": "NestMSQ：嵌套多状态量化，用于快速准确的 LLM 预填充和解码",
       "summary_zh": "大型语言模型的嵌套量化将较低精度的模型嵌入到较高精度模型的位中，因此一个检查点可以满足具有不同延迟和准确性需求的请求，而无需为每种精度部署单独的模型。我们提出了 NestMSQ（嵌套多状态量化），这是一种训练后量化 (PTQ) 方法，其 INT8 检查点提供 4 位权重以提高速度，并提供 8 位权重以提高准确性，每种方法都具有用于算术密集型长预填充的低位激活（W4A4、W8A8）或具有用于带宽密集型低批量解码的 16 位激活（W4A16、W8A16）。共享检查点可以根据请求以及在预填充和解码之间切换精度，而无需加载另一个模型。在校准过程中，不同的权重和激活精度赋予四种模式不同的层输入和舍入误差。基于补偿的 PTQ 通过调整仍待量化的权重来抵消舍入误差。嵌套权重精度已经有利于不同的调整，而不同的激活精度也使模式评估不同输入上的这些误差。因此，NestMSQ 根据自己的输入校准每个模式，并保持其首选调整独立，同时为所有模式联合选择每个 INT8 权重。与共享输入和调整相比，这将 W4A4 困惑度差距缩小到单独量化模型的 73%。在两个 8B 模型中，嵌套检查点在每种模式下都保持在单独量化模型的 1.3 个平均精度点以内。对于单个请求，W4A4 预填充后的 W4A16 解码可保持 W4A4 速度并与 MATH-500 上的 W4A16 准确性相匹配。当长输入 W4A4 预填充会影响准确性时，采用 W4A16 解码的 W8A8 预填充在三项任务上保持在 BF16 的 2.6 点以内，输出吞吐量为其 1.96 至 2.61 倍。这种灵活性扩展到连续批处理服务，其中精度随着并行请求数量的变化而调整。",
       "first_seen": "2026-12-01T17:10:46Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2611.39144",
@@ -5078,7 +5700,7 @@
       "title_zh": "ZenMargin：用于长上下文语言模型的边距改进的两肢 FP4 注意力",
       "summary_zh": "长上下文 LLM 服务在 4 位张量核心上面临着令人沮丧的权衡：统一的 4 位注意力会降低远程检索的性能，而选择性 FP16 回退则迫使系统保留全精度 KV 缓存，并使解码无法加速。我们证明不需要 FP16 备份。分析 4 位检索失败的原因揭示了两个根本原因：量化误差集中在几个主要关键方向上，产生强相关的得分错误，并且检索头以狭窄的得分范围运行，其中适度的 4 位噪声翻转获胜关键。 ZenMargin 直接以 4 位精度解析两者。它通过因果居中和轻量级 Hadamard 变换来平滑键，然后将每个 KV 对分割为共享尺度下的主 4 位张量和残差 4 位张量（双肢 NVFP4）。在预填充期间，在线边际门仅读取 95-99% 块的主要 4 位分支，并在 FP4 张量核心上本地优化剩余 1-5% 的近峰值块；在解码过程中，ZenMargin-Cache 重用完全相同的分割布局，零重新打包。在单个 RTX 5090（高达 128K 上下文）上的六个开放式 LLM 中，ZenMargin 同时快速、紧凑且可靠。它在实际激活时达到 867-967 TFLOPS（4.0-4.4 倍 FlashAttention-2、1.5-1.6 倍 SageAttention2++，并且比 FlashInfer NVFP4 更快），在扩散和代码工作负载中保持平坦吞吐量，且降级悬崖为零，并将 64K 首次令牌时间加快高达 1.9 倍。通过将 KV 缓存内存削减至 BF16 以下 44%，同时主要读取主要 4 位分支，ZenMargin-Cache 将 32 层单 GPU 服务吞吐量比 FlashInfer BF16 提高了 2.1-2.9 倍，并且在长输入和增量刷新 Long-CoT 工作负载方面均优于 FlashInfer FP8。无需重新训练，它就可以在完整的 13 任务 RULER（高达 67.6K）和 LongBench 中匹配 BF16 精度。",
       "first_seen": "2026-12-01T17:10:46Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2611.38968",
@@ -5129,7 +5751,7 @@
       "title_zh": "混合线性注意力 LLM 中的联合 KV 缓存和循环状态量化",
       "summary_zh": "将线性注意力层与 softmax 注意力交错的混合语言模型保留两个推理记忆：随上下文增长的 KV 缓存和固定大小的循环状态。训练后量化已经单独研究了每一个，但服务引擎必须在它们之间分配一个预算。我们首次联合研究门控 DeltaNet 混合体（Qwen3.5、0.8B 至 9B）中两种存储器的训练后、免校准量化，并以 Mamba-2 混合体 (Falcon-H1) 作为对照。不对称性很大：4位KV最多花费0.03 nat，而4位状态花费约1 nat；在 Mamba-2 混合体中，相同的 4 位状态不需要任何成本，这表明了 delta 规则。这两个错误只是弱超加性，因此内存几乎可以独立分配。噪声匹配控制表明，舍入到最近值是幂等的，这使状态误差远低于最坏情况的界限，而每层灵敏度集中在第一层，而不是遵循衰变半衰期。限制内存取决于任务：检索受 KV 缓存限制，推理受状态限制，其中 8 位状态会将 GSM8K 精度从 0.600 降低到 0.345，除非使用错误反馈。在 Qwen3.5-4B 上，具有 6 位状态和错误反馈的 4 位 KV 对于 0.04 nats 和 GSM8K 0.555 使用 32% 的 bf16 缓存，而具有 8 位状态和错误反馈的 4 位 KV 在 40% 时无损。",
       "first_seen": "2026-12-01T17:10:46Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2611.38943",
@@ -5181,7 +5803,7 @@
       "title_zh": "Tetris：通过自适应映射、控制和内存管理加速 GPU-PIM 系统上的可组合测试时间扩展",
       "summary_zh": "测试时间缩放 (TTS) 通过花费额外的推理时间计算来探索推理路径，从而增强大型语言模型 (LLM) 推理。具体来说，免验证 TTS 利用 LLM 内部信号来指导路径扩展、合并和提前终止，并且越来越多地在编码和代理应用中采用。然而，在请求中组合这些操作会重塑其工作负载和 KV 缓存状态。虽然混合 GPU-PIM 系统已被提出来适应无验证者 TTS 的异构计算和带宽要求，但现有系统通常利用静态 GPU/PIM 映射或粗粒度重新映射，遭受次优的工作负载分配、频繁的 KV 缓存分配/回收以及推理边界处的同步停顿。在本文中，我们提出了 Tetris，一种自适应 GPU-PIM 架构，具有三种 TTS 感知机制：用于重新平衡不断变化的工作负载的动作边界在线映射、控制器本地 KV 状态管理以及用于重叠控制协调与推理的推测元数据准备。在三个 MoE 模型和六个 TTS 框架中，Tetris 在优化的 GPU 执行上实现了 8.89 倍的加速，在匹配的动作边界上比 AttAcc 平均加速了 2.78 倍，在调整的 ORCHES 上平均加速了 1.87 倍。",
       "first_seen": "2026-12-01T17:10:46Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2611.38777",
@@ -5230,7 +5852,7 @@
       "title_zh": "FPGA 加速器上用于分组查询注意力的向量元数据驻留子系统",
       "summary_zh": "长上下文推理系统越来越需要硬件支持来决定哪个令牌或 KVcache 元数据应保留在加速器附近。本文将标量非停滞元数据驻留图块扩展为可扩展向量子系统，用于每层、每头和分组查询注意（GQA）部署。标量块使用动态阈值准入、结构散列、双组 BRAM 表、小型 CAM 存储、有界分数条件驱逐和非阻塞旁路/丢弃路径，在每个周期执行一个元数据决策。新的 1024 位向量包装器在 16 个 64 位通道后面实例化 16 个独立标量块，当上游逻辑发出每个 KV 组元数据时，允许在 8:1 GQA 映射下为 128 个查询头进行 8 次波或为 16 个 KV 组进行一次波。 Xilinx Kintex UltraScale xcku13p 器件上的 vector1024 子系统的脱离上下文综合可达到 200 MHz 目标，WNS 为 +0.255 ns，使用 28698 个 LUT、25955 个寄存器、48 个 RAMB36E2 块和零个 DSP。 1024 位/16 通道包装器的功能仿真通过。对 Qwen2.5 和 DeepSeek 注意力元数据的跟踪级评估显示，评估的分组计划中 K = 16 的完整最高分 top-K 召回率；单独的详尽 DeepSeek-R1 1.5B 存档扫描了 28 层，每层 12 个头，每个头 8192 个事件，显示了所有 336 个迹线的高平均最大分数召回率。结果是元数据驻留和调度证据，而不是端到端 LLM 质量或 GPU 加速声明",
       "first_seen": "2026-12-01T17:10:46Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2611.38735",
@@ -5288,7 +5910,7 @@
       "title_zh": "Arbora：用于块扩散起草者的候选感知混合投机者",
       "summary_zh": "在推测性解码中，轻量级起草者提出了几个未来的标记，目标模型一次性验证它们。块扩散起草者（例如 DFlash2）一次起草整个块，每个位置有多个候选者，但目标仅验证通过它们的一条路径。我们发现，当目标拒绝起草的令牌时，它想要的令牌通常在候选令牌中，但不在这条路径上。我们提出了 Arbora，这是一种可以更好地利用这些候选人的方法，同时训练有素的绘图员保持冻结状态。 DFlash2 仅遵循最佳的下一个标记，Arbora 的路径评分器对整个路径进行排名，并且目标在一次传递中验证得分最高的路径树。 Arbora 专家是冻结起草者上的小型网络，形成了投机者的混合体，并了解不同的偏好，其中起草者给几位候选人提供了接近的分数。汇总他们的分数可以对这些候选者重新进行排名，从而使正确的标记更有可能得到验证。添加专家还可以让 Arbora 在线学习新领域，几乎不会忘记。在跨目标尺寸和架构（包括 GLM-5.3-Flash 和 MiniMax-M3.1-Flash）的情况下，Arbora 平均比 DFlash2 无损地将接受长度提高了 25.5%，吞吐量提高了 21.6%。代码可在 https://github.com/FutureMLS-Lab/Arbora 获取。",
       "first_seen": "2026-12-01T17:10:46Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2611.38629",
@@ -5344,7 +5966,7 @@
       "title_zh": "JS$^2$：联合调度和推测解码以实现高效代理 LLM 推理",
       "summary_zh": "LLM 支持的代理通过与工具执行交错的相互依赖的 LLM 调用来执行任务，使端到端作业完成时间 (JCT) 成为中心服务目标。我们的测量表明，主要的 LLM 推理瓶颈从低并发时的解码延迟转变为高并发时的排队延迟。推测解码 (SD) 可加速解码，但可能会降低重负载下的性能。动态到达和间歇性工具执行会导致在线代理服务的批量大小波动。现有的自适应推测解码（ASD）方法依赖于反应性反馈，当推测被禁用时会产生开销，并且提供有限的上层控制。代理级调度减轻了排队延迟，但忽略了 SD 的负载相关有效性。我们的主要见解是，对剩余 LLM 请求较少的任务进行优先排序可以减少排队延迟并缩短高批次周期，从而创造额外的 SD 机会。我们提出了 JS$^2$，一个瓶颈感知的 LLM 服务系统，可以联合优化 SD 和代理级调度。 JS$^2$ 使用单独的 CUDA 图形在本机 SD 和非 SD 路径之间实现外部可控的迭代级切换，最大限度地减少禁用 SD 开销，同时保留 ASD 兼容性。它使用显式计划、提示导出的执行状态以及历史轨迹的分层匹配来估计剩余步骤。 JS$^2$ 协调剩余步骤感知调度与基于离线分析和近期负载估计的负载自适应 SD 选择。我们在 vLLM 和 SGLang 上实现 JS$^2$，并在三个 LLM、四个工作负载、三个工作流程、两个 GPU 平台和两个真实世界服务跟踪中对其进行评估。JS$^2$ 在平均 JCT 中比最佳基线实现了高达 2.10$\\times$ 的加速，同时保持了相当的尾部延迟和吞吐量。我们的代码可在 https://github.com/Wenz0101/JS2 获取。",
       "first_seen": "2026-12-01T17:10:46Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2611.38572",
@@ -5397,7 +6019,7 @@
       "title_zh": "AdaTree：用于推测解码的服务感知自适应树构建",
       "summary_zh": "推测解码通过使用小型草稿模型提出多个候选标记，然后在单次解码迭代中与目标模型并行验证，从而加速大型语言模型 (LLM) 的生成推理。虽然基于树的推测解码的最先进方法有助于提高非推测推理的生成吞吐量，但由于动态变化的服务条件，将其部署在 LLM 服务系统中通常会产生次优性能。特别是，我们的分析表明，最佳树配置（最大化性能的树配置）随两个关键服务条件的变化而变化：请求率和每个请求的特征。基于分析，我们提出了 AdaTree，这是一个用于 LLM 服务系统的插件组件，可以动态地调整树配置以适应不同的服务条件。 AdaTree 可预测不同树配置的模型执行时间和接受长度，并选择能够最大化推测解码效率的树配置。为了捕获树配置和模型执行时间之间的非线性关系，AdaTree 采用决策树作为其核心建模原语。我们的评估表明，AdaTree 在不同的服务条件下始终优于基于链和基于静态树的推测解码。",
       "first_seen": "2026-12-01T17:10:46Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2611.38285",
@@ -5559,7 +6181,7 @@
       "title_zh": "ServeCast：根据微基准预测跨模型的 LLM 服务吞吐量和延迟",
       "summary_zh": "决定如何部署 LLM 意味着预测其在不同负载下的吞吐量和延迟。在每个 GPU 上对每个候选模型进行基准测试的成本很高，而且连续批处理和不断变化的请求上下文使预测变得复杂。我们引入了 ServeCast，这是一种性能模型，可在有限的 GPU 内存下通过准入、预填充和解码来跟踪具有可变提示和输出长度的请求。其显式参数描述了LLM架构以及GPU的时钟和内存带宽，并使用微基准校准了三个时序系数。为了预测如何在同一 GPU 上服务不同的 LLM，ServeCast 可能会传输性能模型。传输会更新显式参数并保持时序系数适合不同的 LLM，因此无需重新分析。我们广泛的数值评估涵盖三个 GPU、六个 LLM 和三个跟踪衍生的工作负载，将 ServeCast 与广泛使用的模拟器 Vidur 进行比较。当两者都在目标上进行校准时，ServeCast 的平均请求吞吐量的总平均绝对百分比误差 (MAPE) 为 6.4%，第一个令牌时间 (TTFT) 为 11.9%，每个输出令牌时间 (TPOT) 为 7.5%，而 Vidur 分别为 8.9%、25.0% 和 8.6%。在跨模型传输下，吞吐量和 TPOT 误差与 Vidur 相当，需要对每个模型/GPU 对进行校准，而 ServeCast 的聚合 TTFT 预测仍然更准确。",
       "first_seen": "2026-11-30T09:38:22Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2611.37561",
@@ -5626,7 +6248,7 @@
       "title_zh": "DMTP：通过 MTP 进行区块起草的更好的第一个代币",
       "summary_zh": "推测性解码通过并行验证轻量级草案提案来加速大型语言模型 (LLM) 推理。 DFlash 等并行块起草器在一次传递中生成多个候选块，但只要第一个候选块被拒绝，严格的从左到右验证就会丢弃整个块。相反，与目标模型一起训练的本机多令牌预测 (MTP) 模块提供了强大的第一令牌准确性和分布外泛化，但在跨多个步骤扩展时会产生串行延迟。为了解决这些限制，我们引入了 \\textbf{DMTP}，这是一种协作推测解码框架，其中本机 MTP 启动每个块，DFlash 并行生成剩余的延续。具体来说，MTP 提出第一个令牌，并通过该令牌嵌入上的轻量级残差将其隐藏状态注入到 DFlash 中，以利用来自 MTP 的额外预测信息。在具体的第一个标记上调节并行起草既继承了 MTP 的第一个标记的准确性，又将剩余的块向前移动了一步，使后续标记更容易预测。在 Qwen3.6-27B、Qwen3.6-35B-A3B 和 Qwen3.8-Next-120B 上的短上下文和长上下文基准测试中，DMTP 始终优于 DFlash 和 DFlash2，同时在几乎所有工作负载上超过本机 MTP。与 DFlash2 相比，它在长上下文工作负载上将接受的长度提高了 35.64%，并将工作负载服务吞吐量比 DFlash 提高了 17.10%--23.75%。此外，DMTP 与现有的 MTP 和 DFlash 优化正交，并通过检查点自适应和联合微调获得进一步收益。",
       "first_seen": "2026-11-30T09:38:22Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2611.37439",
@@ -5679,7 +6301,7 @@
       "title_zh": "并行-并行推测解码",
       "summary_zh": "推测性解码使用小型、快速的绘图模型加速大型自回归 (AR) 目标模型的内存带宽限制推理。目标潜在条件并行绘图器（例如 DFlash）目前提供最佳的准确性与延迟权衡，从而实现最高的加速速度。然而，潜在调节仍然需要顺序执行起草和验证，将起草延迟置于关键路径上。这限制了可实现的加速，并阻碍了支持并发起草和验证的新兴硬件的有效使用。我们引入了并行-并行推测 (PaPaSpec) 解码，它在验证的同时运行多层潜在条件并行绘图器，完全隐藏绘图延迟。关键的推动因素是前缀和深度因果潜在调节方案，该方案限制每个起草器层仅访问迄今为止计算的目标潜在。将起草工作隐藏在验证之后不仅可以将其从关键延迟路径中删除，还可以为起草者赢得更多时间来完善其草案。我们通过循环中间层直到新的条件信息到达来利用这一点，这增加了接受长度，同时保持绘图器大小不变。对于 H100 GPU 上的单请求解码，PaPaSpec 在七个基准测试（涵盖数学、编码和聊天）中将 AR 生成速度平均提高了 3.44-5.98，比 DFlash 提高了 19-31%，比 D-PACE 提高了 9-18%。增益以单批次（比 D-PACE 提高 5-10%）和最多 16 个并发请求的多批次服务（在 SPEED-bench 上为 1.7-11.1%）的形式转移到 vLLM。",
       "first_seen": "2026-11-30T09:38:22Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2611.37419",
@@ -6072,7 +6694,7 @@
       "title_zh": "A2Optimizer：加快 LLM 代理服务的效率",
       "summary_zh": "高效地服务大型语言模型 (LLM) 是一个反复出现的、时间关键的优化问题：每个新模型、硬件平台和工作负载都会重新开始搜索服务配置和代码，以在延迟目标下最大化每个 GPU 的令牌。我们将这种搜索达到有竞争力的操作点所需的时间称为部署的效率时间。搜索越来越多地委托给人工智能编码代理，但编写代码不再是限制效率时间的因素。每个优化候选者都必须在 GPU 上进行端到端基准测试，否则可以为流量提供服务，并且在这些基准测试完成之前，编码代理的新候选者无法启动。本文介绍了 A2Optimizer，这是一种基于 Agentic AI 的服务堆栈优化器，它通过从优化循环中删除大部分 GPU 基准测试来缩短效率时间。 A2Optimizer 将编码代理与我们的性能模拟器 A2Sim 结合起来，充当目标 LLM 服务基础设施的替代品。因此，大多数候选者都是在 CPU 上进行模拟评估，而 GPU 主要用于验证，这使得 A2Optimizer 与用于优化 LLM 服务的基线代理循环相比，大大缩短了效率时间。",
       "first_seen": "2026-11-30T09:38:22Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2611.36722",
@@ -6125,7 +6747,7 @@
       "title_zh": "注意差距：最大限度地减少并行 LLM 服务中的泡沫",
       "summary_zh": "无论加速器是通过 PCIe 还是 NVLink 连接，为超出紧密耦合加速器组的模型提供服务都需要管道并行 (PP)，但管道气泡使 PP 无法将其通信优势转化为吞吐量。我们针对四种类型的气泡，跨阶段、微批次、内存和预填充/解码 (P/D) 切换，并表明服务于引擎的杠杆已经公开（层分区、预填充块大小、推测草稿长度、请求准入和预填充微批次），每个气泡都会移动多个气泡并进行交互，因此单独调整它们会导致吞吐量无人认领。我们提出了 Headway，它共同优化了这些杠杆：它离线选择层分区，因为重新分区的计算成本很高。它在 TTFT 和 TPOT 保护下在线联合安排块大小和草稿长度，并协调 P/D 分解服务中的请求准入和预填充微批处理。在使用两种模型重播的编码代理会话中，Headway 与最先进的管道并行服务系统相比，在共置服务中将令牌吞吐量平均提高了 17.5%（高达 32.6%），在分解服务中将令牌吞吐量提高了 19.2%，同时在可比较的首次令牌延迟时间下，将输出令牌之间的平均时间缩短了 17.6%。",
       "first_seen": "2026-11-30T09:38:22Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2611.36649",
@@ -6293,7 +6915,7 @@
       "title_zh": "Ternix：学习和部署具有共享扩展的三元语言模型",
       "summary_zh": "最近，在边缘设备上运行大型语言模型 (LLM) 的需求持续增长。以 CPU 为中心的部署将设备上的智能扩展到无需专用 GPU 的硬件，因为 CPU 是这些系统中最普遍的处理器。我们提出了 Ternix-9B，它通过 Qwen3.5-9B 的在线蒸馏，共同学习所有文本参数的三元连接以及共享组和源尺度。为了提高 CPU 推理效率，我们结合了紧凑权重编码、查表计算和并行调度。对七个完整基准测试以及九个 x86 和 ARM CPU 的评估表明，Ternix-9B 在 2.53 GB CPU 执行权重文件下实现了 50.16% 的平均得分（BF16 老师的 76.9%），同时在 Intel Core Ultra 5 笔记本电脑上以 32.19 个令牌/秒的速度解码，在 Apple M6 上以 51.85 个令牌/秒的速度解码。",
       "first_seen": "2026-11-30T09:38:22Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2611.36349",
@@ -6354,7 +6976,7 @@
       "title_zh": "KVFocus：RAG 中选择性 KV 缓存重用的扰动理论令牌风险评分",
       "summary_zh": "在检索增强生成 (RAG) 场景中，大型语言模型 (LLM) 的长输入的预填充延迟是首次标记时间 (TTFT) 的主要组成部分。在不同的 LLM 输入之间重用 KV 缓存可以降低这种成本，但在重用块上产生的跨上下文不匹配会显着降低答案质量，因为它通过预填充注意力传播到解码时逻辑中。现有的选择性重新计算方法通过重新计算由经验重要性启发式选择的标记来缓解这个问题，这种方法忽略了缓存不匹配到答案端错误的传播，从而无法有效地实现质量与 TTFT 的权衡。我们提出了一种扰动理论 KV 缓存重用框架 KVFocus，它在预填充过程中通过令牌风险评分选择重用令牌进行重新计算。我们开发了一种一阶扰动分析，可以在三个阶段跟踪重用错误：重用区域上的源不匹配、预填充期间的后缀漂移以及解码时 logit 稳定性。该分析表明，每个重用令牌对后缀侧漂移的贡献是其源侧缓存偏差与其从后缀接收的注意力质量的乘积。在这种乘法结构的指导下，我们定义了一个可以在单个检查层计算的令牌风险分数。即插即用选择器是为现有基于 RAG 的 LLM 服务系统设计的，用于选择按此分数排名的前 r% 令牌，以便在同一预填充通道的后续层中重新计算。三个 7B 或 8B 指令调整的 LLM（Mistral、Qwen2.5、Qwen3）和七个数据集的实证结果表明，与最先进的基线相比，KVFocus 在答案质量和 TTFT 之间实现了有利的权衡。与完全重新计算相比，KVFocus 平均实现了 $2.22\\times$ TTFT 加速，但代价是质量下降了 18%。",
       "first_seen": "2026-11-30T09:38:22Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2611.36290",
@@ -6407,7 +7029,7 @@
       "title_zh": "SpecGUI：为高效 GUI 代理共同设计阶段专用推测解码和视觉令牌修剪",
       "summary_zh": "基于视觉语言模型 (VLM) 的 GUI 代理以多轮循环运行，观察屏幕并确定下一步操作。这个过程的计算成本很高：累积屏幕截图会产生大量的预填充开销，而生成推理和操作则需要大量解码。我们提出了 SpecGUI，这是一个免训练、即插即用的框架，它共同设计推测解码和视觉标记修剪，以实现高效的 GUI 代理推理。首先，为了加速解码，我们在解码阶段观察到明显的不对称性。漫长的、开放式的推理阶段很难预测，而简短的、结构化的行动阶段则很容易起草。为了利用这种不对称性，我们提出了阶段专用推测解码，将用于推理的生存引导混合起草与用于动作的模式约束解码相结合。其次，为了减少剩余的预填充延迟，我们研究了推测解码和视觉令牌修剪之间的相互作用。我们发现接受长度对于修剪历史屏幕截图比当前屏幕截图更加稳健，并且起草者的注意力有效地突出了与任务相关的区域。受此启发，我们提出起草者引导的历史修剪，以指导起草者注意的历史视觉标记修剪。我们在 SGLang 中实现 SpecGUI，并通过三个 GUI 代理和两个扩散绘图器对其进行评估。与自回归基线相比，相位专用推测解码可实现高达 $3.35\\times$ 的解码加速。起草者引导的历史修剪可修剪 90% 的历史视觉标记，同时平均保留 96.8% 的基线准确性。我们的工作为全管道 GUI 代理加速开辟了新领域。",
       "first_seen": "2026-11-30T09:38:22Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2611.36233",
@@ -6458,7 +7080,7 @@
       "title_zh": "易货贸易：用 KV 保留换取工具交错式 LLM 服务中的工作流程进度",
       "summary_zh": "在工具交错式大语言模型 (LLM) 服务中，工作流交替推理与外部工具执行。依赖调用之间的延迟会累积在端到端作业完成时间 (JCT) 中。在工具等待期间保留键值 (KV) 状态可以避免重新计算早期上下文，但会占用其他工作流程需要继续进行的 GPU 内存。因此，在争用情况下，服务一个请求可能需要回收另一工作流的保留状态。面临的挑战是在工具返回时间和后续调用仍然未知的情况下平衡当前进度与未来重新计算。我们提出了 Barter，一个服务系统，它共同决定服务哪个请求以及保留哪个 KV 来回收。使用已知的上下文以及观察到的工作流程和工具历史记录，Barter 将每个选择所实现的进度与替换其他工作流程所需的状态的成本进行比较。当回收成本太高时，它可以选择不同的请求或继续当前执行。在对五种到达率的顺序编码代理工作流程进行跟踪驱动评估时，在中等、长时间或可变工具等待的所有测试条件下，Barter 相对于 Continuum 将 90% (P90) JCT 降低了 3.8-19.5%。平均 JCT 效果取决于工作量和到达率；在可变等待条件下，这两个指标都在以各种速度提高。",
       "first_seen": "2026-11-30T09:38:22Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2611.36044",
@@ -6565,7 +7187,7 @@
       "title_zh": "Dovetail：启用 FP4 KV 缓存，在支持 FP8 的 GPU 上实现高效的 LLM 服务",
       "summary_zh": "KV 缓存量化减少了 LLM 服务的内存占用，但仅四位压缩并不能保证更快的执行，因为反量化开销可能会抵消减少内存流量带来的好处。我们提出了 Dovetail，一种表示-内核-运行时协同设计，可通过持久的 FP4 KV 存储实现高效的 FP8 注意力。通过将保留精度的密钥转换与硬件对齐的量化和融合注意力内核相结合，Dovetail 弥合了低位压缩和高效矩阵执行之间的差距。它的运行时支持对统一压缩的 KV 缓存进行解码和附加注意力。在 H100 上，Dovetail 的峰值解码注意力加速比采用 FP8 KV 的 FlashAttention-3 提高了 1.69$\\times$，比之前最快的 4 位内核提高了 2.02$\\times$。在从 7B 到 70B 的五个模型中，服务并发度和解码步骤吞吐量分别达到 FP8 KV 的 1.91$\\times$ 和 1.77$\\times$，同时保持与 BF16 KV 竞争的模型质量。",
       "first_seen": "2026-12-05T08:54:20Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2611.35704",
@@ -6623,7 +7245,7 @@
       "title_zh": "TokenSimV3：代理 LLM 服务和软硬件协同设计的全栈模拟",
       "summary_zh": "直接在物理多节点集群上评估大型语言模型 (LLM) 服务策略和新兴硬件架构速度缓慢且成本高昂。模拟提供了一种快速的替代方案，但现有的模拟器主要针对具有平坦内存和独立请求的单节点执行，在分布式通信、多层 KV 缓存管理和状态代理工作流程控制的实际部署中几乎没有提供帮助。我们推出了 TokenSimV3，这是一个快速、可扩展的全栈模拟器，用于多节点代理和分解的 LLM 服务。首先，TokenSimV3 跨异构注意力模型和跨越 GPU 内存、主机 DRAM 和共享集群存储的三层 KV 缓存层次结构重现了分布式代理服务环境。其次，为了避免详尽的分析，TokenSimV3 将稀疏局部测量与物理缩放定律相结合，以在百万代币上下文和多节点集合中进行推断。 TokenSimV3 在生产 GB200/GB300 集群上进行了验证，预测多节点代理吞吐量在 7.1%-9.9% 误差范围内，单节点首次令牌时间在 0.20%-7.47% 误差范围内（最多 1M 上下文），同时运行速度比现有服务模拟器快 57 倍，比数据包级网络模拟器快 553 倍。我们进一步使用 TokenSimV3 来揭示可编程 KV 缓存策略、预填充解码和注意力 FFN 分解、Groq LPX 加速器和高带宽闪存 (HBF) 存储的系统设计见解。 TokenSimV3 可在 https://github.com/pku-lemonade/TokenSim 上公开获取。",
       "first_seen": "2026-11-30T09:38:22Z",
-      "last_updated": "2026-12-06T08:39:58Z"
+      "last_updated": "2026-12-07T09:37:38Z"
     },
     {
       "id": "2611.35599",
