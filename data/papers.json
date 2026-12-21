@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-20T05:59:17Z",
+  "generated_at": "2026-12-21T07:04:28Z",
   "count": 120,
   "topics": [
     {
       "name": "LLM Serving",
-      "count": 65
+      "count": 60
     },
     {
       "name": "KV Cache",
@@ -12,34 +12,923 @@
     },
     {
       "name": "Quantization",
-      "count": 17
+      "count": 14
     },
     {
       "name": "Speculative Decoding",
-      "count": 33
+      "count": 36
     },
     {
       "name": "Sparsity / MoE",
-      "count": 22
+      "count": 24
     },
     {
       "name": "Long Context",
-      "count": 28
+      "count": 24
     },
     {
       "name": "Attention & Kernels",
-      "count": 8
+      "count": 10
     },
     {
       "name": "Efficient Inference",
-      "count": 61
+      "count": 65
     },
     {
       "name": "Training Efficiency",
-      "count": 5
+      "count": 6
     }
   ],
   "papers": [
+    {
+      "id": "2612.31275",
+      "title": "QuotaAccept: Exact and Optimal Sequential Verification for Multi-Candidate Speculative Decoding",
+      "authors": [
+        "Zhi-Kai Chen",
+        "Mo-Han Ding",
+        "Wen-Hao Guo",
+        "De-Chuan Zhan",
+        "Han-Jia Ye"
+      ],
+      "summary": "Autoregressive decoding generates one token at a time, limiting the speed of language model inference. In speculative decoding, a smaller model drafts tokens, and the target model verifies them in parallel. Acceptance and correction rules preserve the target distribution. In multi-candidate speculative decoding, the draft model independently samples a group of candidates for the next token, and accepting any one of them lets decoding continue along its draft branch. We aim to maximize the probability that at least one candidate in this group is accepted when the verifier must decide on each candidate before inspecting the next. Considering all candidates jointly can require solving a multidimensional convex optimization problem at each new prefix, eroding the gains from accepting more tokens. We introduce QuotaAccept, which treats each token's target probability as a quota shared across checks. It uses one-dimensional root finding to determine how much of each quota to reserve for later checks. We prove that QuotaAccept achieves the highest acceptance probability among all sequential verifiers that exactly preserve the target distribution. In our main SpecBench evaluation across three model pairs, QuotaAccept accepts 6.2% to 13.8% more draft tokens per round than SpecInfer. Our code is available at https://github.com/Czzzk/QuotaAccept",
+      "published": "2026-12-18T18:20:50Z",
+      "updated": "2026-12-18T18:20:50Z",
+      "categories": [
+        "cs.AI"
+      ],
+      "abs_url": "https://arxiv.org/abs/2612.31275v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31275v1",
+      "comment": "",
+      "journal_ref": "",
+      "topics": [
+        "Speculative Decoding"
+      ],
+      "primary_topic": "Speculative Decoding",
+      "age_days": 2,
+      "quality": {
+        "score": 79,
+        "tier": "B",
+        "label": "较高",
+        "stars": 4,
+        "verdict": "理论扎实且实用，但增益与泛化仍待更强验证",
+        "pros": [
+          "将多候选顺序验证化为配额分配，显著降低在线求解复杂度",
+          "给出最优性与分布精确保持证明，并在SpecBench显示稳定提升"
+        ],
+        "cons": [
+          "实验覆盖面有限，主要对比对象偏少，跨任务与超大模型泛化证据不足",
+          "6.2%-13.8%增益虽有价值，但端到端吞吐/时延与系统开销分解不够充分"
+        ],
+        "dimensions": {
+          "novelty": 4,
+          "significance": 4,
+          "rigor": 4,
+          "clarity": 4
+        },
+        "source": "llm",
+        "model": "gpt-5.3-codex"
+      },
+      "title_zh": "",
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.31111",
+      "title": "Frequencies Rank, Probabilities Allocate: Calibrated Draft Trees for Drafter-Free Speculative Decoding",
+      "authors": [
+        "Chenyu Wang",
+        "Yi Liu",
+        "Baoqing Li",
+        "Min Tu"
+      ],
+      "summary": "In drafter-free speculative decoding, n-gram frequencies can rank continuations from the prompt, prior output or a datastore correctly yet misallocate the draft budget. We prove that a continuous, strictly increasing map of edge scores preserves best-first allocation on all trees if and only if it is a power map. Even perfect sibling rankings can lose a factor of $K$ in expected accepted draft tokens. Errors in conditional acceptance probabilities along root paths bound this loss. To correct miscalibration across sources and depths, we introduce CalTree-LR, a 29-parameter model that predicts acceptance from retrieval and request-local features. It learns from annotation-free replays of target outputs. Applying the Qwen2.5-7B scorer unchanged to four other targets changes gains by -0.2 to +0.2 points relative to target-specific fits. A scorer fitted on chat also transfers to code. Source and depth discounts tuned per budget retain a median 28% of CalTree-LR's gain on HumanEval and 18% on CanItEdit versus 37% on Spec-Bench, falling below SSSD in up to 5 of 20 settings. Across five targets (1.5B to 32B) and every tested budget, CalTree-LR yields 2.6-6.5% more tokens per verification pass than SSSD on Spec-Bench and 4.5-24.5% more on copy-heavy code editing. Discounts tuned for this metric on the same replays recover 24-53% of the Spec-Bench gain. Normalizing CalTree-LR's probabilities over retrieved siblings preserves rankings but costs 1.3-5.0 points. In our main SGLang tests, CalTree-LR outperforms SSSD in 23 of 24 paired Spec-Bench runs (0.5-3.1% faster per load). On code editing it is 2.4-4.5% faster than SSSD and 1.2-3.1% faster than tuned discounts in every run. On Spec-Bench, CalTree-LR changes throughput by -0.3 to +1.4% relative to discounts, which build trees at native cost. Full-workload outputs are not always token-identical to autoregressive decoding.",
+      "published": "2026-12-18T16:33:40Z",
+      "updated": "2026-12-18T16:33:40Z",
+      "categories": [
+        "cs.AI"
+      ],
+      "abs_url": "https://arxiv.org/abs/2612.31111v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31111v1",
+      "comment": "",
+      "journal_ref": "",
+      "topics": [
+        "LLM Serving",
+        "Speculative Decoding",
+        "Efficient Inference"
+      ],
+      "primary_topic": "LLM Serving",
+      "age_days": 2,
+      "quality": {
+        "score": 78,
+        "tier": "B",
+        "label": "较高",
+        "stars": 4,
+        "verdict": "理论扎实且实证充分，但泛化与收益边际仍待验证。",
+        "pros": [
+          "提出“仅幂映射保持全树最优分配”的充要结论，理论辨识度高",
+          "以仅29参数校准器在多模型多预算上稳定优于SSSD，工程落地性强"
+        ],
+        "cons": [
+          "吞吐提升幅度整体偏中等且部分场景接近或不及低成本折扣法，统计显著性与收益成本比需更细化报告",
+          "依赖回放学习与特定工作负载，跨域长期稳健性及与自回归一致性（非全量token-identical）存在风险"
+        ],
+        "dimensions": {
+          "novelty": 4,
+          "significance": 4,
+          "rigor": 4,
+          "clarity": 3
+        },
+        "source": "llm",
+        "model": "gpt-5.3-codex"
+      },
+      "title_zh": "",
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.31105",
+      "title": "Padding-Aware Adaptive Speculative Decoding for Efficient Deterministic LLM Serving",
+      "authors": [
+        "Jaeyeong Park",
+        "Changjo Lee",
+        "Myeonggyun Han"
+      ],
+      "summary": "Fixed-shape execution enables reproducible large language model (LLM) serving by maintaining consistent target-model execution conditions across varying batches. However, when the active batch is smaller than the fixed execution capacity, reserved token positions are wasted as padding. We present a deterministic LLM serving system that reuses these positions for speculative verification without changing the target execution shape. Our system predicts candidate acceptance and decoding-round cost to jointly select batch-wide drafting depth and per-request verification lengths, balancing expected token progress against speculation overhead. Fixed-shape verification, position-consistent token selection, and committed-prefix state management support reproducible execution across decoding rounds. On an NVIDIA H200 GPU with Qwen3-32B, our system reduces mean end-to-end latency by 37.9-59.6% and mean time per output token by 25.0-47.2% relative to CoRun across 1-5 QPS. In a representative workload, it improves forward-execution decode efficiency by 1.53x. Tests across varying batching and speculation conditions show identical output token sequences and selected-token log probabilities. These results demonstrate that otherwise padded fixed-shape capacity can improve serving efficiency while preserving reproducibility in the evaluated configurations.",
+      "published": "2026-12-18T16:31:53Z",
+      "updated": "2026-12-18T16:31:53Z",
+      "categories": [
+        "cs.DC",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "abs_url": "https://arxiv.org/abs/2612.31105v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31105v1",
+      "comment": "",
+      "journal_ref": "",
+      "topics": [
+        "LLM Serving",
+        "Speculative Decoding",
+        "Efficient Inference"
+      ],
+      "primary_topic": "LLM Serving",
+      "age_days": 2,
+      "quality": {
+        "score": 74,
+        "tier": "B",
+        "label": "较高",
+        "stars": 4,
+        "verdict": "工程价值突出，但方法新颖性中等且证据仍有限。",
+        "pros": [
+          "针对固定形状推理中padding浪费提出可落地复用机制，问题定义清晰且实用",
+          "在H200与32B模型上给出较大延迟与吞吐改进，并报告确定性一致性结果"
+        ],
+        "cons": [
+          "核心贡献更偏系统整合与调度优化，算法层面突破性有限",
+          "实验基线与场景覆盖看起来仍偏窄，跨模型/长上下文/多硬件泛化性待验证"
+        ],
+        "dimensions": {
+          "novelty": 3,
+          "significance": 4,
+          "rigor": 3,
+          "clarity": 4
+        },
+        "source": "llm",
+        "model": "gpt-5.3-codex"
+      },
+      "title_zh": "",
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.31051",
+      "title": "State-Space, Attention or Hybrid? PRIMA: A Family of Foundation Models for Protein-Protein Interactions",
+      "authors": [
+        "Arturo Fiorellini-Bernardis",
+        "Sebastien Boyer",
+        "Oliver Bent"
+      ],
+      "summary": "Protein-protein interactions (PPIs) govern essential biological processes, yet most protein language models (PLMs) are transformers trained on single sequences. Our goal is to encode the semantics of the interaction: we ask which architectures are best suited to model PPIs, whether the sequence mixer matters, and at what scale it begins to. We present PRIMA, a family of PPI foundation models that differ only in their sequence mixer: bidirectional state-space layers (PRIMA-M), full FlashAttention (PRIMA-A), and a hybrid state-space/attention stack (PRIMA-H). Each is trained at 8M and 150M parameters in two phases: pre-trained on single sequences and post-trained on PPI pairs; PRIMA-H is scaled up to 650M. We evaluate against ESM2, LC-PLM 740M and the PPI specialist MINT 813M, and we build SKEMPI-R to expose homology leakage and recall. At 8M the benchmarks barely separate the mixers. At 150M they separate, and PRIMA-H matches or outperforms models several times larger. On SKEMPI-R it reaches Pearson 0.451, level with LC-PLM (0.453) and ahead of ESM2 650M (0.382) and MINT (0.401). On Gold Standard PPI it matches MINT and PRIMA-M, surpassed only by PRIMA-H 650M. Scaling PRIMA-H to 650M buys a better language model but yields diminishing returns as an interaction model: our analysis points to the extra capacity going mostly into representing each chain rather than the interaction. We believe a different approach is necessary. PRIMA-H needs no positional encoding, proved only for causal models. At 16,384 tokens PRIMA-H 150M encodes a complex in 74ms and 0.8GB against 10.5s and 78GB for MINT, and runs 65,536-token inputs on which MINT runs out of memory on an 80GB GPU; below $\\sim$2,000 tokens the state-space stacks hold no speed advantage. PRIMA shows that a mixed state-space/attention stack produces specialist-level PPI representations at a fraction of the size and training budget.",
+      "published": "2026-12-18T16:04:18Z",
+      "updated": "2026-12-18T16:04:18Z",
+      "categories": [
+        "cs.LG"
+      ],
+      "abs_url": "https://arxiv.org/abs/2612.31051v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.31051v1",
+      "comment": "Accepted at ICLR 2027. 27 pages, 13 figures, 8 tables",
+      "journal_ref": "",
+      "topics": [
+        "Attention & Kernels"
+      ],
+      "primary_topic": "Attention & Kernels",
+      "age_days": 2,
+      "quality": {
+        "score": 78,
+        "tier": "B",
+        "label": "较高",
+        "stars": 4,
+        "verdict": "设计扎实且有实用价值，但机制突破有限。",
+        "pros": [
+          "同框比较状态空间、注意力与混合架构，问题设定清晰且有针对性",
+          "在参数与算力更低条件下达到接近或超过大模型的PPI效果，并给出长序列效率优势"
+        ],
+        "cons": [
+          "主要证据来自摘要，统计显著性、训练稳定性与泛化边界仍需更完整实证支撑"
+        ],
+        "dimensions": {
+          "novelty": 4,
+          "significance": 4,
+          "rigor": 4,
+          "clarity": 4
+        },
+        "source": "llm",
+        "model": "gpt-5.3-codex"
+      },
+      "title_zh": "",
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.30851",
+      "title": "TrieDecision: A Hierarchically Decoupled Architecture for Open-Set Multimodal Decisions",
+      "authors": [
+        "Jiao Li",
+        "Xiaoshuang Huang",
+        "Wensen Feng",
+        "Xiaolong Jiang",
+        "Yao Hu",
+        "Jiayin Cai"
+      ],
+      "summary": "High-throughput multimodal decision tasks require single-pass candidate probability estimation rather than slow autoregressive generation. However, existing decision-making paradigms rely on coarse partitions, causing a fundamental sharing granularity mismatch with the natural three-level hierarchy of shared context, multiple questions, and variable candidates in the real world. By conflating context reuse with representational coupling, they induce unwanted lateral unidirectional flow across sibling questions and competing options while binding probability readout to fixed option symbols in the native language-model head. To address this, we propose TrieDecision, a novel Trie-structured shared-context decision architecture: (1) TrieDecision decouples context, questions, and candidates via inter-level unidirectional progression and intra-block bidirectional interaction, enabling multi-level reuse without upward feedback or lateral mixing; (2) TrieDecision applies symmetric intra-question set interaction and a shared scoring head over candidate representations, naturally bypassing the language-model head for open-vocabulary sets. Experiments across diverse decision benchmarks confirm that TrieDecision consistently improves decision accuracy and inference efficiency.",
+      "published": "2026-12-18T14:27:11Z",
+      "updated": "2026-12-18T14:27:11Z",
+      "categories": [
+        "cs.AI"
+      ],
+      "abs_url": "https://arxiv.org/abs/2612.30851v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.30851v1",
+      "comment": "19 pages, 4 figures, 8 tables. Code: https://github.com/TrieDecision/TrieDecision; Model: https://huggingface.co/TrieDecision/TrieDecision-4B",
+      "journal_ref": "",
+      "topics": [
+        "Efficient Inference"
+      ],
+      "primary_topic": "Efficient Inference",
+      "age_days": 2,
+      "quality": {
+        "score": 66,
+        "tier": "C",
+        "label": "中等",
+        "stars": 3,
+        "verdict": "想法有潜力，但证据与表述仍偏不足。",
+        "pros": [
+          "问题定义贴近高吞吐多模态决策的实际痛点",
+          "分层解耦与开放集合打分头设计具一定新意"
+        ],
+        "cons": [
+          "摘要缺少关键实验细节与统计显著性信息，严谨性难判断",
+          "核心机制术语密集且因果链较长，可解释性与可复现性风险较高"
+        ],
+        "dimensions": {
+          "novelty": 4,
+          "significance": 4,
+          "rigor": 2,
+          "clarity": 3
+        },
+        "source": "llm",
+        "model": "gpt-5.3-codex"
+      },
+      "title_zh": "",
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.30841",
+      "title": "EmbedKV: Scalable KV Cache Compression via Embedded Transform Coding",
+      "authors": [
+        "Xiaobo Zhao",
+        "Peng Yuan Zhou",
+        "Daniel E. Lucani"
+      ],
+      "summary": "A key-value (KV) cache stored remotely must be sent over links whose bandwidth differs between requests. Entropy-coded KV codecs such as CacheGen and KVTC fix their rate at encoding, so serving several rates means storing several copies. EmbedKV is an embedded transform codec that encodes a KV cache once. It decorrelates the channels of all layers with a Karhunen-Loeve transform, weights the distortion by the measured sensitivity, and entropy codes the coefficients as dead-zone bit planes on the GPU. The bit planes are ordered by rate-distortion slope as in JPEG 2000, so the complete segments of any prefix decode to a lower-rate cache. On eight LongBench tasks with Qwen2.5-7B and Llama-3.1-8B, one stream is statistically indistinguishable from the BF16 score from 0.5 bits per element (bpe, 32x) and keeps 95% of it at 0.13-0.24 bpe (67-123x). At 0.25 bpe it scores 57.5 and 60.9, on par with KVTC at twice the rate (57.9 and 60.3 at 0.51 and 0.52 bpe). On two vision-language models it is at most one point below BF16 at 0.25 bpe on seven of eight model-dataset pairs. A 31.5k-token context reaches its first token in 0.09 s at 10 Gbit/s, versus 0.96 s for recomputation.",
+      "published": "2026-12-18T14:19:51Z",
+      "updated": "2026-12-18T14:19:51Z",
+      "categories": [
+        "cs.LG",
+        "cs.IT"
+      ],
+      "abs_url": "https://arxiv.org/abs/2612.30841v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.30841v1",
+      "comment": "14 pages, 8 figures, 8 tables",
+      "journal_ref": "",
+      "topics": [
+        "KV Cache"
+      ],
+      "primary_topic": "KV Cache",
+      "age_days": 2,
+      "quality": {
+        "score": 82,
+        "tier": "A",
+        "label": "高质量",
+        "stars": 4,
+        "verdict": "思路新颖且实用，但证据完整性仍待加强",
+        "pros": [
+          "一次编码支持多码率前缀解码，直击远端KV多带宽分发痛点",
+          "在文本与多模态模型上给出较强压缩-质量-时延结果，工程价值高"
+        ],
+        "cons": [
+          "摘要未交代训练/部署开销、统计检验细节与更广基线，泛化与可复现性风险仍在"
+        ],
+        "dimensions": {
+          "novelty": 4,
+          "significance": 4,
+          "rigor": 3,
+          "clarity": 4
+        },
+        "source": "llm",
+        "model": "gpt-5.3-codex"
+      },
+      "title_zh": "",
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.30684",
+      "title": "OmniRefill: Reclaiming Audio KV Budgets for Active Visual Refilling in Omni-Modal Videos",
+      "authors": [
+        "Zhiruo Zhou",
+        "Zelin Li",
+        "Xiwen Chen",
+        "Kangkang Dong",
+        "Xiaojun Zhu",
+        "Houde Liu"
+      ],
+      "summary": "Unified omni-modal language models store dense audio streams and sparse video frames in a shared key-value (KV) cache. Existing training-free compressors only prune cached tokens and cannot recover missed visual details. Across three model generations, white-box probes and random-eviction controls reveal the bottleneck: audio tokens occupy 61.9% to 77.8% of audio-visual slots and proportionally crowd out visual attention. To reverse this trade-off, we propose OmniRefill, a training-free framework for active KV budget reallocation. OmniRefill drops low-importance audio tokens in place, refills freed slots with dense local frames in monotonic order, and merges global and local predictions via inverse-entropy fusion. Across three benchmarks, OmniRefill surpasses full-KV accuracy at 0.835x active KV and gains +4.52 points on long videos using only 0.449x KV. It also outperforms three recent omni-modal compressors across all twelve matched-budget settings and accelerates a 30B MoE cascade by 1.42x-1.73x with comparable accuracy.",
+      "published": "2026-12-18T13:10:05Z",
+      "updated": "2026-12-18T13:10:05Z",
+      "categories": [
+        "cs.MM",
+        "cs.CL",
+        "cs.CV"
+      ],
+      "abs_url": "https://arxiv.org/abs/2612.30684v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.30684v1",
+      "comment": "11 pages (6 pages main text including references + 5 pages appendix), 7 figures, 8 tables",
+      "journal_ref": "",
+      "topics": [
+        "Sparsity / MoE"
+      ],
+      "primary_topic": "Sparsity / MoE",
+      "age_days": 2,
+      "quality": {
+        "score": 78,
+        "tier": "B",
+        "label": "较高",
+        "stars": 4,
+        "verdict": "思路新颖且实用，但证据链仍需更严密。",
+        "pros": [
+          "抓住音频KV挤占视觉预算的关键瓶颈，问题定义有洞察",
+          "训练无关且跨模型跨预算均有增益，兼顾精度与推理加速"
+        ],
+        "cons": [
+          "摘要缺少统计显著性、消融细节与失败案例，因果与泛化说服力有限",
+          "核心策略依赖白盒探针与特定融合设计，跨架构稳健性和工程成本仍有不确定性"
+        ],
+        "dimensions": {
+          "novelty": 4,
+          "significance": 4,
+          "rigor": 3,
+          "clarity": 4
+        },
+        "source": "llm",
+        "model": "gpt-5.3-codex"
+      },
+      "title_zh": "",
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.30497",
+      "title": "FlashAttention Backward Pass on a NoC-Connected Core Grid",
+      "authors": [
+        "Bazyli Klockiewicz"
+      ],
+      "summary": "We describe a scheduling strategy for the causal FlashAttention-2 backward pass that avoids atomic accumulations while perfectly balancing work across cores. We map this schedule onto a rectangular grid of interconnected cores, keeping key and value blocks and their gradients on the cores in SRAM, while passing query blocks and their gradients only between adjacent cores at each timestep. This arrangement largely avoids main memory accesses after the initial load, requiring only occasional block swaps. Our implementation on Tenstorrent Blackhole is compute bound, yet it takes as little as half the bandwidth-based minimum time for FlashAttention-2 implementations that communicate through main memory. Measured separately, data movement takes as little as one-sixth of this bound, leaving room for further compute optimization. The resulting kernel also enables an efficient implementation of the ring attention backward pass for context-parallel training on Tenstorrent hardware.",
+      "published": "2026-12-18T10:52:07Z",
+      "updated": "2026-12-18T10:52:07Z",
+      "categories": [
+        "cs.LG",
+        "cs.DC"
+      ],
+      "abs_url": "https://arxiv.org/abs/2612.30497v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.30497v1",
+      "comment": "",
+      "journal_ref": "",
+      "topics": [
+        "Long Context",
+        "Attention & Kernels"
+      ],
+      "primary_topic": "Long Context",
+      "age_days": 2,
+      "quality": {
+        "score": 76,
+        "tier": "B",
+        "label": "较高",
+        "stars": 4,
+        "verdict": "面向专用硬件的高价值优化，证据仍需更全面。",
+        "pros": [
+          "提出无原子累加且负载均衡的反向调度，针对性强",
+          "利用NoC邻接传输与SRAM驻留，显著降低主存通信开销"
+        ],
+        "cons": [
+          "评估信息有限，缺少与主流GPU/框架在端到端训练上的系统对比与泛化验证"
+        ],
+        "dimensions": {
+          "novelty": 4,
+          "significance": 4,
+          "rigor": 3,
+          "clarity": 4
+        },
+        "source": "llm",
+        "model": "gpt-5.3-codex"
+      },
+      "title_zh": "",
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.30452",
+      "title": "Spec-MK: Fusing the Draft and Target Models of Speculative Decoding in One Persistent MegaKernel",
+      "authors": [
+        "Wenxin Dong",
+        "Hui Xu",
+        "Mingqing Hu",
+        "Xuewu Jiao",
+        "Lin Liu"
+      ],
+      "summary": "Speculative decoding with a separate draft model typically runs drafting and target verification in sequence. We present Spec-MK, which fuses target verification, acceptance decisions, KV-cache correction, and drafting into one persistent MegaKernel launch on a single GPU, allowing drafting to overlap with target verification. Spec-MK prearranges a skippable fallback chain and prepares inputs for each possible stopping position, so the GPU can decide whether to run the fallback chain within the same launch. It slices draft operators to fit windows freed by narrowing the target's allocation of streaming multiprocessors and removes unnecessary waits on draft work from the target's critical path. On a single NVIDIA B200 at batch size 1, with short contexts, three draft tokens per chain, and a single-layer EAGLE3 draft, Spec-MK achieves $1.24$--$1.33\\times$ speedups over SGLang and $1.32$--$1.55\\times$ over vLLM across five workloads using the original and a business-fine-tuned Qwen3-1.7B. In the business-workload ablation, the serial MegaKernel baseline is $1.02\\times$ as fast as SGLang, and fused execution gives a further $1.24\\times$ speedup over that baseline. Instruction pre-layout and window scheduling improve all five workloads. Preparing candidate chains in advance reduces latency on the high-hit-rate business workload, but disabling candidate chains is faster on the four public-benchmark workloads with lower hit rates.",
+      "published": "2026-12-18T10:22:49Z",
+      "updated": "2026-12-18T10:22:49Z",
+      "categories": [
+        "cs.DC"
+      ],
+      "abs_url": "https://arxiv.org/abs/2612.30452v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.30452v1",
+      "comment": "15 pages, 7 figures, 11 tables",
+      "journal_ref": "",
+      "topics": [
+        "LLM Serving",
+        "KV Cache",
+        "Speculative Decoding",
+        "Efficient Inference"
+      ],
+      "primary_topic": "LLM Serving",
+      "age_days": 2,
+      "quality": {
+        "score": 78,
+        "tier": "B",
+        "label": "较高",
+        "stars": 4,
+        "verdict": "工程创新扎实，但证据边界仍偏窄。",
+        "pros": [
+          "将验证、接受判定、KV修正与起草融合为单次持久MegaKernel，系统设计新颖且针对关键开销",
+          "在真实框架基线下给出一致加速，并通过消融拆分了融合执行与调度/预布局贡献"
+        ],
+        "cons": [
+          "实验范围较受限（单GPU、B=1、短上下文、特定草稿配置），外部可推广性不足",
+          "对低命中率场景出现收益反转，提示方法对工作负载分布敏感且需更强自适应策略"
+        ],
+        "dimensions": {
+          "novelty": 4,
+          "significance": 4,
+          "rigor": 3,
+          "clarity": 4
+        },
+        "source": "llm",
+        "model": "gpt-5.3-codex"
+      },
+      "title_zh": "",
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.30324",
+      "title": "SparseDFlash: Dynamic Context Retrieval for Long-Video Speculative Decoding",
+      "authors": [
+        "Won Young Jhoo",
+        "Youngjae Cho",
+        "Jongsuk Kim"
+      ],
+      "summary": "Block-diffusion drafters accelerate speculative decoding through parallel token prediction, but repeatedly attending to long video contexts can make drafting a bottleneck to overall speedup. Existing approaches reduce this overhead by restricting the draft context through sliding-window attention or visual token pruning. However, permanently discarding context can remove evidence needed for subsequent predictions. This limitation is particularly relevant to long videos, where successive predictions may depend on different, temporally distant events. We introduce SparseDFlash, an attention framework for efficient long-video speculative decoding that reuses the drafter's existing attention parameters without introducing additional learnable parameters. The framework preserves the complete context while dynamically restricting attention to evidence relevant to each drafting step. This allows the drafter to revisit distant evidence as generation progresses without repeatedly attending to the entire context. We further address a limitation of naive raster-order block construction, which can separate spatiotemporally adjacent visual tokens across retrieval blocks. Locality-aware ordering based on a three-dimensional Hilbert curve organizes these blocks according to the video's spatial and temporal structure. The framework preserves the target model's output distribution through standard speculative verification. Experiments on long-video description tasks using videos from four video understanding benchmarks show that SparseDFlash achieves state-of-the-art performance across all four benchmarks with both Qwen3-VL-8B and Qwen3.5-9B, while consistently outperforming the full-attention drafter using the same checkpoint.",
+      "published": "2026-12-18T08:56:23Z",
+      "updated": "2026-12-18T08:56:23Z",
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "abs_url": "https://arxiv.org/abs/2612.30324v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.30324v1",
+      "comment": "Accepted at ICLR 2027",
+      "journal_ref": "",
+      "topics": [
+        "Speculative Decoding",
+        "Sparsity / MoE"
+      ],
+      "primary_topic": "Speculative Decoding",
+      "age_days": 2,
+      "quality": {
+        "score": 78,
+        "tier": "B",
+        "label": "较高",
+        "stars": 4,
+        "verdict": "问题重要且方案巧妙，但证据链仍需加强。",
+        "pros": [
+          "针对长视频投机解码瓶颈提出动态检索注意力，兼顾效率与上下文可回访性",
+          "无需新增可学习参数并保持标准投机验证分布一致性，工程落地性较强"
+        ],
+        "cons": [
+          "摘要缺少关键定量细节（加速倍数、延迟分解、显存开销与统计显著性），SOTA主张说服力有限",
+          "三维Hilbert排序与检索机制的独立贡献和消融边界不清，方法增益来源可能混叠"
+        ],
+        "dimensions": {
+          "novelty": 4,
+          "significance": 4,
+          "rigor": 3,
+          "clarity": 4
+        },
+        "source": "llm",
+        "model": "gpt-5.3-codex"
+      },
+      "title_zh": "",
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.30315",
+      "title": "MappedAttention: Grouping Similar Keys into Virtual Pages for Sparse Attention",
+      "authors": [
+        "Xiangzhong Ye",
+        "Qiuzhen Lin",
+        "Xiangtao Li",
+        "Ka-Chun Wong"
+      ],
+      "summary": "Native sparse attention cuts attention cost by grouping tokens into pages, scoring one router key per page and attending only to the top pages. Each router has to scan every key at each decode step; for example, at one million tokens, the routers occupy 32.3% of each Qwen4-35B-A3B decode step at the batch size of 32. Enlarging contiguous pages can accelerate the scan but mixes unrelated neighboring tokens and dilutes page context. We present MappedAttention, a training-free router that enlarges pages with coherent page keys while retaining performance across multiple models on different tasks. Specifically, we propose a causal online rule to group similar blocks into virtual pages based on key similarity and rotary span with a local adjacency bonus without moving the KV cache. Split-plane NVFP4 page keys with a split refresh cadence further cut router key reads by 12.64x. At one million tokens, the in-model router runs 7.88x faster and the decode step runs 1.39x faster than its original instance. Qwen4 averages 77.6% over five reasoning, long-code and retrieval tasks, against 76.3% with its original router and 75.8% with enlarged contiguous pages. Without any calibration, MappedAttention can be generalized to DeepSeek-V4-Flash and GLM-5.3-Flash and sparsifies the full-attention layers of three hybrid models.",
+      "published": "2026-12-18T08:49:18Z",
+      "updated": "2026-12-18T08:49:18Z",
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "abs_url": "https://arxiv.org/abs/2612.30315v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.30315v1",
+      "comment": "17 pages, 3 figures",
+      "journal_ref": "",
+      "topics": [
+        "KV Cache",
+        "Sparsity / MoE"
+      ],
+      "primary_topic": "KV Cache",
+      "age_days": 2,
+      "quality": {
+        "score": 74,
+        "tier": "B",
+        "label": "较高",
+        "stars": 4,
+        "verdict": "工程价值突出，但证据完备性仍待加强",
+        "pros": [
+          "提出免训练的虚拟分页路由，兼顾长上下文效率与精度",
+          "在百万token场景给出显著路由与解码加速，并展示跨模型可迁移性"
+        ],
+        "cons": [
+          "摘要缺少关键实验细节与统计置信信息，严谨性评估受限",
+          "端到端收益主要为1.39x，系统复杂度与实现代价需更充分论证"
+        ],
+        "dimensions": {
+          "novelty": 4,
+          "significance": 4,
+          "rigor": 3,
+          "clarity": 4
+        },
+        "source": "llm",
+        "model": "gpt-5.3-codex"
+      },
+      "title_zh": "",
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.30101",
+      "title": "LLM-Codec: Energy-Aware Hardware IP for High-Throughput LLM KV Cache Quantization",
+      "authors": [
+        "Miao Sun",
+        "Umit Yusuf Ogras",
+        "Partha Pratim Pande"
+      ],
+      "summary": "Long-context LLM inference is increasingly constrained by KV cache movement. GPU-based quantization reduces the data movement cost, but it also introduces substantial processing overhead. In this paper, we present the design and performance evaluation of LLM-Codec, a hardware IP that combines randomized Hadamard transformation with a heterogeneous primary-residual quantization datapath to reduce KV cache traffic. We conduct an energy-aware design- space exploration by considering Hadamard rotation rounds, arithmetic precision, and codebook parameters to trade off quantization error against RTL-level power, performance and area (PPA). End-to-end evaluation shows that, under the selected configuration, LLM-Codec delivers up to 3.23x and 2.46x faster decoding while reducing energy consumption by up to 55.0% and 46.6% over the BF16 baseline on NVIDIA H100 SXM and TPU v4, respectively, with negligible accuracy degradations.",
+      "published": "2026-12-18T05:58:53Z",
+      "updated": "2026-12-18T05:58:53Z",
+      "categories": [
+        "cs.AR"
+      ],
+      "abs_url": "https://arxiv.org/abs/2612.30101v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.30101v1",
+      "comment": "",
+      "journal_ref": "",
+      "topics": [
+        "KV Cache",
+        "Quantization",
+        "Long Context",
+        "Efficient Inference"
+      ],
+      "primary_topic": "KV Cache",
+      "age_days": 3,
+      "quality": {
+        "score": 74,
+        "tier": "B",
+        "label": "较高",
+        "stars": 4,
+        "verdict": "工程价值较高，但学术证据仍需加强。",
+        "pros": [
+          "聚焦KV cache瓶颈，面向长上下文推理场景痛点明确",
+          "软硬件协同与能耗感知设计空间探索较完整，报告了跨H100与TPU v4的端到端收益"
+        ],
+        "cons": [
+          "核心创新更偏工程集成，方法学新颖性相对有限",
+          "摘要未交代对比基线公平性与统计稳健性（负载、批大小、上下文长度分布）"
+        ],
+        "dimensions": {
+          "novelty": 3,
+          "significance": 4,
+          "rigor": 3,
+          "clarity": 4
+        },
+        "source": "llm",
+        "model": "gpt-5.3-codex"
+      },
+      "title_zh": "",
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.29939",
+      "title": "Reducing KV Cache Restoration Stalls in LLM Serving",
+      "authors": [
+        "Hyunmok Choi",
+        "Younghun Go",
+        "Jaerim Park",
+        "Minchul Kang",
+        "Chuck Yoo",
+        "Gyeongsik Yang"
+      ],
+      "summary": "Overlapping KV cache restoration with inference is a common approach to hiding the latency of fetching KV caches from CPU memory in LLM serving. However, we find that existing approaches suffer from substantial inference stalls, with mean time to first token (TTFT) reaching up to 24$\\times$ that of ideal restoration. Our analysis reveals that these stalls stem from three sources: excessive copy submission overhead on the CPU, head-of-line blocking on the DMA engine, and resource contention on streaming multiprocessors (SMs). To address these bottlenecks, we propose Perry, a KV cache restoration engine that coordinates data movement across the CPU, DMA engine, and SMs. Perry isolates latency-critical model input transfers from bulk KV cache transfers and aggregates fine-grained copies into large DMA transfers followed by lightweight GPU-local scattering. Experimental results show that Perry reduces mean TTFT by 15%-96% and mean end-to-end latency by 5%-92% over state-of-the-art approaches, while achieving 95% of the available PCIe bandwidth.",
+      "published": "2026-12-18T03:06:19Z",
+      "updated": "2026-12-18T03:06:19Z",
+      "categories": [
+        "cs.DC"
+      ],
+      "abs_url": "https://arxiv.org/abs/2612.29939v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.29939v1",
+      "comment": "7 pages, 12 figures",
+      "journal_ref": "",
+      "topics": [
+        "LLM Serving",
+        "KV Cache",
+        "Efficient Inference"
+      ],
+      "primary_topic": "LLM Serving",
+      "age_days": 3,
+      "quality": {
+        "score": 79,
+        "tier": "B",
+        "label": "较高",
+        "stars": 4,
+        "verdict": "问题抓得准，方案实用但证据仍需更严谨。",
+        "pros": [
+          "系统性定位三类恢复停顿瓶颈，问题分析有工程深度",
+          "提出跨CPU/DMA/SM协同与传输聚合机制，性能收益区间较大"
+        ],
+        "cons": [
+          "摘要未说明统计显著性、负载覆盖与对比公平性，且95%带宽下的泛化与开销边界不清"
+        ],
+        "dimensions": {
+          "novelty": 4,
+          "significance": 4,
+          "rigor": 3,
+          "clarity": 4
+        },
+        "source": "llm",
+        "model": "gpt-5.3-codex"
+      },
+      "title_zh": "",
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.29870",
+      "title": "SampleVGGT: Breaking the Eviction Bias for Accurate and Efficient Long-Horizon Visual Geometry Streaming",
+      "authors": [
+        "Tho Mai",
+        "Yi Chen",
+        "Gyeongrok Yang",
+        "Adiwena Putra",
+        "Joo-Young Kim"
+      ],
+      "summary": "Reconstructing 3D geometry from streaming video requires accurate predictions and efficient processing over long sequences. Recent advances, such as StreamVGGT, enable high-quality online 3D geometry prediction through causal attention and key-value (KV) caching, but its continuously growing cache increases memory consumption and computation, limiting long-horizon scalability. Recent methods therefore employ importance-based eviction, assuming that retaining high-scoring tokens preserves the most useful geometric information. In this work, we argue that this assumption introduces selection bias by repeatedly favoring certain visual regions over others, reducing geometric diversity, while importance scoring and ranking impose additional computational overhead. To address these limitations, we propose SampleVGGT, a training-free framework that combines score-independent, unbiased token sampling with temporally balanced retention to preserve diverse geometric information under a fixed KV cache budget. We further introduce Prospective Anchor Registration that leverages temporal continuity to preserve complementary geometric references without retroactive KV cache updates. Extensive evaluations demonstrate state-of-the-art performance under bounded memory consumption. Compared to the strongest baselines, SampleVGGT reduces reconstruction accuracy error by up to 38% and camera trajectory error by 24%, while supporting ultra-long sequences and having lower latency and memory usage, demonstrating its effectiveness for long-horizon 3D geometry streaming.",
+      "published": "2026-12-18T01:48:46Z",
+      "updated": "2026-12-18T01:48:46Z",
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "abs_url": "https://arxiv.org/abs/2612.29870v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.29870v1",
+      "comment": "",
+      "journal_ref": "",
+      "topics": [
+        "KV Cache",
+        "Efficient Inference"
+      ],
+      "primary_topic": "KV Cache",
+      "age_days": 3,
+      "quality": {
+        "score": 78,
+        "tier": "B",
+        "label": "较高",
+        "stars": 4,
+        "verdict": "问题切中痛点，方法实用但创新深度中等。",
+        "pros": [
+          "抓住长时序KV缓存淘汰偏置这一关键瓶颈，提出无训练开销方案具工程价值",
+          "兼顾精度、延迟与内存并报告较大幅度提升，应用潜力较强"
+        ],
+        "cons": [
+          "主要贡献偏向采样与缓存策略整合，理论与机制层面的新颖性和可证性仍有限",
+          "摘要未交代统计显著性、消融完整性与极端场景失败案例，严谨性需看正文验证"
+        ],
+        "dimensions": {
+          "novelty": 3,
+          "significance": 4,
+          "rigor": 3,
+          "clarity": 4
+        },
+        "source": "llm",
+        "model": "gpt-5.3-codex"
+      },
+      "title_zh": "",
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.29803",
+      "title": "iMS Priority: A Resilient Scheduler for Chains of Intelligent Microservices",
+      "authors": [
+        "Sajad H. Al Hamada",
+        "Arvind Krishnamurthy",
+        "Dongfang Zhao"
+      ],
+      "summary": "An LLM agent turns one user request into a chain of dependent model calls: a ReAct loop, a tree search, a multi-turn conversation. Serving engines still schedule each call as an independent request, and schedulers that look across calls rank an agent only by the service it has already received. We view the design patterns inside an agent as Intelligent Microservices: each is invoked by a prompt, keeps state in the KV cache, and follows a characteristic computation rhythm, the way its remaining work changes as it runs. iMS reads that rhythm from the structure of the running call graph with a meta-trained graph encoder and orders requests in a multi-level feedback queue whose levels come from the predicted remaining time of the agent's pattern. A bounded TD3 residual, trained with a slowdown reward that charges an agent for its own waiting and for the delay it inflicts on others, shifts each agent by at most one level. All learning runs in a control plane beside the engines, off the token-generation path, so inference cannot add latency to decoding. We implement iMS in vLLM and evaluate it on Qwen3-4B with four GPUs against stock vLLM scheduling and the Autellix multi-level queue on a mixed load of Chat, ReAct and LATS agents. We also test serving without declared agent types, a transfer to a larger model, and the headroom left to an oracle that knows every agent's remaining time. Beyond gains in latency, iMS opens a broader agenda: pattern-level service objectives, elastic placement and scaling of agent workloads, resilience to failures and load spikes, and a reusable abstraction layer between agent frameworks and inference infrastructure.",
+      "published": "2026-12-18T00:04:25Z",
+      "updated": "2026-12-18T00:04:25Z",
+      "categories": [
+        "cs.DC",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "abs_url": "https://arxiv.org/abs/2612.29803v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.29803v1",
+      "comment": "18 pages, 11 figures. Based on the author's General Examination write-up, University of Washington",
+      "journal_ref": "",
+      "topics": [
+        "LLM Serving",
+        "KV Cache",
+        "Efficient Inference"
+      ],
+      "primary_topic": "LLM Serving",
+      "age_days": 3,
+      "quality": {
+        "score": 72,
+        "tier": "B",
+        "label": "较高",
+        "stars": 4,
+        "verdict": "问题切中痛点，但证据链仍不足以支撑高分。",
+        "pros": [
+          "将Agent调用链抽象为可调度的智能微服务，问题定义有新意且贴近系统实践",
+          "控制面学习与解码路径解耦，兼顾在线可部署性与时延安全性"
+        ],
+        "cons": [
+          "评测规模与多样性有限（单主模型与有限负载），对泛化、稳定性和失败场景的实证支撑偏弱"
+        ],
+        "dimensions": {
+          "novelty": 4,
+          "significance": 4,
+          "rigor": 3,
+          "clarity": 4
+        },
+        "source": "llm",
+        "model": "gpt-5.3-codex"
+      },
+      "title_zh": "",
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.29796",
+      "title": "Ansight: Answer-Sensitive, Spatially Diverse Visual Token Pruning",
+      "authors": [
+        "Peyman Gholami",
+        "Robert Xiao",
+        "Leonid Sigal"
+      ],
+      "summary": "Modern vision-language models process hundreds to thousands of visual tokens for every query, making inference expensive in both computation and memory. Token pruning methods aim to reduce this cost, but the proxies they commonly use for token importance are not explicitly designed to capture the visual representations that actually matter for the model's answer. We show that the sensitivity of a VLM's answer to each visual representation can provide effective supervision for token selection. We identify Gradient $\\times$ Activation as an effective answer-label-free signal derived from the frozen model's own generated answer, and distill it into Ansight, a lightweight question-conditioned selector that operates before the language model. However, relevance alone can spend a small token budget on a single spatial region or on redundant evidence. We therefore combine Ansight with regional spatial coverage and global feature diversity, retaining visual evidence that is compact but complementary. Extensive experiments across several backbones, benchmarks, and retention budgets show that Ansight achieves the highest average relative performance in 13 of 15 backbone-budget settings, reducing the performance loss of the strongest prior method by 26%. On LLaVA-NeXT-7B, it retains 94.9% of full-model performance with only 5% of visual tokens, while cutting computation by 8.6$\\times$, reducing KV-cache memory by 94%, and accelerating end-to-end inference by 2.7$\\times$. We further show that Ansight transfers to long-video question answering without video-specific retraining and extends to multi-turn dialog over a fixed image.",
+      "published": "2026-12-17T23:58:57Z",
+      "updated": "2026-12-17T23:58:57Z",
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "abs_url": "https://arxiv.org/abs/2612.29796v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.29796v1",
+      "comment": "Accepted to ICLR 2027. 34 pages, 4 figures, 31 tables. Project page: https://peymoon.github.io/ansight/",
+      "journal_ref": "",
+      "topics": [
+        "KV Cache",
+        "Sparsity / MoE"
+      ],
+      "primary_topic": "KV Cache",
+      "age_days": 3,
+      "quality": {
+        "score": 84,
+        "tier": "A",
+        "label": "高质量",
+        "stars": 4,
+        "verdict": "问题切中痛点，方法新颖且效果强，但稳健性仍待外部验证。",
+        "pros": [
+          "以答案敏感度监督剪枝，较传统重要性代理更贴近任务目标",
+          "兼顾相关性、空间覆盖与特征多样性，在极低保留率下仍显著降耗并保持性能"
+        ],
+        "cons": [
+          "核心增益主要来自摘要自报结果，缺少对跨任务稳健性与潜在偏置的独立验证信息",
+          "依赖冻结模型生成答案构造监督信号，可能在答案不稳定或错误时放大选择噪声"
+        ],
+        "dimensions": {
+          "novelty": 4,
+          "significance": 4,
+          "rigor": 4,
+          "clarity": 4
+        },
+        "source": "llm",
+        "model": "gpt-5.3-codex"
+      },
+      "title_zh": "",
+      "summary_zh": ""
+    },
+    {
+      "id": "2612.29567",
+      "title": "TriAD: A Tri-Mode Autoregressive-Diffusion Language Model",
+      "authors": [
+        "Yong Liu",
+        "Yeonjoon Jung",
+        "Xiaoyou Wu",
+        "Yuxuan Lou",
+        "Scott Hoang",
+        "Ajay Jaiswal",
+        "Faith Ilhan",
+        "Han-byul Kim",
+        "Lauren Hannah",
+        "Richa Dixit",
+        "Minsik Cho",
+        "Cho-Jui Hsieh",
+        "Yingyan Celine Lin"
+      ],
+      "summary": "Standard autoregressive (AR) decoding generates one token per sequence per forward pass, limiting throughput. Diffusion language models predict multiple tokens in parallel, but many AR-to-diffusion conversion methods rely on costly full fine-tuning. We investigate whether low-rank updates can recover diffusion performance on a frozen AR backbone. Approximating the weight updates via truncated singular value decomposition (SVD) preserves most of the benchmark performance of Fast-dLLM v2 and OPDLM but yields poor results on Dream-Base and Efficient-DLM. For the latter two models, refining the low-rank factors and normalization parameters on 300M tokens nearly restores their original diffusion performance. Motivated by these findings, we introduce \\textbf{TriAD}, which supports AR generation, standalone diffusion, and self-speculative decoding on a single frozen AR backbone. Starting from a pretrained AR checkpoint, we train only switchable low-rank adapters and separate normalization parameters. TriAD uses the unmodified AR model for both AR generation and draft verification. Its shallow diffusion drafter combines layer skipping, FFN skipping, and reuse of the AR model's prefix KV cache. Extending adaptation to all decoder layers enables standalone diffusion generation. On Qwen3-8B, TriAD achieves a mean standalone diffusion score of 70.7 across eight benchmarks, versus 69.9 for Nemotron-Labs-Diffusion. Across seven decoding benchmarks on a single NVIDIA H200 at batch size one, TriAD achieves a mean decode-phase speedup of $5.47\\times$ over greedy AR decoding, outperforming EAGLE-3 and DFlash in both mean acceptance length and speedup.",
+      "published": "2026-12-17T19:21:01Z",
+      "updated": "2026-12-17T19:21:01Z",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "abs_url": "https://arxiv.org/abs/2612.29567v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.29567v1",
+      "comment": "",
+      "journal_ref": "",
+      "topics": [
+        "KV Cache",
+        "Speculative Decoding",
+        "Efficient Inference",
+        "Training Efficiency"
+      ],
+      "primary_topic": "KV Cache",
+      "age_days": 3,
+      "quality": {
+        "score": 82,
+        "tier": "A",
+        "label": "高质量",
+        "stars": 4,
+        "verdict": "思路新颖且实用，但严谨性证据仍需加强。",
+        "pros": [
+          "统一AR、扩散与自推测三模式于单一冻结骨干，系统设计有创新性",
+          "在8项质量与7项解码基准上给出竞争性结果，速度收益与工程价值明显"
+        ],
+        "cons": [
+          "摘要缺少训练稳定性、消融细节与统计显著性信息，严谨性与可复现性仍有风险",
+          "结果集中于Qwen3-8B与单卡BS=1场景，跨模型与大批量泛化价值尚待验证"
+        ],
+        "dimensions": {
+          "novelty": 4,
+          "significance": 4,
+          "rigor": 3,
+          "clarity": 4
+        },
+        "source": "llm",
+        "model": "gpt-5.3-codex"
+      },
+      "title_zh": "",
+      "summary_zh": ""
+    },
     {
       "id": "2612.29415",
       "title": "DuplexKV: Understanding and Learning KV Cache Eviction in Full-Duplex Speech Models",
@@ -65,7 +954,7 @@
         "KV Cache"
       ],
       "primary_topic": "KV Cache",
-      "age_days": 2,
+      "age_days": 3,
       "quality": {
         "score": 76,
         "tier": "B",
@@ -121,7 +1010,7 @@
         "KV Cache"
       ],
       "primary_topic": "KV Cache",
-      "age_days": 2,
+      "age_days": 3,
       "quality": {
         "score": 72,
         "tier": "B",
@@ -173,7 +1062,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 2,
+      "age_days": 3,
       "quality": {
         "score": 82,
         "tier": "A",
@@ -225,7 +1114,7 @@
         "KV Cache"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 2,
+      "age_days": 3,
       "quality": {
         "score": 68,
         "tier": "B",
@@ -272,7 +1161,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 2,
+      "age_days": 3,
       "quality": {
         "score": 78,
         "tier": "B",
@@ -326,7 +1215,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 2,
+      "age_days": 3,
       "quality": {
         "score": 84,
         "tier": "A",
@@ -366,6 +1255,7 @@
       "updated": "2026-12-17T14:55:13Z",
       "categories": [
         "cs.LG",
+        "cs.AI",
         "cs.CL"
       ],
       "abs_url": "https://arxiv.org/abs/2612.28848v1",
@@ -377,7 +1267,7 @@
         "Training Efficiency"
       ],
       "primary_topic": "Long Context",
-      "age_days": 2,
+      "age_days": 3,
       "quality": {
         "score": 78,
         "tier": "B",
@@ -432,7 +1322,7 @@
         "KV Cache"
       ],
       "primary_topic": "KV Cache",
-      "age_days": 2,
+      "age_days": 3,
       "quality": {
         "score": 80,
         "tier": "B",
@@ -481,7 +1371,7 @@
         "KV Cache"
       ],
       "primary_topic": "KV Cache",
-      "age_days": 2,
+      "age_days": 3,
       "quality": {
         "score": 82,
         "tier": "A",
@@ -529,7 +1419,7 @@
         "Quantization"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 2,
+      "age_days": 3,
       "quality": {
         "score": 81,
         "tier": "B",
@@ -578,7 +1468,7 @@
         "Speculative Decoding"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 2,
+      "age_days": 3,
       "quality": {
         "score": 72,
         "tier": "B",
@@ -628,7 +1518,7 @@
         "Sparsity / MoE"
       ],
       "primary_topic": "Sparsity / MoE",
-      "age_days": 2,
+      "age_days": 3,
       "quality": {
         "score": 74,
         "tier": "B",
@@ -680,7 +1570,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "Efficient Inference",
-      "age_days": 2,
+      "age_days": 3,
       "quality": {
         "score": 72,
         "tier": "B",
@@ -734,7 +1624,7 @@
         "Training Efficiency"
       ],
       "primary_topic": "Long Context",
-      "age_days": 2,
+      "age_days": 3,
       "quality": {
         "score": 82,
         "tier": "A",
@@ -790,7 +1680,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 2,
+      "age_days": 4,
       "quality": {
         "score": 63,
         "tier": "C",
@@ -843,7 +1733,7 @@
         "LLM Serving"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 2,
+      "age_days": 4,
       "quality": {
         "score": 78,
         "tier": "B",
@@ -896,7 +1786,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "KV Cache",
-      "age_days": 2,
+      "age_days": 4,
       "quality": {
         "score": 74,
         "tier": "B",
@@ -944,7 +1834,7 @@
         "KV Cache"
       ],
       "primary_topic": "KV Cache",
-      "age_days": 2,
+      "age_days": 4,
       "quality": {
         "score": 78,
         "tier": "B",
@@ -1002,7 +1892,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "KV Cache",
-      "age_days": 3,
+      "age_days": 4,
       "quality": {
         "score": 74,
         "tier": "B",
@@ -1033,7 +1923,7 @@
       "title": "NebulaGuard: A Unified Content-Safety and Action-Risk Guardrail for Mobile GUI Agents",
       "authors": [
         "Zhiguo Ding",
-        "Zhengyu Wang",
+        "Zhenyu Wang",
         "Liu Yang",
         "Xiaoyang Zhang",
         "Yang Zhao",
@@ -1044,20 +1934,20 @@
       ],
       "summary": "Mobile graphical user interface (GUI) agents can now directly operate phone interfaces to authorize, pay, and publish content, and the coupled content-safety and action risks they intro?duce exceed the design envelope of session-level guardrails. Existing work focuses on content safety for general agents, considers only the current step, and lacks implementation evidence from real pipelines. We present NebulaGuard, a unified guardrail for GUI agents that checks user intent before execution, performs step-level dual judgment of action risk and content safety during execution, and closes the loop with immediate content blocking and three-level graded handling of risky actions. NebulaGuard features (i) a dual-protection label system covering nine action-risk categories and ten content-safety categories; (ii) an automated data flywheel and multi-agent red team that continuously produce about 30k risk trajectories, with Group reward-Decoupled normalization Policy Optimization (GDPO) jointly optimizing content safety and action risk; and (iii) a multi-head classification architecture and training-free robability calibration for real-device deployment, improving inference efficiency and decision confidence. We achieves an avg F1 of 0.914 on instruction-level content-safety benchmarks, outperforming general-purpose industry guardrails by 4%, and attains an F1 of 0.979 for action risk with an 85.3% task completion rate on NebulaGuard-TrajectoryBench. In service deployment, it adds 874 ms (18.1% of end-to-end latency) and sustains 5 QPS under a P99 < 2 s constraint. The model and datasets will be publicly released.",
       "published": "2026-12-17T04:29:04Z",
-      "updated": "2026-12-17T04:29:04Z",
+      "updated": "2026-12-18T06:24:14Z",
       "categories": [
         "cs.AI",
         "cs.CR"
       ],
-      "abs_url": "https://arxiv.org/abs/2612.27884v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.27884v1",
+      "abs_url": "https://arxiv.org/abs/2612.27884v2",
+      "pdf_url": "https://arxiv.org/pdf/2612.27884v2",
       "comment": "",
       "journal_ref": "",
       "topics": [
         "Efficient Inference"
       ],
       "primary_topic": "Efficient Inference",
-      "age_days": 3,
+      "age_days": 4,
       "quality": {
         "score": 74,
         "tier": "B",
@@ -1109,7 +1999,7 @@
         "Long Context"
       ],
       "primary_topic": "KV Cache",
-      "age_days": 3,
+      "age_days": 4,
       "quality": {
         "score": 73,
         "tier": "B",
@@ -1160,7 +2050,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 3,
+      "age_days": 4,
       "quality": {
         "score": 78,
         "tier": "B",
@@ -1209,7 +2099,7 @@
         "Long Context"
       ],
       "primary_topic": "Long Context",
-      "age_days": 3,
+      "age_days": 4,
       "quality": {
         "score": 74,
         "tier": "B",
@@ -1265,7 +2155,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "KV Cache",
-      "age_days": 3,
+      "age_days": 4,
       "quality": {
         "score": 78,
         "tier": "B",
@@ -1323,7 +2213,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 3,
+      "age_days": 4,
       "quality": {
         "score": 82,
         "tier": "A",
@@ -1383,7 +2273,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "Speculative Decoding",
-      "age_days": 3,
+      "age_days": 4,
       "quality": {
         "score": 78,
         "tier": "B",
@@ -1437,7 +2327,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 3,
+      "age_days": 4,
       "quality": {
         "score": 77,
         "tier": "B",
@@ -1491,7 +2381,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 3,
+      "age_days": 4,
       "quality": {
         "score": 74,
         "tier": "B",
@@ -1547,7 +2437,7 @@
         "Long Context"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 3,
+      "age_days": 4,
       "quality": {
         "score": 82,
         "tier": "A",
@@ -1595,7 +2485,7 @@
         "Training Efficiency"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 3,
+      "age_days": 4,
       "quality": {
         "score": 72,
         "tier": "B",
@@ -1646,7 +2536,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "Speculative Decoding",
-      "age_days": 3,
+      "age_days": 4,
       "quality": {
         "score": 81,
         "tier": "B",
@@ -1693,7 +2583,7 @@
         "Attention & Kernels"
       ],
       "primary_topic": "Long Context",
-      "age_days": 3,
+      "age_days": 4,
       "quality": {
         "score": 58,
         "tier": "C",
@@ -1751,7 +2641,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "Speculative Decoding",
-      "age_days": 3,
+      "age_days": 4,
       "quality": {
         "score": 78,
         "tier": "B",
@@ -1806,7 +2696,7 @@
         "LLM Serving"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 3,
+      "age_days": 4,
       "quality": {
         "score": 78,
         "tier": "B",
@@ -1859,7 +2749,7 @@
         "Speculative Decoding"
       ],
       "primary_topic": "Speculative Decoding",
-      "age_days": 3,
+      "age_days": 4,
       "quality": {
         "score": 74,
         "tier": "B",
@@ -1913,7 +2803,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 4,
+      "age_days": 5,
       "quality": {
         "score": 79,
         "tier": "B",
@@ -1962,7 +2852,7 @@
         "Speculative Decoding"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 4,
+      "age_days": 5,
       "quality": {
         "score": 78,
         "tier": "B",
@@ -2027,7 +2917,7 @@
         "KV Cache"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 4,
+      "age_days": 5,
       "quality": {
         "score": 75,
         "tier": "B",
@@ -2078,7 +2968,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "Speculative Decoding",
-      "age_days": 4,
+      "age_days": 5,
       "quality": {
         "score": 81,
         "tier": "B",
@@ -2134,7 +3024,7 @@
         "KV Cache"
       ],
       "primary_topic": "KV Cache",
-      "age_days": 4,
+      "age_days": 5,
       "quality": {
         "score": 78,
         "tier": "B",
@@ -2184,7 +3074,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 4,
+      "age_days": 5,
       "quality": {
         "score": 79,
         "tier": "B",
@@ -2234,7 +3124,7 @@
         "Long Context"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 4,
+      "age_days": 5,
       "quality": {
         "score": 78,
         "tier": "B",
@@ -2286,7 +3176,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 4,
+      "age_days": 5,
       "quality": {
         "score": 74,
         "tier": "B",
@@ -2336,7 +3226,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "KV Cache",
-      "age_days": 4,
+      "age_days": 5,
       "quality": {
         "score": 78,
         "tier": "B",
@@ -2393,7 +3283,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "KV Cache",
-      "age_days": 4,
+      "age_days": 5,
       "quality": {
         "score": 78,
         "tier": "B",
@@ -2446,7 +3336,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "Efficient Inference",
-      "age_days": 4,
+      "age_days": 5,
       "quality": {
         "score": 74,
         "tier": "B",
@@ -2497,7 +3387,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "KV Cache",
-      "age_days": 4,
+      "age_days": 5,
       "quality": {
         "score": 72,
         "tier": "B",
@@ -2551,7 +3441,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 4,
+      "age_days": 5,
       "quality": {
         "score": 81,
         "tier": "B",
@@ -2609,7 +3499,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 4,
+      "age_days": 5,
       "quality": {
         "score": 78,
         "tier": "B",
@@ -2663,7 +3553,7 @@
         "Sparsity / MoE"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 4,
+      "age_days": 5,
       "quality": {
         "score": 79,
         "tier": "B",
@@ -2715,7 +3605,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "Speculative Decoding",
-      "age_days": 4,
+      "age_days": 5,
       "quality": {
         "score": 80,
         "tier": "B",
@@ -2765,7 +3655,7 @@
         "Attention & Kernels"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 4,
+      "age_days": 5,
       "quality": {
         "score": 84,
         "tier": "A",
@@ -2823,7 +3713,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "Speculative Decoding",
-      "age_days": 4,
+      "age_days": 5,
       "quality": {
         "score": 78,
         "tier": "B",
@@ -2874,7 +3764,7 @@
         "Speculative Decoding"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 5,
+      "age_days": 6,
       "quality": {
         "score": 68,
         "tier": "B",
@@ -2928,7 +3818,7 @@
         "Attention & Kernels"
       ],
       "primary_topic": "Speculative Decoding",
-      "age_days": 5,
+      "age_days": 6,
       "quality": {
         "score": 66,
         "tier": "C",
@@ -2978,7 +3868,7 @@
         "LLM Serving"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 5,
+      "age_days": 6,
       "quality": {
         "score": 84,
         "tier": "A",
@@ -3030,7 +3920,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "Efficient Inference",
-      "age_days": 5,
+      "age_days": 6,
       "quality": {
         "score": 74,
         "tier": "B",
@@ -3082,7 +3972,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 5,
+      "age_days": 6,
       "quality": {
         "score": 78,
         "tier": "B",
@@ -3128,7 +4018,7 @@
         "Attention & Kernels"
       ],
       "primary_topic": "Attention & Kernels",
-      "age_days": 5,
+      "age_days": 6,
       "quality": {
         "score": 81,
         "tier": "B",
@@ -3193,7 +4083,7 @@
         "Training Efficiency"
       ],
       "primary_topic": "KV Cache",
-      "age_days": 5,
+      "age_days": 6,
       "quality": {
         "score": 81,
         "tier": "B",
@@ -3251,7 +4141,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 5,
+      "age_days": 6,
       "quality": {
         "score": 84,
         "tier": "A",
@@ -3302,7 +4192,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 5,
+      "age_days": 6,
       "quality": {
         "score": 79,
         "tier": "B",
@@ -3358,7 +4248,7 @@
         "Long Context"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 5,
+      "age_days": 6,
       "quality": {
         "score": 79,
         "tier": "B",
@@ -3416,7 +4306,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 5,
+      "age_days": 6,
       "quality": {
         "score": 80,
         "tier": "B",
@@ -3467,7 +4357,7 @@
         "Attention & Kernels"
       ],
       "primary_topic": "KV Cache",
-      "age_days": 5,
+      "age_days": 6,
       "quality": {
         "score": 78,
         "tier": "B",
@@ -3519,7 +4409,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 5,
+      "age_days": 6,
       "quality": {
         "score": 79,
         "tier": "B",
@@ -3576,7 +4466,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 5,
+      "age_days": 6,
       "quality": {
         "score": 84,
         "tier": "A",
@@ -3636,7 +4526,7 @@
         "Long Context"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 5,
+      "age_days": 6,
       "quality": {
         "score": 78,
         "tier": "B",
@@ -3686,7 +4576,7 @@
         "Sparsity / MoE"
       ],
       "primary_topic": "Speculative Decoding",
-      "age_days": 5,
+      "age_days": 6,
       "quality": {
         "score": 74,
         "tier": "B",
@@ -3739,7 +4629,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 5,
+      "age_days": 6,
       "quality": {
         "score": 78,
         "tier": "B",
@@ -3798,7 +4688,7 @@
         "Training Efficiency"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 5,
+      "age_days": 6,
       "quality": {
         "score": 81,
         "tier": "B",
@@ -3852,7 +4742,7 @@
         "Long Context"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 5,
+      "age_days": 7,
       "quality": {
         "score": 79,
         "tier": "B",
@@ -3903,7 +4793,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 5,
+      "age_days": 7,
       "quality": {
         "score": 78,
         "tier": "B",
@@ -3954,7 +4844,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 5,
+      "age_days": 7,
       "quality": {
         "score": 79,
         "tier": "B",
@@ -4006,7 +4896,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "Quantization",
-      "age_days": 6,
+      "age_days": 7,
       "quality": {
         "score": 67,
         "tier": "C",
@@ -4059,7 +4949,7 @@
         "Long Context"
       ],
       "primary_topic": "KV Cache",
-      "age_days": 6,
+      "age_days": 7,
       "quality": {
         "score": 84,
         "tier": "A",
@@ -4113,7 +5003,7 @@
         "KV Cache"
       ],
       "primary_topic": "KV Cache",
-      "age_days": 6,
+      "age_days": 7,
       "quality": {
         "score": 74,
         "tier": "B",
@@ -4165,7 +5055,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "KV Cache",
-      "age_days": 6,
+      "age_days": 7,
       "quality": {
         "score": 62,
         "tier": "C",
@@ -4219,7 +5109,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 6,
+      "age_days": 7,
       "quality": {
         "score": 68,
         "tier": "B",
@@ -4271,7 +5161,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 6,
+      "age_days": 7,
       "quality": {
         "score": 82,
         "tier": "A",
@@ -4325,7 +5215,7 @@
         "LLM Serving"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 7,
+      "age_days": 8,
       "quality": {
         "score": 76,
         "tier": "B",
@@ -4351,170 +5241,6 @@
       },
       "title_zh": "KVStripe：LLM 服务中解码注意力的负载平衡执行",
       "summary_zh": "每个解码步骤都会将每个活动请求推进一个令牌，但其注意力任务读取的历史记录相差超过一个数量级。将长期历史记录分成多个范围可以平衡工作，但它也迫使服务工作人员实现部分结果，减少它们，并以引擎期望的布局提供输出。这些实现成本随着部件数量的增加而增加，因此缩短最大任务的拆分仍然会减慢服务速度。我们提出了 KVStripe，一种工作线程级执行接口，它通过引擎的图形运行时发布一个每步范围映射，并根据引擎每一层的 KV 地址映射来解析它。我们表明，在固定合并并行度下，公共页面限制对于最大片段、任务计数和合并扇入中的任何代理成本非递减来说是最佳的，这将计划减少为二分搜索并保持计划独立于后端。保持计划固定会隔离重要的执行选择：在 C550 上，直接写入调用者的输出布局将 40 毫秒的有效吞吐量提高了 10.08% 和 10.19%，与分配规则自身的增益相当，而重用物理页索引则增加了 3.88% 和 3.37%。在 H20 上的 SGLang/FlashInfer、910C 上的 vLLM-Ascend 和 C550 上的 vLLM 中，匹配重播在 1 秒和 40 毫秒目标下将吞吐量提高了 2.97-4.24%、3.92-4.19% 和 11.94-12.11%。在单独的 C550 窗口上，达到 90% 的到达率范围从 [0.325, 0.35)x 移动到 [0.475, 0.50)x，其 TPOT 截止时间从大约 42 毫秒降至 20 毫秒。固定的四组工作人员捕获在线选择的收益，并且仪器重播显示，较早的完成会改变后来的转发大小和计数。"
-    },
-    {
-      "id": "2612.20394",
-      "title": "SHORE: Parallel Decoding of Masked Diffusion LLMs under Spatial Uncertainty",
-      "authors": [
-        "Junzhao Huang",
-        "Tai Yu",
-        "Yiming Zhou",
-        "Ziyi Guo",
-        "Zhenhua Xu",
-        "Fengqi Yu",
-        "Yunyang Lu",
-        "Ziqian Gao",
-        "Changchun Zhou",
-        "Liang Xie"
-      ],
-      "summary": "Masked diffusion large language models (dLLMs) generate tokens in parallel by iteratively unmasking a response canvas within a fixed forward-pass budget. Abandoning left-to-right order introduces spatial uncertainty over where a response ends and which masked slots can be committed together. Ranking slots independently can cause premature truncation and same-pass repetition, whereas fixed blocks restrict lookahead and static positional schedules remain sensitive to canvas length. We propose SHORE, a training-free decoder that addresses both global boundary and local positional uncertainty without extra forward passes. Globally, change-point horizon pacing separates active content from tail padding, scales per-pass quotas by entropy, and reopens premature stops within budget. Locally, readout-aligned footprint repulsion spaces out uncertain near-duplicates without delaying confident adjacent tokens. At 64 passes, SHORE improves mean accuracy over the strongest baseline across four math and code benchmarks by 14.77 percentage points on LLaDA-8B and 17.54 on Dream-7B. It remains robust across the tested canvas lengths, transfers directly to Chinese math, and adapts to base models through a structural stopping rule. On a matched timing panel, 32-pass SHORE with horizon-guided dual KV caching achieves lower latency and higher pooled accuracy than 64-pass cached semi-autoregressive decoding. Our code is available at https://github.com/sugarblock233/SHORE.",
-      "published": "2026-12-13T03:42:09Z",
-      "updated": "2026-12-13T03:42:09Z",
-      "categories": [
-        "cs.LG"
-      ],
-      "abs_url": "https://arxiv.org/abs/2612.20394v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.20394v1",
-      "comment": "",
-      "journal_ref": "",
-      "topics": [
-        "Speculative Decoding",
-        "Efficient Inference"
-      ],
-      "primary_topic": "Speculative Decoding",
-      "age_days": 7,
-      "quality": {
-        "score": 78,
-        "tier": "B",
-        "label": "较高",
-        "stars": 4,
-        "verdict": "思路新颖且实用，但证据完整性仍待加强",
-        "pros": [
-          "训练无关解码器同时处理全局边界与局部位置不确定性，工程可落地性强",
-          "在多基准与不同时延设置下报告了较大精度收益，并展示跨长度与跨语言迁移潜力"
-        ],
-        "cons": [
-          "结论主要基于摘要中的平均指标，缺少误差条、显著性检验与更广模型规模验证，稳健性仍有不确定性"
-        ],
-        "dimensions": {
-          "novelty": 4,
-          "significance": 4,
-          "rigor": 3,
-          "clarity": 4
-        },
-        "source": "llm",
-        "model": "gpt-5.3-codex"
-      },
-      "title_zh": "SHORE：空间不确定性下掩蔽扩散 LLM 的并行解码",
-      "summary_zh": "掩码扩散大语言模型 (dLLM) 通过在固定的前向传递预算内迭代地揭开响应画布来并行生成令牌。放弃从左到右的顺序会导致响应在哪里结束以及哪些屏蔽时隙可以一起提交的空间不确定性。独立排名槽可能会导致过早截断和同遍重复，而固定块限制前瞻，静态位置计划仍然对画布长度敏感。我们提出了 SHORE，一种免训练解码器，无需额外的前向传递即可解决全局边界和局部位置不确定性。在全球范围内，变化点地平线节奏将活动内容与尾部填充分开，通过熵缩放每次传递配额，并在预算内重新开放过早停止。在本地，读出对齐的足迹排斥可以排除不确定的近似重复项，而不会延迟可信的相邻标记。在 64 次通过时，SHORE 在四个数学和代码基准测试中的最强基线上的平均准确度在 LLaDA-8B 上提高了 14.77 个百分点，在 Dream-7B 上提高了 17.54 个百分点。它在测试的画布长度上保持稳健，直接转移到中国数学，并通过结构停止规则适应基本模型。在匹配的计时面板上，具有水平引导双 KV 缓存的 32 通道 SHORE 比 64 通道缓存半自回归解码实现更低的延迟和更高的池精度。我们的代码可在 https://github.com/sugarblock233/SHORE 获取。"
-    },
-    {
-      "id": "2612.20381",
-      "title": "Interlace: Reclaiming Host KV Cache for LLM Agent Workflows",
-      "authors": [
-        "Hailiang Zhao",
-        "Wenzhuo Qian",
-        "Yufei Wang",
-        "Xinkui Zhao",
-        "Xin Du",
-        "Jianwei Yin",
-        "Shuiguang Deng"
-      ],
-      "summary": "Tool-calling agents keep large private KV histories alive across tool waits. A host cache can hold these histories through the waits, but caches decide what to keep from recency or reuse counts, and a paused workflow looks identical to a finished one. We show that the missing signal is an event, not a prediction: the caller knows when it stops calling. We present Interlace, a workflow lifetime interface and system that publishes an immutable whole-page source for each generation, reclaims the source only when no observed owner or in-flight copy remains, and restores exactly the device extents that a return lacks. Its reclamation rule respects co-owners and outstanding copies and composes with existing cache policies. In a C550 service with 12.58 GiB of device KV and 16 GiB of host KV, Interlace serves all 48 workflows in each order on time at a mean of 19.3 s, where vLLM APC and stock LMCache serve four at 112.2 and 125.1 s. Adding only the completion rule to LMCache raises full initial-history availability at host lookup from 11 to 96 of 96 returns per order and timely attainment from 4 to 48. Fast restoration is an independent requirement; device coverage, host capacity, and cold-call headroom determine where the rule pays, and the same interface transfers to an Ascend NPU, an H20 GPU, and an AMD GPU.",
-      "published": "2026-12-13T03:22:56Z",
-      "updated": "2026-12-13T03:22:56Z",
-      "categories": [
-        "cs.DC"
-      ],
-      "abs_url": "https://arxiv.org/abs/2612.20381v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.20381v1",
-      "comment": "20 pages, 9 figures, 24 tables",
-      "journal_ref": "",
-      "topics": [
-        "LLM Serving",
-        "KV Cache"
-      ],
-      "primary_topic": "LLM Serving",
-      "age_days": 7,
-      "quality": {
-        "score": 79,
-        "tier": "B",
-        "label": "较高",
-        "stars": 4,
-        "verdict": "问题抓得准，工程价值高，但严谨性仍需加强。",
-        "pros": [
-          "提出“工作流完成事件”这一关键信号，补齐现有缓存策略盲点",
-          "跨多硬件展示可迁移性，并给出显著吞吐与时延改进"
-        ],
-        "cons": [
-          "评测场景与基线覆盖仍偏窄，缺少更系统的消融、统计显著性与极端负载分析"
-        ],
-        "dimensions": {
-          "novelty": 4,
-          "significance": 4,
-          "rigor": 3,
-          "clarity": 4
-        },
-        "source": "llm",
-        "model": "gpt-5.3-codex"
-      },
-      "title_zh": "Interlace：回收 LLM 代理工作流的主机 KV 缓存",
-      "summary_zh": "工具调用代理在工具等待期间保持大量私有 KV 历史记录。主机缓存可以在整个等待过程中保存这些历史记录，但缓存会根据新近度或重用计数来决定保留哪些内容，并且暂停的工作流程看起来与已完成的工作流程相同。我们表明，丢失的信号是一个事件，而不是一个预测：呼叫者知道何时停止呼叫。我们提出了 Interlace，一个工作流程生命周期界面和系统，它为每一代发布不可变的整页源，仅当没有观察到的所有者或正在进行的副本剩余时才回收源，并准确恢复返回缺少的设备范围。其回收规则尊重共同所有者和未完成的副本，并与现有的缓存策略相结合。在具有 12.58 GiB 设备 KV 和 16 GiB 主机 KV 的 C550 服务中，Interlace 以平均 19.3 秒的时间按时为每个订单中的所有 48 个工作流程提供服务，其中 vLLM APC 和库存 LMCache 以 112.2 秒和 125.1 秒的时间为四个工作流程提供服务。仅向 LMCache 添加完成规则可将主机查找时的完整初始历史记录可用性从每个订单 96 个返回中的 11 次提高到 96 次，并将及时实现率从 4 次提高到 48 次。快速恢复是一项独立要求；设备覆盖范围、主机容量和冷呼叫余量决定了规则的支付范围，相同的接口传输到 Ascend NPU、H20 GPU 和 AMD GPU。"
-    },
-    {
-      "id": "2612.20134",
-      "title": "ScaleShift: Shifting Block Scales to Accelerate Decode Attention on NVFP4 KV Caches",
-      "authors": [
-        "Bosung An",
-        "Donghwee Son",
-        "Jae-Joon Kim"
-      ],
-      "summary": "Attention during large language model (LLM) decoding reads the entire KV cache at every step, limiting long-context serving performance. On datacenter Blackwell GPUs, serving engines now use 4-bit NVFP4 KV caches to reduce HBM footprint and traffic. Yet we find that decode attention with these caches is no longer memory-bound and fails to fully utilize the available bandwidth. Our analysis of the trtllm-gen decode attention kernel used by serving engines reveals that faster KV cache reads expose two bottlenecks on the streaming multiprocessors: dequantization and softmax. Dequantization requires every key and value to pass through registers before reaching the Tensor Cores. Softmax maintains a running maximum, requiring cross-warp reductions and repeated rescaling of the intermediate output and running sum. We present ScaleShift, which restructures attention computation to address both bottlenecks. To eliminate this register-mediated dequantization path, ScaleShift feeds raw FP4 keys and values directly into mixed-precision MMAs and applies block scales to per-block partial results and attention probabilities rather than individual key and value elements. To eliminate running-maximum updates, it uses a fixed maximum and prevents exponential overflow with a power-of-two scale that adjusts the representable range. On B200, ScaleShift accelerates decode attention by up to 1.50x over trtllm-gen using the same NVFP4 format, achieving up to 93% of peak memory bandwidth. We integrate ScaleShift into vLLM and evaluate it on three models. It accelerates decoding steps by up to 1.23x and improves end-to-end throughput by 1.15x on a decode-heavy workload, with accuracy comparable to trtllm-gen on reasoning and long-context benchmarks. The code is available at https://github.com/bosungan/ScaleShift.",
-      "published": "2026-12-12T17:23:43Z",
-      "updated": "2026-12-12T17:23:43Z",
-      "categories": [
-        "cs.LG",
-        "cs.DC"
-      ],
-      "abs_url": "https://arxiv.org/abs/2612.20134v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.20134v1",
-      "comment": "15 pages, 12 figures, 4 tables. Code: https://github.com/bosungan/ScaleShift",
-      "journal_ref": "",
-      "topics": [
-        "LLM Serving",
-        "KV Cache",
-        "Quantization",
-        "Long Context",
-        "Efficient Inference"
-      ],
-      "primary_topic": "LLM Serving",
-      "age_days": 7,
-      "quality": {
-        "score": 81,
-        "tier": "B",
-        "label": "较高",
-        "stars": 4,
-        "verdict": "工程洞察强，方法实用，但通用性待验证",
-        "pros": [
-          "准确定位NVFP4解码注意力从内存瓶颈转向SM瓶颈，并给出针对性重构",
-          "同时优化反量化与softmax两处关键路径，单核最高1.50x且有vLLM端到端收益",
-          "提供多模型与推理/长上下文评测，精度与基线接近并开源实现"
-        ],
-        "cons": [
-          "对B200/Blackwell与NVFP4依赖较强，跨架构与跨量化格式的可迁移性不明确",
-          "端到端吞吐提升最高1.15x，系统级收益较内核加速存在折损"
-        ],
-        "dimensions": {
-          "novelty": 4,
-          "significance": 4,
-          "rigor": 3,
-          "clarity": 4
-        },
-        "source": "llm",
-        "model": "gpt-5.3-codex"
-      },
-      "title_zh": "ScaleShift：改变块尺度以加速 NVFP4 KV 缓存上的解码注意力",
-      "summary_zh": "大语言模型 (LLM) 解码期间的注意力机制会在每一步读取整个 KV 缓存，从而限制长上下文服务性能。在数据中心 Blackwell GPU 上，服务引擎现在使用 4 位 NVFP4 KV 缓存来减少 HBM 占用空间和流量。然而我们发现这些缓存的解码注意力不再受内存限制，并且无法充分利用可用带宽。我们对服务引擎使用的 trtllm-gen 解码注意内核的分析表明，更快的 KV 缓存读取暴露了流式多处理器上的两个瓶颈：反量化和 softmax。反量化要求每个键和值在到达张量核心之前都通过寄存器。 Softmax 维持运行最大值，需要减少交叉扭曲并重复调整中间输出和运行总和。我们提出了 ScaleShift，它重组了注意力计算以解决这两个瓶颈。为了消除这种寄存器介导的反量化路径，ScaleShift 将原始 FP4 键和值直接馈送到混合精度 MMA 中，并将块尺度应用于每个块的部分结果和注意力概率，而不是单个键和值元素。为了消除运行最大更新，它使用固定的最大值，并通过调整可表示范围的二次幂标度来防止指数溢出。在 B200 上，与使用相同 NVFP4 格式的 trtllm-gen 相比，ScaleShift 将解码注意力加速了高达 1.50 倍，实现了高达 93% 的峰值内存带宽。我们将 ScaleShift 集成到 vLLM 中并在三个模型上对其进行评估。在解码繁重的工作负载上，它可将解码步骤加速高达 1.23 倍，并将端到端吞吐量提高 1.15 倍，在推理和长上下文基准测试中，其准确性与 trtllm-gen 相当。该代码可从 https://github.com/bosungan/ScaleShift 获取。"
     },
     {
       "id": "2612.19859",
@@ -4546,7 +5272,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 7,
+      "age_days": 8,
       "quality": {
         "score": 78,
         "tier": "B",
@@ -4601,7 +5327,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "Speculative Decoding",
-      "age_days": 7,
+      "age_days": 8,
       "quality": {
         "score": 81,
         "tier": "B",
@@ -4652,7 +5378,7 @@
         "Sparsity / MoE"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 7,
+      "age_days": 8,
       "quality": {
         "score": 64,
         "tier": "C",
@@ -4678,107 +5404,6 @@
       },
       "title_zh": "当步级增益消失时：混合块扩散 MoE 中自推测解码和条件循环的服务限制",
       "summary_zh": "在重叠调度、共享缓存宽松的自我推测服务（$δ=0.60$）中，步骤级微基准和教师强制的局部收益无法转移到自由运行的轨迹结果。我们在 Clover-35B-A3B-Preview 上使用 TRIDENT 研究这一差距，Clover-35B-A3B-Preview 是官方 Clover SGLang 中的混合块扩散门控 Delta 网络和 GQA MoE 模型。首先，由于 17 个令牌因果验证器评估 100% 的候选块，因此仅起草者适应无法将目标边际转移到超过 $δ=0.60$，而标准长度归一化偏好优化会共同膨胀共享前缀循环。将推测一致性对齐合并到验证器中并签订共同蒸馏的 16 代币起草者（TRIDENT-2G，$γ=0.25$）将强制稳定解码提升了 19.7%，但真实跟踪接受长度（~6.4）是不变的：4.2% 的五引导保持壁时间削减（-7.6% $2\\times\\text{H200}$ DP dev wall）跟踪轨迹简洁性，没有统计上可检测到的保留精度变化（68.9% 到 71.1% 微，$N=318$，McNemar $p=0.36$）。其次，零写回重复（TRIDENT-3G）降低了教师强制的 32 令牌块 NLL（+0.0275 nats），但 1 令牌边界部署会导致主机同步停顿和 $1-(1-\\hat{p}_B)^B$ 批量升级（通过子批量压缩在 $B=32$ 处缓解），而早期的 <think> 分歧、执行路径漂移和预算耗尽损失使坚持准确性保持不变。"
-    },
-    {
-      "id": "2612.19731",
-      "title": "A Calibrated Canary: Per-Input Verification for Sub-8-Bit KV Compression in On-Device Agents",
-      "authors": [
-        "Dev Patel",
-        "Shis Maheta",
-        "Krrish Bhagat",
-        "Meet Purohit"
-      ],
-      "summary": "An on-device agent's standing memory cost is its key-value (KV) cache, and compressing it below 8 bits is free on one model and catastrophic on another. Per-model schemes are indexed by model and cannot adapt to the input; with weights fixed, tool-call traces are the safest input for two Llama models and the most damaging for Qwen2.5-3B. We run one probe forward that applies INT4 to the live input and calibrate it: damage tracks the reading by a measured ratio $κ$, so a declared quality budget $q$ sets the threshold $κq$. On 75 cells the gate holds 74/75 inside a 1.2% budget against 57/75 for a fixed fuse, at 1.94x compression. This is in-sample (refitting $κ$ with a model held out gives 67-72/75), and it matches rather than beats a hindsight-tuned threshold or a static per-model policy. A probe that stops early costs 54% of a full one. Two results are negative: a graded ladder adds at most 0.02x, and the gate declines compression it had measured as safe.",
-      "published": "2026-12-12T07:38:59Z",
-      "updated": "2026-12-12T07:38:59Z",
-      "categories": [
-        "cs.LG"
-      ],
-      "abs_url": "https://arxiv.org/abs/2612.19731v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.19731v1",
-      "comment": "9 pages, 1 figure, 1 table. Accepted at the SLMs for Agentic Systems Workshop, NeurIPS 2026 (Paris, France)",
-      "journal_ref": "",
-      "topics": [
-        "Quantization"
-      ],
-      "primary_topic": "Quantization",
-      "age_days": 7,
-      "quality": {
-        "score": 62,
-        "tier": "C",
-        "label": "中等",
-        "stars": 3,
-        "verdict": "问题切中痛点，但证据规模与外推性仍偏弱。",
-        "pros": [
-          "提出按输入动态校验的KV压缩门控，针对性强且工程可落地",
-          "报告了负面结果与开销细节，结论相对克制、可信度较好"
-        ],
-        "cons": [
-          "实验规模仅75个单元且主要in-sample，跨模型与真实部署泛化证据不足",
-          "相对基线提升有限且未超越事后调阈值，方法上限与必要性仍需更强论证"
-        ],
-        "dimensions": {
-          "novelty": 3,
-          "significance": 3,
-          "rigor": 3,
-          "clarity": 4
-        },
-        "source": "llm",
-        "model": "gpt-5.3-codex"
-      },
-      "title_zh": "校准金丝雀：设备上代理中低于 8 位 KV 压缩的每输入验证",
-      "summary_zh": "设备上代理的常备内存成本是其键值 (KV) 缓存，将其压缩到 8 位以下在一种模型上是免费的，而在另一种模型上则是灾难性的。 Per-model方案按模型索引，无法适应输入；在权重固定的情况下，工具调用轨迹对于两个 Llama 模型来说是最安全的输入，对于 Qwen2.5-3B 来说是最具破坏性的输入。我们向前运行一个探针，将 INT4 应用于实时输入并对其进行校准：损坏通过测量的比率 $κ$ 跟踪读数，因此声明的质量预算 $q$ 设置阈值 $κq$。在 75 个单元上，门在 1.2% 预算内保持 74/75，而固定熔丝在 1.94 倍压缩下保持 57/75。这是样本内的（使用保留的模型重新拟合 $κ$ 给出 67-72/75），并且它匹配而不是超过事后调整的阈值或静态的每个模型策略。提前停止的探测器的成本是完整探测器的 54%。有两个结果是否定的：分级阶梯最多增加 0.02 倍，并且门会降低其测量为安全的压缩力。"
-    },
-    {
-      "id": "2612.19709",
-      "title": "Your KV Cache Quantizer Forgot to Subtract the Mean: Pre-RoPE Offset Removal with PRO-KV",
-      "authors": [
-        "Riyas Mohamed Wazir Mohamed",
-        "Yutong Gou",
-        "Jifan Shi",
-        "Cheng Long"
-      ],
-      "summary": "KV cache quantization in inference engines can break a model entirely: with every layer quantized, vLLM's TurboQuant (k3v4) and int4 and llama.cpp's q4_0 all drop Qwen2.5-7B from 80% to 0% on GSM8K. We trace these collapses to one cause: every key carries a large offset shared by all tokens, and the quantizer spends its range on it. To this end, we propose PRO-KV, which estimates one mean from each request's prompt, subtracts it before the rotary position embedding (RoPE) and adds it back exactly, with no training, calibration or change to the cache format. Across six model families and contexts up to 256K tokens, PRO-KV restores accuracy wherever these formats collapse a model, raising Qwen3-4B under TurboQuant from 1 to 38 of 60 AIME problems, and it matches or beats vLLM's TurboQuant workaround of keeping four layers in 16-bit precision on multi-key retrieval. Notably, we find that subtracting a mean after RoPE can lower accuracy below the format alone, whereas PRO-KV's prompt mean matches or outperforms a mean calibrated offline on 131K tokens.",
-      "published": "2026-12-12T06:50:52Z",
-      "updated": "2026-12-12T06:50:52Z",
-      "categories": [
-        "cs.LG"
-      ],
-      "abs_url": "https://arxiv.org/abs/2612.19709v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.19709v1",
-      "comment": "16 pages, 2 figures, 19 tables",
-      "journal_ref": "",
-      "topics": [
-        "LLM Serving",
-        "KV Cache",
-        "Quantization"
-      ],
-      "primary_topic": "LLM Serving",
-      "age_days": 7,
-      "quality": {
-        "score": 79,
-        "tier": "B",
-        "label": "较高",
-        "stars": 4,
-        "verdict": "问题抓得准，方案简洁实用但机制验证仍偏经验。",
-        "pros": [
-          "准确定位KV量化失效主因并给出低侵入修复，工程可落地性强",
-          "覆盖多模型族与长上下文，且与现有vLLM补丁对比显示竞争力"
-        ],
-        "cons": [
-          "核心因果链与边界条件仍需更严谨消融与理论支撑，泛化风险未完全排除"
-        ],
-        "dimensions": {
-          "novelty": 4,
-          "significance": 4,
-          "rigor": 3,
-          "clarity": 5
-        },
-        "source": "llm",
-        "model": "gpt-5.3-codex"
-      },
-      "title_zh": "您的 KV 缓存量化器忘记减去平均值：使用 PRO-KV 进行 RoPE 前偏移消除",
-      "summary_zh": "推理引擎中的 KV 缓存量化可以完全破坏模型：随着每一层的量化，vLLM 的 TurboQuant (k3v4) 和 int4 以及 llama.cpp 的 q4_0 在 GSM8K 上都将 Qwen2.5-7B 从 80% 下降到 0%。我们将这些崩溃追溯到一个原因：每个键都带有所有令牌共享的大偏移量，并且量化器在其上花费了其范围。为此，我们提出了 PRO-KV，它从每个请求的提示中估计一个平均值，在旋转位置嵌入 (RoPE) 之前将其减去，然后将其精确地加回来，无需训练、校准或更改缓存格式。在六个模型系列和高达 256K 令牌的上下文中，PRO-KV 可以在这些格式崩溃模型的任何地方恢复准确性，将 TurboQuant 下的 Qwen3-4B 从 60 个 AIME 问题中的 1 个提高到 38 个，并且它匹配或击败 vLLM 的 TurboQuant 解决方法，即在多密钥检索上保持 4 层 16 位精度。值得注意的是，我们发现在 RoPE 之后减去平均值会降低低于单独格式的准确度，而 PRO-KV 的提示平均值匹配或优于在 131K 令牌上离线校准的平均值。"
     },
     {
       "id": "2612.19499",
@@ -4808,7 +5433,7 @@
         "Attention & Kernels"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 8,
+      "age_days": 9,
       "quality": {
         "score": 81,
         "tier": "B",
@@ -4855,7 +5480,7 @@
         "Speculative Decoding"
       ],
       "primary_topic": "Speculative Decoding",
-      "age_days": 8,
+      "age_days": 9,
       "quality": {
         "score": 77,
         "tier": "B",
@@ -4905,7 +5530,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "Speculative Decoding",
-      "age_days": 8,
+      "age_days": 9,
       "quality": {
         "score": 72,
         "tier": "B",
@@ -4955,7 +5580,7 @@
         "Quantization"
       ],
       "primary_topic": "Quantization",
-      "age_days": 8,
+      "age_days": 9,
       "quality": {
         "score": 68,
         "tier": "B",
@@ -4983,58 +5608,6 @@
       "summary_zh": "缩放定律可靠地预测大型语言模型 (LLM) 的预训练损失。但在部署之前，它们通常会受到训练后对齐和量化的影响，众所周知，这会在参数空间中引入大量漂移，从而导致与漂移的预训练损失不相关的下游任务性能的高度可变性。这使得训练后对齐后模型量化的结果在实践中高度不可预测，从可预测的缩放回归到重复的试错。在这里，我们询问预训练损失的测量是否包含有关指令调整和量化的 LLM 在下游任务中执行情况​​的额外信息。通过系统的实证研究，我们表明，虽然预训练损失值本身并不能解释下游任务的表现，但局部损失景观在很大程度上可以解释。我们的研究结果表明，存在隐式但易于测量的高阶预训练损失景观特征，可以预测模型系列中训练后优化和量化的 LLM 的下游任务性能。"
     },
     {
-      "id": "2612.18616",
-      "title": "Treecode Attention: Multipole Far-Field Approximations for Sub-Linear Long-Context LLM Decoding on GPUs",
-      "authors": [
-        "Berenger Bramas",
-        "Clement Flint"
-      ],
-      "summary": "Long-context LLM decoding is memory-bandwidth bound: each token streams the full KV cache from GPU memory at arithmetic intensity bounded by the GQA ratio G in {4, 7}, far below compute ridge points. Sparse KV methods discard unselected tokens, degrading perplexity and fidelity on diffuse or long-range contexts below 15-20% budgets. Inspired by Barnes-Hut treecodes and N-body multipole expansions, we introduce BIRCH-TC, a training-free, 100% GPU-resident treecode for KV attention replacing hard eviction with continuous, query-adaptive four-tier evaluation: exact sinks/recent tokens, exact critical-leaf particle-to-particle (P2P), rank-r spectral quadrupole (p = 2) far-field corrections (M2P) via Stein's identity, and monopole (p = 0) approximations on negligible clusters. Evaluating N KV sources against G << N queries (d = 128) favors metric-clustered treecodes (P2M + M2P + P2P over BIRCH balls) over spatial octrees or Fast Multipole (M2L) methods. We co-design (i) a zero-padding CSR-packed SoA layout with five CUDA-Graph-safe fused Triton kernels (64-wide Tensor Core tiles, zero host sync) and (ii) a 100% GPU multiblock BIRCH builder/flusher (2.53 us/tok) via matrix-free Cholesky-QR subspace iteration. On RTX 5090, our kernel reaches 1,760 GB/s (98.2% GDDR7 peak) and 7.37x speedup over cuDNN SDPA at 256k context (1.93x-2.00x on untuned H100 NVL). Across Qwen2.5-7B (128k, YaRN) and Llama-3.1-8B (64k RTX 5090; 128k H100 NVL), BIRCH-TC achieves 1.45x end-to-end speedup and 3/3 needle retrieval at 8.4%-8.6% KV bytes (11.6x-11.9x compression, 0.5% P2P tokens). On 128k Llama-3.1-8B, +1.0%-1.2% far-field bytes cuts KL divergence vs. hard pruning by 14.0x-25.6x on RULER (KL = 0.0031 at 8.6% B, 99% Top-1; KL = 0.0007 at 19.5% B, 100% Top-1), avoids a +1.39 PPL collapse on 128k prose (Moby Dick: 12.468 vs. 12.491 exact at 10.2% B), and beats Quest by 5.5x-33x in KL.",
-      "published": "2026-12-11T14:51:14Z",
-      "updated": "2026-12-11T14:51:14Z",
-      "categories": [
-        "cs.LG",
-        "cs.DC"
-      ],
-      "abs_url": "https://arxiv.org/abs/2612.18616v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.18616v1",
-      "comment": "https://gitlab.inria.fr/bramas/treecode-attention",
-      "journal_ref": "",
-      "topics": [
-        "KV Cache",
-        "Sparsity / MoE",
-        "Long Context"
-      ],
-      "primary_topic": "KV Cache",
-      "age_days": 8,
-      "quality": {
-        "score": 74,
-        "tier": "B",
-        "label": "较高",
-        "stars": 4,
-        "verdict": "思路新颖且工程扎实，但证据仍需更强泛化验证",
-        "pros": [
-          "将树码/多极展开引入长上下文解码，训练无关且连续近似，区别于硬剪枝路线。",
-          "GPU协同设计较完整（数据布局、融合核、全GPU构建），报告了接近带宽上限的内核效率。",
-          "在长上下文检索与KL/PPL指标上相对硬剪枝和Quest显示出明显质量收益，体现实用潜力。"
-        ],
-        "cons": [
-          "摘要中速度与质量结论高度依赖少数模型/硬件与任务，跨架构、跨模型规模泛化仍不充分。",
-          "关键近似环节（阶数p、秩r、分层阈值、P2P比例）对误差与复杂度的敏感性与理论界未充分交代。"
-        ],
-        "dimensions": {
-          "novelty": 4,
-          "significance": 4,
-          "rigor": 3,
-          "clarity": 3
-        },
-        "source": "llm",
-        "model": "gpt-5.3-codex"
-      },
-      "title_zh": "Treecode Attention：GPU 上亚线性长上下文 LLM 解码的多极远场近似",
-      "summary_zh": "长上下文 LLM 解码受内存带宽限制：每个令牌以受 {4, 7} 中的 GQA 比率 G 限制的算术强度从 GPU 内存流式传输完整的 KV 缓存，远低于计算脊点。稀疏 KV 方法会丢弃未选择的标记，从而降低低于 15-20% 预算的分散或远程上下文的复杂度和保真度。受 Barnes-Hut 树代码和 N 体多极扩展的启发，我们引入了 BIRCH-TC，这是一种无需训练、100% GPU 驻留的树代码，用于 KV 注意力，用连续的、查询自适应的四层评估取代硬驱逐：精确的接收器/最近标记、精确的临界叶粒子到粒子 (P2P)、rank-r 谱四极杆 (p = 2) 远场校正 (M2P)，通过斯坦因恒等式和可忽略簇上的单极子 (p = 0) 近似。针对 G << N 查询 (d = 128) 评估 N KV 源有利于度量集群树代码（P2M + M2P + P2P over BIRCH balls），而不是空间八叉树或快速多极 (M2L) 方法。我们共同设计了 (i) 一个零填充 CSR 封装的 SoA 布局，其中包含五个 CUDA-Graph 安全融合 Triton 内核（64 宽 Tensor Core 切片、零主机同步）和 (ii) 通过无矩阵 Cholesky-QR 子空间迭代的 100% GPU 多块 BIRCH 构建器/刷新器 (2.53 us/tok)。在 RTX 5090 上，我们的内核达到 1,760 GB/s（98.2% GDDR7 峰值），并且在 256k 环境下比 cuDNN SDPA 加速 7.37 倍（在未调整的 H100 NVL 上为 1.93x-2.00 倍）。在 Qwen2.5-7B（128k、YaRN）和 Llama-3.1-8B（64k RTX 5090；128k H100 NVL）中，BIRCH-TC 以 8.4%-8.6% KV 字节实现 1.45 倍端到端加速和 3/3 针检索（11.6x-11.9 倍压缩，0.5%） P2P 代币）。在 128k Llama-3.1-8B 上，+1.0%-1.2% 远场字节减少了 KL 散度与在 RULER 上进行 14.0x-25.6x 的硬修剪（KL = 0.0031，8.6% B，99% Top-1；KL = 0.0007，19.5% B，100% Top-1），避免了 128k 散文上 +1.39 PPL 崩溃（Moby Dick：12.468 与 12.491 精确） 10.2% B)，并在吉隆坡击败 Quest 5.5-33 倍。"
-    },
-    {
       "id": "2612.18604",
       "title": "How Far Can Draft Trees Go? Establishing and Approaching the Throughput Oracle in Speculative Decoding",
       "authors": [
@@ -5060,7 +5633,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "Speculative Decoding",
-      "age_days": 8,
+      "age_days": 9,
       "quality": {
         "score": 82,
         "tier": "A",
@@ -5086,107 +5659,6 @@
       },
       "title_zh": "草木能走多远？推测解码中吞吐量预言机的建立和逼近",
       "summary_zh": "Speculative decoding accelerates autoregressive language models by verifying draft tokens in parallel, while tree-based variants further expose multiple candidate continuations to the target model. Existing tree-construction methods, however, optimize acceptance or expected progress without accounting for how topology affects the end-to-end latency of each decoding iteration.这种目标不匹配可能有利于接受更多令牌但实际吞吐量较低的树。我们通过后置状态吞吐量 Oracle 缩小了这一差距，该 Oracle 共同考虑了承诺进度和设备校准循环时间。 Over a finite executable proposal supertree, we formulate Oracle construction as a fractional optimization problem and solve it exactly using a mixed-integer linear representation of the latency model.据我们所知，这是第一个在每个解码状态选择吞吐量最优树的精确离线方法。然而，Oracle 依赖于后目标结果，因此不能在部署时使用。 We further introduce a shared portfolio of at most K reusable tree topologies and optimize it to retain as much of the Oracle's throughput as possible.我们精确地解决了单拓扑情况（K=1），并开发了一种具有单调改进和有限终止的 K>1 交替算法。 Across the three-model, five-workload comparison, our method improves throughput over Native EAGLE-3 by 9.2% on average and up to 24.4%, and outperforms recent EAGLE-3-based extensions in most settings.这些收益仅通过一种冻结共享拓扑即可实现，该拓扑保留了评估的状态 Oracle 值的 91.7%； K=4拓扑组合保留了99.1%。"
-    },
-    {
-      "id": "2612.18394",
-      "title": "TailKeep: Query-Agnostic Visual KV-Cache Compression via Spectral-Tail Selection",
-      "authors": [
-        "George Pavlidis",
-        "Vasileios Arampatzakis",
-        "Vasileios Sevetlidis"
-      ],
-      "summary": "Vision-language models encode a document page into thousands of visual tokens, whose keys and values are stored in the KV cache and attended to at every generation step. When several questions are asked about the same page, this cache has to be compressed once, before any question is known. We present TailKeep, a training-free, query-agnostic method that decides which visual tokens to keep from the cached Value vectors alone. TailKeep weights each token by its Value energy across layers and heads, and then greedily keeps the tokens whose last-layer Value descriptors add new directions, through a ridge-regularized log-determinant diversity objective. This objective is a concave function of the spectral energies of the selected descriptors, so it rewards energy added along weakly covered directions, without computing a decomposition. A block-wise Metal kernel performs the selection in 41 to 125 ms per page. On a held-out set of 100 DocVQA pages and 583 questions with Qwen2.5-VL-7B, evaluated under an analysis plan fixed in advance, TailKeep improves exact match over end-of-image attention by 8.75 and 12.35 percentage points at 75\\% and 85\\% visual-token eviction, that is, keeping 25\\% and 15\\% of the visual tokens, while the difference at 50\\% is not significant. It also outperforms an energy baseline and an image-only SnapKV-style adaptation at all three budgets. Development experiments associate these gains with retaining more of the Value spectrum. Code is available at https://github.com/gpavlid/TailKeep",
-      "published": "2026-12-11T11:58:12Z",
-      "updated": "2026-12-11T11:58:12Z",
-      "categories": [
-        "cs.CV",
-        "cs.LG"
-      ],
-      "abs_url": "https://arxiv.org/abs/2612.18394v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.18394v1",
-      "comment": "",
-      "journal_ref": "",
-      "topics": [
-        "KV Cache"
-      ],
-      "primary_topic": "KV Cache",
-      "age_days": 8,
-      "quality": {
-        "score": 76,
-        "tier": "B",
-        "label": "较高",
-        "stars": 4,
-        "verdict": "思路实用且效果可观，但外部可泛化证据仍不足。",
-        "pros": [
-          "提出训练无关、与查询无关的视觉KV压缩，契合多问同页场景",
-          "在高压缩率下相对基线提升明显，并给出内核实现与预注册评估计划"
-        ],
-        "cons": [
-          "实验规模与覆盖面偏窄（单模型、100页DocVQA），50%压缩下无显著优势，跨任务与跨模型稳健性待验证"
-        ],
-        "dimensions": {
-          "novelty": 3,
-          "significance": 4,
-          "rigor": 3,
-          "clarity": 4
-        },
-        "source": "llm",
-        "model": "gpt-5.3-codex"
-      },
-      "title_zh": "TailKeep：通过 Spectral-Tail 选择进行与查询无关的视觉 KV 缓存压缩",
-      "summary_zh": "视觉语言模型将文档页面编码为数千个视觉标记，其键和值存储在 KV 缓存中，并在每个生成步骤中进行处理。当对同一页面提出多个问题时，在知道任何问题之前，必须压缩该缓存一次。 We present TailKeep, a training-free, query-agnostic method that decides which visual tokens to keep from the cached Value vectors alone. TailKeep weights each token by its Value energy across layers and heads, and then greedily keeps the tokens whose last-layer Value descriptors add new directions, through a ridge-regularized log-determinant diversity objective. This objective is a concave function of the spectral energies of the selected descriptors, so it rewards energy added along weakly covered directions, without computing a decomposition. A block-wise Metal kernel performs the selection in 41 to 125 ms per page. On a held-out set of 100 DocVQA pages and 583 questions with Qwen2.5-VL-7B, evaluated under an analysis plan fixed in advance, TailKeep improves exact match over end-of-image attention by 8.75 and 12.35 percentage points at 75\\% and 85\\% visual-token eviction, that is, keeping 25\\% and 15\\% of the visual tokens, while the difference at 50\\% is not significant. It also outperforms an energy baseline and an image-only SnapKV-style adaptation at all three budgets. Development experiments associate these gains with retaining more of the Value spectrum. Code is available at https://github.com/gpavlid/TailKeep"
-    },
-    {
-      "id": "2612.18227",
-      "title": "Separating Weight-Derived and Activation-Dependent Components of Adjacent-Layer KV Dependencies for KV Cache Compression",
-      "authors": [
-        "Lixinran Tang",
-        "Wenxuan Zhou",
-        "Zhihao Qu",
-        "Shihong Hu",
-        "Baoliu Ye"
-      ],
-      "summary": "Key-value (KV) cache compression is essential for reducing the persistent memory footprint of long-context large language model inference. However, existing methods either suffer substantial quality degradation under extremely low-bit compression or rely on calibration data and predictor fitting. In this paper, we show that the exact dependency between adjacent-layer KV caches can be decomposed into a weight-derived static mapping and an activation-dependent dynamic mapping. Based on this insight, we propose PrismCache, a training-free predictive KV cache compression framework that separates these two components through the Weight-Derived Base Transform (WBT) and the Chunk-Level Correction (CLC). The WBT derives shared closed-form adjacent-layer predictors solely from model weights to capture the static component. These predictors remain fixed throughout inference. The CLC adapts WBT predictions to activation-dependent variations via a lightweight per-channel diagonal affine correction, while compressing the remaining prediction residuals to capture the dynamic component. Experiments under extremely low-bit settings show that PrismCache reduces WikiText-2 perplexity by about 17\\% and improves LongBench scores by about 11\\% on average compared with representative calibration-free baselines. Meanwhile, PrismCache achieves performance competitive with calibration-based baselines, while requiring neither calibration data nor predictor training.",
-      "published": "2026-12-11T09:35:06Z",
-      "updated": "2026-12-11T09:35:06Z",
-      "categories": [
-        "cs.AI"
-      ],
-      "abs_url": "https://arxiv.org/abs/2612.18227v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.18227v1",
-      "comment": "",
-      "journal_ref": "",
-      "topics": [
-        "KV Cache",
-        "Quantization",
-        "Long Context"
-      ],
-      "primary_topic": "KV Cache",
-      "age_days": 8,
-      "quality": {
-        "score": 76,
-        "tier": "B",
-        "label": "较高",
-        "stars": 4,
-        "verdict": "思路新颖且实用，但实证与稳健性证据仍偏薄。",
-        "pros": [
-          "提出将跨层KV依赖分解为静态与动态分量，问题建模有新意",
-          "训练与校准无关的设计具部署价值，且在极低比特下报告了明显收益"
-        ],
-        "cons": [
-          "摘要未交代开销、适用边界与统计显著性，和强基线的公平对比细节不足"
-        ],
-        "dimensions": {
-          "novelty": 4,
-          "significance": 4,
-          "rigor": 3,
-          "clarity": 4
-        },
-        "source": "llm",
-        "model": "gpt-5.3-codex"
-      },
-      "title_zh": "分离相邻层 KV 依赖项的权重派生和激活相关组件以进行 KV 缓存压缩",
-      "summary_zh": "键值 (KV) 缓存压缩对于减少长上下文大语言模型推理的持久内存占用至关重要。然而，现有方法要么在极低比特压缩下遭受严重的质量下降，要么依赖于校准数据和预测器拟合。在本文中，我们证明了相邻层 KV 缓存之间的确切依赖关系可以分解为权重导出的静态映射和激活相关的动态映射。基于这一见解，我们提出了 PrismCache，这是一种免训练的预测 KV 缓存压缩框架，它通过权重导出基础变换 (WBT) 和块级校正 (CLC) 将这两个组件分开。 WBT 仅从模型权重导出共享封闭式相邻层预测器以捕获静态分量。这些预测变量在整个推理过程中保持固定。 CLC 通过轻量级每通道对角仿射校正使 WBT 预测适应与激活相关的变化，同时压缩剩余的预测残差以捕获动态分量。极低位设置下的实验表明，与代表性的免校准基线相比，PrismCache 将 WikiText-2 困惑度降低了约 17\\%，并将 LongBench 分数平均提高了约 11\\%。同时，PrismCache 的性能可与基于校准的基线相媲美，同时既不需要校准数据，也不需要预测器训练。"
     },
     {
       "id": "2612.18196",
@@ -5216,7 +5688,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "Efficient Inference",
-      "age_days": 8,
+      "age_days": 9,
       "quality": {
         "score": 74,
         "tier": "B",
@@ -5275,7 +5747,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 8,
+      "age_days": 9,
       "quality": {
         "score": 63,
         "tier": "C",
@@ -5326,7 +5798,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 8,
+      "age_days": 9,
       "quality": {
         "score": 78,
         "tier": "B",
@@ -5351,58 +5823,6 @@
       },
       "title_zh": "SurvGL：大型语言模型中剩余代长度的动态分布预测",
       "summary_zh": "准确预测大语言模型 (LLM) 生成长度对于延迟感知调度、内存分配和经济高效的服务至关重要。然而，LLM 生成长度本质上是随机的且难以预测。基于提示的长度估计无法解释生成过程中揭示的信息，而点估计无法量化与响应长度相关的不确定性，特别是大幅较长输出的风险。因此，我们提出 SurvGL（基于生存的生成长度分布建模），它使用 LLM 解码器隐藏状态来预测剩余生成长度的完整分布。轻量级多层感知器 (MLP) 估计序列结束 (EOS) 发射的离散时间危险。生存可能性适应来自截断或中断请求的右删失观察。我们还引入了 SurvGL-AR(1)，它应用一阶自回归更新来平滑连续解码步骤中的解码器隐藏状态。在四个 LLM、三个数据集和三个解码设置中，SurvGL 和 SurvGL-AR(1) 在 36 种配置中的 31 种和 30 种配置中分别实现了比两个基线更低的步长加权综合 Brier 分数 (Global-IBS)。他们的预测头在每批 0.17--0.40 毫秒内更新 128 个预测，比更快的基线加速了 4.1--14.8 倍。这些结果支持 SurvGL 的进一步实施，以实现不确定性感知的法学硕士服务。"
-    },
-    {
-      "id": "2612.18111",
-      "title": "Gordian: Cutting the Knot to Upcycle Transformers into Position-Free Long-Context Hybrids",
-      "authors": [
-        "Vansh Bhatia",
-        "Mehdi Rezagholizadeh",
-        "Aref Jafari",
-        "Vikram Appia",
-        "Zhenyu Gu",
-        "Emad Barsoum"
-      ],
-      "summary": "Hybrid language models interleave linear-attention or state-space layers with a few softmax-attention layers. Because the recurrent layers encode token order, hybrids pretrained from scratch can drop positional encodings, but the cheap route to a hybrid, upcycling a pretrained transformer, inherits the teacher's rotary embeddings (RoPE) and their limit at the trained length. Gordian removes RoPE during upcycling, with no pretraining, once two things are right. Timing: removed late in distillation, RoPE costs 7.3 points that the model never recovers; removed on random steps early, it costs little. Memory: past the trained window the hybrid fails not in attention but in the linear layers that now carry position, which keep more history than they saw in training; a training-free memory floor and attention temperature correct this, and CARVE places the attention layers. On eight hybrids from four base models, our NoLo models stay within 3 points of their RoPE twins inside the trained window in 22 of 24 cells and match or beat them at 256k, four times the trained length, while decoding 3x faster than the dense base with 3% of its KV cache. On natively pretrained Qwen3.5, NoPE leads its RoPE twin at 2B and is level at 4B except at 128k; pretrained from scratch, it also beats RoPE. (Code and models will be released soon.)",
-      "published": "2026-12-11T07:49:43Z",
-      "updated": "2026-12-11T07:49:43Z",
-      "categories": [
-        "cs.CL"
-      ],
-      "abs_url": "https://arxiv.org/abs/2612.18111v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.18111v1",
-      "comment": "28 pages, 4 figures, 23 tables",
-      "journal_ref": "",
-      "topics": [
-        "KV Cache",
-        "Long Context"
-      ],
-      "primary_topic": "KV Cache",
-      "age_days": 8,
-      "quality": {
-        "score": 78,
-        "tier": "B",
-        "label": "较高",
-        "stars": 4,
-        "verdict": "问题切中痛点且结果亮眼，但证据完备性仍待加强。",
-        "pros": [
-          "聚焦“Transformer上采样到长上下文混合模型”这一高价值实际路径，应用意义强",
-          "提出去RoPE的时机与记忆校正机制，并在多基座多模型上报告了有竞争力的长上下文与效率收益"
-        ],
-        "cons": [
-          "摘要中对关键机制（memory floor、温度校正、CARVE）的理论与泛化边界交代不足，且缺少更全面稳健性与消融证据细节"
-        ],
-        "dimensions": {
-          "novelty": 4,
-          "significance": 4,
-          "rigor": 3,
-          "clarity": 4
-        },
-        "source": "llm",
-        "model": "gpt-5.3-codex"
-      },
-      "title_zh": "Gordian：解决问题，将 Transformer 升级为无位置长上下文混合体",
-      "summary_zh": "混合语言模型将线性注意力或状态空间层与一些 softmax 注意力层交织在一起。由于循环层对令牌顺序进行编码，因此从头开始预训练的混合体可以放弃位置编码，但混合体的廉价途径是升级预训练的变压器，继承了教师的旋转嵌入（RoPE）及其在训练长度上的限制。一旦满足两件事，Gordian 就会在升级回收过程中移除 RoPE，无需进行预训练。时间：在蒸馏后期移除，RoPE 花费 7.3 个点，模型永远无法恢复；尽早以随机步骤移除，成本很少。记忆：经过训练的窗口后，混合体不是在注意力方面失败，而是在现在承载位置的线性层中失败，这些线性层保留了比训练中看到的更多的历史记录；免训练的记忆层和注意力温度纠正了这一点，CARVE 放置了注意力层。在来自四个基本模型的八个混合模型上，我们的 NoLo 模型在 24 个单元中的 22 个训练窗口内与 RoPE 双胞胎的差距保持在 3 个点以内，并以 256k（训练长度的四倍）匹配或击败它们，同时解码速度比具有 3% KV 缓存的密集基础快 3 倍。在原生预训练的 Qwen3.5 上，NoPE 在 2B 上领先其 RoPE 孪生，除了 128k 之外，在 4B 上处于水平；从头开始进行预训练，它也击败了 RoPE。 （代码和模型即将发布。）"
     },
     {
       "id": "2612.18073",
@@ -5433,7 +5853,7 @@
         "Sparsity / MoE"
       ],
       "primary_topic": "KV Cache",
-      "age_days": 8,
+      "age_days": 9,
       "quality": {
         "score": 82,
         "tier": "A",
@@ -5489,7 +5909,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 8,
+      "age_days": 10,
       "quality": {
         "score": 81,
         "tier": "B",
@@ -5538,7 +5958,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "Speculative Decoding",
-      "age_days": 9,
+      "age_days": 10,
       "quality": {
         "score": 79,
         "tier": "B",
@@ -5591,7 +6011,7 @@
         "Quantization"
       ],
       "primary_topic": "Quantization",
-      "age_days": 9,
+      "age_days": 10,
       "quality": {
         "score": 62,
         "tier": "C",
@@ -5656,7 +6076,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 9,
+      "age_days": 10,
       "quality": {
         "score": 81,
         "tier": "B",
@@ -5708,7 +6128,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 9,
+      "age_days": 10,
       "quality": {
         "score": 74,
         "tier": "B",
@@ -5761,7 +6181,7 @@
         "KV Cache"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 9,
+      "age_days": 10,
       "quality": {
         "score": 79,
         "tier": "B",
@@ -5815,7 +6235,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 9,
+      "age_days": 10,
       "quality": {
         "score": 80,
         "tier": "B",
@@ -5865,7 +6285,7 @@
         "Speculative Decoding"
       ],
       "primary_topic": "Quantization",
-      "age_days": 9,
+      "age_days": 10,
       "quality": {
         "score": 74,
         "tier": "B",
@@ -5920,7 +6340,7 @@
         "LLM Serving"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 9,
+      "age_days": 10,
       "quality": {
         "score": 78,
         "tier": "B",
@@ -5973,7 +6393,7 @@
         "Efficient Inference"
       ],
       "primary_topic": "LLM Serving",
-      "age_days": 9,
+      "age_days": 10,
       "quality": {
         "score": 83,
         "tier": "A",
@@ -5998,454 +6418,6 @@
       },
       "title_zh": "CoRoll：用于异步 RL 训练后的快速且内存高效的混合版本推出",
       "summary_zh": "强化学习 (RL) 训练后在推出期间生成响应轨迹和根据完成的轨迹更新策略权重之间交替。在异步强化学习中，新的策略版本到来，而旧版本的长尾轨迹仍在以缩小的批次进行解码。由于 LLM 服务引擎每次将每个推出实例绑定到一个策略版本，因此新版本请求无法填充这些空闲批处理槽，从而迫使现有系统中断未完成的轨迹并重建其 KV 缓存，或者隔离不同实例上的版本。然而，每个轨迹都需要策略一致性，而不是每个部署实例。我们推出了 CoRoll，这是一种异步 RL 系统，它可以批量处理来自多个策略版本的轨迹，同时保持每个策略版本的绑定。 CoRoll 的观察结果是，我们的工作负载中的连续 RL 策略的 BF16 权重字节差异不到 1%。每个实例将其最旧的活动策略存储为密集锚点，并在较新版本之间链接稀疏 BF16 更新以进行精确重建。阶段感知内核在预填充期间修补权重，并将稀疏重建融合到共享内存解码 GEMM 中，以跨版本共享锚块读取，而版本感知调度程序则整合落后者并实时迁移 KV 缓存。在 2B--8B 模型和 8--64 GPU 上的数学和编码工作负载中，CoRoll 的吞吐量分别比 Laminar 和 PSRL 高出 2.90 倍和 2.53 倍，并且在无需中间轨迹策略切换的情况下，在减少 24% 的挂钟时间的情况下达到部分推出的峰值奖励。"
-    },
-    {
-      "id": "2612.16214",
-      "title": "FleetRSI: Scaling Recursive Self-Improvement for LLM Serving via Agent-GPU Disaggregation",
-      "authors": [
-        "Yifei Liu",
-        "Junbin Pan",
-        "Juntong Wu",
-        "Junyi Chen",
-        "Haiyuan Zhao",
-        "Xiaoxu Chen",
-        "Weihang Chen"
-      ],
-      "summary": "Recursive self-improvement (RSI) enables LLM agents to automatically optimize LLM serving engines across kernels, schedulers, and parallel topologies, unlocking substantial throughput and latency gains. However, existing RSI frameworks fail to scale this optimization: serial loops advance one round at a time, statically bound parallel agents leave GPUs idle during LLM decision bubbles, and stateless accelerator pools trigger frequent engine restarts across heterogeneous serving configurations. Consequently, tuning a single deployment stretches into multi-day cycles with severely underutilized GPUs, failing to keep pace with rapid model and workload releases. We present FleetRSI, the first disaggregated RSI system that separates agent exploration from GPU execution to achieve two-sided scaling across both agent concurrency and GPU capacity. To scale orthogonal exploration without centralized dispatch bottlenecks, FleetRSI decouples trunk-level macro planning from snapshot-pinned local optimization, steering concurrent agents along distinct directions without disruptive mid-flight resynchronization. To overcome serial trunk verification, FleetRSI speculatively validates queued candidates along a gain-ranked, load-adaptive prefix chain, accelerating verified, monotonic trunk evolution without stalling the GPU pool. To prevent frequent engine restarts across mixed requests, FleetRSI models GPU groups as stateful entities -- bare GPUs or resident engines -- with affinity batching, maximizing warm engine reuse as cluster capacity scales. Evaluated on production LLM serving workloads scaling up to 128 agents and 64 GPUs, FleetRSI sustains up to 86% GPU pool occupancy, scales verified evaluation throughput by up to 55x, and reaches target serving throughput 1.58x faster than statically bound multi-agent RSI while outperforming stock SGLang by 35.9% within one hour.",
-      "published": "2026-12-10T06:36:18Z",
-      "updated": "2026-12-10T06:36:18Z",
-      "categories": [
-        "cs.DC"
-      ],
-      "abs_url": "https://arxiv.org/abs/2612.16214v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.16214v1",
-      "comment": "",
-      "journal_ref": "",
-      "topics": [
-        "LLM Serving",
-        "Efficient Inference"
-      ],
-      "primary_topic": "LLM Serving",
-      "age_days": 9,
-      "quality": {
-        "score": 76,
-        "tier": "B",
-        "label": "较高",
-        "stars": 4,
-        "verdict": "系统思路新颖且实用，但证据完整性仍待加强。",
-        "pros": [
-          "将Agent探索与GPU执行解耦，切中RSI扩展瓶颈，工程创新点明确",
-          "在多Agent多GPU规模下报告显著吞吐与收敛加速，潜在产业价值高"
-        ],
-        "cons": [
-          "摘要缺少实验统计细节、消融与公平基线设置，增益归因和可复现性风险较高"
-        ],
-        "dimensions": {
-          "novelty": 4,
-          "significance": 4,
-          "rigor": 3,
-          "clarity": 3
-        },
-        "source": "llm",
-        "model": "gpt-5.3-codex"
-      },
-      "title_zh": "FleetRSI：通过 Agent-GPU 分解扩展 LLM 服务的递归自我改进",
-      "summary_zh": "递归自我改进 (RSI) 使 LLM 代理能够跨内核、调度程序和并行拓扑自动优化 LLM 服务引擎，从而释放大量吞吐量和延迟增益。然而，现有的 RSI 框架无法扩展这种优化：串行循环一次前进一轮，静态绑定的并行代理在 LLM 决策气泡期间使 GPU 空闲，无状态加速器池触发跨异构服务配置的频繁引擎重新启动。因此，调整单个部署会延长至多天周期，且 GPU 利用率严重不足，无法跟上快速模型和工作负载发布的步伐。我们推出了 FleetRSI，这是第一个分解的 RSI 系统，它将代理探索与 GPU 执行分开，以实现代理并发和 GPU 容量的双向扩展。为了在不出现集中调度瓶颈的情况下扩展正交探索，FleetRSI 将主干级宏观规划与快照固定的本地优化分离，引导并发代理沿着不同的方向行驶，而无需中断飞行中的重新同步。为了克服串行主干验证，FleetRSI 沿着增益排名、负载自适应前缀链推测性地验证排队的候选者，从而加速经过验证的单调主干演进，而不会停止 GPU 池。为了防止跨混合请求频繁重启引擎，FleetRSI 将 GPU 组建模为有状态实体（裸 GPU 或驻留引擎），并具有亲和性批处理，随着集群容量扩展，最大限度地提高热引擎重用率。在生产 LLM 服务工作负载扩展到最多 128 个代理和 64 个 GPU 上进行评估时，FleetRSI 维持高达 86% 的 GPU 池占用率，将经过验证的评估吞吐量扩展高达 55 倍，并比静态绑定多代理 RSI 快 1.58 倍达到目标服务吞吐量，同时在一小时内比库存 SGLang 快 35.9%。"
-    },
-    {
-      "id": "2612.16206",
-      "title": "Coordinated KV Cache Residency and Adaptive Prefix Eviction for Agentic LLM Serving",
-      "authors": [
-        "Chaofan Ling",
-        "Xuebing Yu",
-        "Yingquan Wang",
-        "Entong Li",
-        "Shihao Zhang",
-        "Lina Lu",
-        "Rongzhao Zhang",
-        "Shiliang Fan",
-        "Cong Pan",
-        "Xianggen Cheng",
-        "Li Zeng"
-      ],
-      "summary": "Agentic LLM workloads send long multi-turn prompts with short outputs, so reusing the key-value (KV) cache of repeated prefixes is the main lever for reducing time-to-first-token (TTFT). Serving systems spread this cache over the accelerator memory of multiple data-parallel instances and a shared host-memory pool, yet use the aggregate capacity poorly: tiers keep duplicate copies, instances cannot see each other's caches, and eviction policies model prefix reuse only coarsely. We formulate multi-instance KV caching as maximizing reachable prefix reuse under a global memory budget. CoRE (Coordinated Residency Engine) manages each KV block as one globally shared logical object that every instance can reach, and reclaims duplicate copies first. APP (Adaptive Prefix Portfolio) evicts first the suffixes that context rewriting has made unusable, measures revisit gaps in interleaved requests rather than elapsed time alone, and switches online among three return-time models. On four agentic coding workloads served by vLLM with Mooncake, CoRE reduces mean TTFT by up to 38% with a host tier and 52% without one, and APP alone reduces it by up to 34%. In simulation, APP raises the contiguous-prefix hit rate by 6.4 points over LRU.",
-      "published": "2026-12-10T06:26:35Z",
-      "updated": "2026-12-10T06:26:35Z",
-      "categories": [
-        "cs.DC",
-        "cs.AI"
-      ],
-      "abs_url": "https://arxiv.org/abs/2612.16206v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.16206v1",
-      "comment": "14 pages, 5 figures, 4 tables",
-      "journal_ref": "",
-      "topics": [
-        "LLM Serving",
-        "KV Cache"
-      ],
-      "primary_topic": "LLM Serving",
-      "age_days": 9,
-      "quality": {
-        "score": 77,
-        "tier": "B",
-        "label": "较高",
-        "stars": 4,
-        "verdict": "工程价值突出，但方法新颖性与证据仍中等。",
-        "pros": [
-          "问题定义贴近 agentic 长上下文服务痛点，目标明确且实用",
-          "联合全局驻留与自适应驱逐，端到端 TTFT 改善幅度具有吸引力"
-        ],
-        "cons": [
-          "核心思想偏系统整合与策略优化，理论或机制层面的原创突破有限",
-          "评测主要基于特定栈与4类编码负载，跨模型/跨场景泛化性证据不足"
-        ],
-        "dimensions": {
-          "novelty": 3,
-          "significance": 4,
-          "rigor": 3,
-          "clarity": 4
-        },
-        "source": "llm",
-        "model": "gpt-5.3-codex"
-      },
-      "title_zh": "用于代理 LLM 服务的协调 KV 缓存驻留和自适应前缀逐出",
-      "summary_zh": "代理 LLM 工作负载会发送长的多轮提示和短的输出，因此重用重复前缀的键值 (KV) 缓存是减少首次令牌时间 (TTFT) 的主要杠杆。服务系统将此缓存分布在多个数据并行实例的加速器内存和共享主机内存池上，但聚合容量的使用效果不佳：层保留重复副本，实例无法看到彼此的缓存，驱逐策略仅粗略地模型前缀重用。我们将多实例 KV 缓存制定为在全局内存预算下最大化可达前缀重用。 CoRE（协调驻留引擎）将每个KV块作为每个实例都可以到达的全局共享逻辑对象进行管理，并首先回收重复副本。 APP（自适应前缀组合）首先驱逐上下文重写导致不可用的后缀，测量交错请求中的重访间隙而不是单独的经过时间，并在三个返回时间模型之间进行在线切换。在 vLLM 和 Mooncake 提供的四个代理编码工作负载上，CoRE 在有主机层的情况下将平均 TTFT 降低了 38%，在没有主机层的情况下将平均 TTFT 降低了 52%，仅 APP 就将平均 TTFT 降低了 34%。仿真中，APP 比 LRU 提高了连续前缀命中率 6.4 个百分点。"
-    },
-    {
-      "id": "2612.16196",
-      "title": "BraidKV: Bandwidth-Demand-Aware KV Cache Placement for Agentic LLM Serving",
-      "authors": [
-        "Qijing Li",
-        "Chiheng Lou",
-        "Wencong Lin",
-        "Hao Wang",
-        "Ying Zhang",
-        "Kaiqiang Xu",
-        "Kai Chen"
-      ],
-      "summary": "Agentic LLM workloads reuse long, growing contexts across many turns. Serving systems therefore cache KV tensors in a storage hierarchy of HBM, DRAM, and SSD, and overlap KV loading with prefill computation layer by layer. To decide which tier holds each KV, existing systems rely on reuse probability, keeping the KV most likely to be reused in the fastest tiers. We observe that under layerwise overlap, this criterion misses what causes GPU stalls: a lower-tier hit stalls the GPU only when loading falls behind computation, so the KV reused soonest may not need to reside in the fastest tier. We present BraidKV, which places KV by how fast each request must load it rather than how soon the KV will be reused. BraidKV splits each request's KV blocks across tiers so that their concurrent loading keeps pace with prefill. It predicts each request's loading-time budget from its tool call, chooses splits with minimal fast-tier occupancy, evicts the blocks that add the least stall under contention, and overlaps eviction with loading so that KV can be stored without replicas. Across two agentic workloads and three models, BraidKV reduces GPU stall time by up to 90.7% and improves mean TTFT by 1.1-5.9$\\times$ compared with state-of-the-art systems.",
-      "published": "2026-12-10T06:16:11Z",
-      "updated": "2026-12-10T06:16:11Z",
-      "categories": [
-        "cs.DC",
-        "cs.LG"
-      ],
-      "abs_url": "https://arxiv.org/abs/2612.16196v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.16196v1",
-      "comment": "",
-      "journal_ref": "",
-      "topics": [
-        "LLM Serving",
-        "KV Cache"
-      ],
-      "primary_topic": "LLM Serving",
-      "age_days": 9,
-      "quality": {
-        "score": 79,
-        "tier": "B",
-        "label": "较高",
-        "stars": 4,
-        "verdict": "问题切中痛点，方法有新意但证据仍偏摘要级。",
-        "pros": [
-          "提出以带宽需求而非复用概率驱动KV放置，机制层面有明确新意",
-          "面向agentic长上下文场景，兼顾多层存储与层间重叠，系统价值较高"
-        ],
-        "cons": [
-          "关键收益依赖负载与硬件假设，跨平台与极端并发下泛化性未证明",
-          "摘要未交代预测误差、开销分解与失败案例，严谨性证据不足"
-        ],
-        "dimensions": {
-          "novelty": 4,
-          "significance": 4,
-          "rigor": 3,
-          "clarity": 4
-        },
-        "source": "llm",
-        "model": "gpt-5.3-codex"
-      },
-      "title_zh": "BraidKV：用于代理 LLM 服务的带宽需求感知 KV 缓存放置",
-      "summary_zh": "代理 LLM 工作负载在多个回合中重复使用长期且不断增长的上下文。因此，服务系统将 KV 张量缓存在 HBM、DRAM 和 SSD 的存储层次结构中，并将 KV 加载与预填充计算逐层重叠。为了决定哪个层保存每个 KV，现有系统依赖于重用概率，使 KV 最有可能在最快的层中重用。我们观察到，在分层重叠的情况下，该标准忽略了导致 GPU 停顿的原因：仅当加载落后于计算时，较低层的命中才会使 GPU 停顿，因此最快重用的 KV 可能不需要驻留在最快的层中。我们提出了 BraidKV，它根据每个请求必须加载它的速度来放置 KV，而不是根据 KV 被重用的时间来放置 KV。 BraidKV 将每个请求的 KV 块跨层拆分，以便它们的并发加载与预填充保持同步。它通过工具调用来预测每个请求的加载时间预算，选择具有最小快速层占用的分片，逐出在争用情况下增加最少停顿的块，并将逐出与加载重叠，以便可以在没有副本的情况下存储 KV。与最先进的系统相比，在两种代理工作负载和三种模型中，BraidKV 将 GPU 停顿时间减少了高达 90.7%，并将平均 TTFT 提高了 1.1-5.9$\\times$。"
-    },
-    {
-      "id": "2612.16102",
-      "title": "Don't Waste Tokens: Relaxed Resampling Speculative Decoding (RRSD) for Autoregressive Image Generation",
-      "authors": [
-        "Juhyung Ha",
-        "Yu Wang",
-        "Frangil M Ramirez",
-        "David J Crandall"
-      ],
-      "summary": "Speculative decoding accelerates autoregressive image generation by verifying several proposed tokens in a single forward pass. At the first rejection, standard speculative decoding commits a replacement and ends the pass because predictions for later positions were computed using the rejected token. We introduce Relaxed Resampling Speculative Decoding (RRSD), which uses visual token similarity to decide when verification can continue. RRSD draws replacement candidates from the target distribution and commits the first one sufficiently similar to the rejected token in the visual codebook. It then verifies later proposals using the predictions from the same pass, relaxing exact sampling from the target distribution. We evaluate RRSD with both self-speculative and draft-based decoding. On MS-COCO, self-speculative RRSD achieves speedups of 6.06$\\times$ on LlamaGen-XL and 6.25$\\times$ on Lumina-mGPT over standard autoregressive decoding. On LlamaGen-XL, all four image quality scores improve even though the target model assigns lower likelihood to the generated tokens. On Lumina-mGPT, prompt alignment and aesthetic quality remain comparable to autoregressive decoding, while preference scores decline.",
-      "published": "2026-12-10T04:36:13Z",
-      "updated": "2026-12-10T04:36:13Z",
-      "categories": [
-        "cs.CV",
-        "cs.AI"
-      ],
-      "abs_url": "https://arxiv.org/abs/2612.16102v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.16102v1",
-      "comment": "",
-      "journal_ref": "",
-      "topics": [
-        "Speculative Decoding"
-      ],
-      "primary_topic": "Speculative Decoding",
-      "age_days": 10,
-      "quality": {
-        "score": 74,
-        "tier": "B",
-        "label": "较高",
-        "stars": 4,
-        "verdict": "思路实用且提速显著，但采样偏差与泛化证据不足。",
-        "pros": [
-          "抓住投机解码首拒即停的关键低效点，提出可继续验证的机制",
-          "在两种解码设定与两类模型上报告约6倍加速，具备较强工程价值"
-        ],
-        "cons": [
-          "放松精确采样会引入分布偏差，理论保证与误差边界在摘要中不充分",
-          "效果呈模型依赖性：部分偏好指标下降，稳健性与任务泛化仍存风险"
-        ],
-        "dimensions": {
-          "novelty": 3,
-          "significance": 4,
-          "rigor": 3,
-          "clarity": 4
-        },
-        "source": "llm",
-        "model": "gpt-5.3-codex"
-      },
-      "title_zh": "不要浪费代币：用于自回归图像生成的宽松重采样推测解码 (RRSD)",
-      "summary_zh": "推测解码通过在单个前向传递中验证多个提议的标记来加速自回归图像生成。在第一次拒绝时，标准推测解码会提交替换并结束传递，因为后面位置的预测是使用被拒绝的令牌计算的。我们引入了宽松重采样推测解码（RRSD），它使用视觉标记相似性来决定验证何时可以继续。 RRSD 从目标分布中抽取替换候选者，并提交与视觉码本中被拒绝的标记足够相似的第一个候选者。然后，它使用同一遍的预测来验证后续建议，放宽目标分布的精确采样。我们通过自我推测和基于草稿的解码来评估 RRSD。在 MS-COCO 上，与标准自回归解码相比，自推测 RRSD 在 LlamaGen-XL 上实现了 6.06$\\times$ 的加速，在 Lumina-mGPT 上实现了 6.25$\\times$ 的加速。在 LlamaGen-XL 上，即使目标模型为生成的标记分配较低的可能性，所有四个图像质量得分都会提高。在 Lumina-mGPT 上，即时对齐和美观质量仍然与自回归解码相当，而偏好得分却下降了。"
-    },
-    {
-      "id": "2612.16000",
-      "title": "SwiftReboot: Fast LLM Inference Engine Restart through Fine-Grained Resource Reuse",
-      "authors": [
-        "Yichen Wang",
-        "Yuetao Jiang",
-        "Bin Liang",
-        "Zijie Zhou",
-        "Hao Yin",
-        "Junping Zhao"
-      ],
-      "summary": "Emerging workflows such as recursive self-improvement are driving increasingly frequent restarts of large language model (LLM) serving engines, making initialization a recurring performance bottleneck. Existing techniques accelerate initialization or offer reuse confined to specific configurations or resources. At the root of these limitations is an architectural mismatch: resources are tied to the lifetime of the engine, even though reconfiguration affect only a subset of them. We present SwiftReboot, a system for fast and flexible LLM serving engine restarts through fine-grained resource reuse. By virtualizing resource interfaces, SwiftReboot externalizes resource ownership, allowing resources to outlive individual engine processes. SwiftReboot manages resources independently according to their attribute-level dependencies, selectively reusing, repairing, and rebuilding them under reconfiguration. Through layered residency, SwiftReboot preserves data and live execution resources and reuses compilation and tuning results. A pre-initialized standby process further reduces host-side overhead during restart. Integrated with SGLang, SwiftReboot achieves up to 7.1-8.3$\\times$ restart speedup, and 6.8-8.3$\\times$ sooner first token response under reconfiguration compared with the best baseline, without compromising serving performance and correctness.",
-      "published": "2026-12-10T02:12:11Z",
-      "updated": "2026-12-16T03:48:05Z",
-      "categories": [
-        "cs.DC"
-      ],
-      "abs_url": "https://arxiv.org/abs/2612.16000v3",
-      "pdf_url": "https://arxiv.org/pdf/2612.16000v3",
-      "comment": "",
-      "journal_ref": "",
-      "topics": [
-        "LLM Serving"
-      ],
-      "primary_topic": "LLM Serving",
-      "age_days": 10,
-      "quality": {
-        "score": 82,
-        "tier": "A",
-        "label": "高质量",
-        "stars": 4,
-        "verdict": "问题重要、设计系统化，证据仍需更全面验证。",
-        "pros": [
-          "抓住高频重启场景的关键瓶颈，问题定义具有现实紧迫性",
-          "提出细粒度资源复用与分层驻留结合方案，性能收益幅度显著"
-        ],
-        "cons": [
-          "摘要未展示跨模型/硬件/工作负载的广泛对比与长期稳定性证据，泛化与工程复杂度风险待评估"
-        ],
-        "dimensions": {
-          "novelty": 4,
-          "significance": 4,
-          "rigor": 3,
-          "clarity": 4
-        },
-        "source": "llm",
-        "model": "gpt-5.3-codex"
-      },
-      "title_zh": "SwiftReboot：通过细粒度资源重用快速重启 LLM 推理引擎",
-      "summary_zh": "递归自我改进等新兴工作流程正在推动大型语言模型 (LLM) 服务引擎越来越频繁地重新启动，从而使初始化成为反复出现的性能瓶颈。现有技术加速初始化或提供仅限于特定配置或资源的重用。这些限制的根源在于架构不匹配：资源与引擎的生命周期相关，即使重新配置仅影响其中的一部分。我们推出了 SwiftReboot，这是一个通过细粒度资源重用来快速灵活地重新启动 LLM 服务引擎的系统。通过虚拟化资源接口，SwiftReboot 将资源所有权外部化，使资源比各个引擎进程的寿命更长。 SwiftReboot 根据资源的属性级依赖关系独立管理资源，在重新配置下选择性地重用、修复和重建它们。通过分层驻留，SwiftReboot 保留数据和实时执行资源，并重用编译和调优结果。预初始化的待机过程进一步减少了重新启动期间的主机端开销。与 SGLang 集成，与最佳基线相比，SwiftReboot 的重启加速速度高达 7.1-8.3$\\times$，并且在重新配置下首次令牌响应速度加快了 6.8-8.3$\\times$，且不影响服务性能和正确性。"
-    },
-    {
-      "id": "2612.15982",
-      "title": "Refit: Model- and Workload-Driven Reconfiguration of Cross-Vendor Clusters for Cost-Efficient LLM Serving",
-      "authors": [
-        "Youhe Jiang",
-        "Ziming Mao",
-        "Jiayi Nie",
-        "Zeyu Cao",
-        "Taiyi Wang",
-        "Haoran Wu",
-        "Hanzhang Shen",
-        "Rika Antonova",
-        "Robert Mullins",
-        "Yi Xu",
-        "Binhang Yuan",
-        "Fangcheng Fu",
-        "Aakanksha Chowdhery",
-        "Adnan Aziz",
-        "Ion Stoica",
-        "Eiko Yoneki"
-      ],
-      "summary": "Large language model (LLM) serving increasingly runs on cross-vendor clusters. Existing work focuses on optimizing the model deployment on these clusters to maximize LLM serving performance. However, existing clusters are rarely configured for the model and workload they serve, which makes it hard to maximize serving cost-efficiency even with an optimized model deployment. There are two investment paths to reconfigure an existing cross-vendor cluster: (i) adding or removing accelerator chips and (ii) upgrading or downgrading the interconnect links connecting existing accelerator chips. We characterize both paths on cross-vendor clusters, demonstrating how the benefit of each path varies across models and workloads and how the two paths interact. This motivates model- and workload-driven reconfiguration of existing cross-vendor clusters, jointly adjusting accelerator chips and interconnect links to maximize serving cost-efficiency, and informs the configuration of future cross-vendor clusters. We therefore introduce Refit, a cluster reconfiguration framework that takes a target model, its workload, an existing cross-vendor cluster, and an investment budget, and returns the reconfiguration that maximizes serving cost-efficiency. Refit prices both investment paths in one currency with a cost model, simulates each candidate reconfiguration, and selects the reconfiguration and its model deployment with a two-level scheduling algorithm. Across two models and three workloads on two cross-vendor clusters of NVIDIA and AMD GPUs, Refit improves serving cost-efficiency by 45% on average (up to 70%) over the optimized model deployment on the existing cross-vendor cluster, by 12% on average (up to 38%) over adjusting accelerator chips alone, and by 34% on average (up to 64%) over adjusting interconnect links alone.",
-      "published": "2026-12-10T01:47:31Z",
-      "updated": "2026-12-10T01:47:31Z",
-      "categories": [
-        "cs.DC"
-      ],
-      "abs_url": "https://arxiv.org/abs/2612.15982v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.15982v1",
-      "comment": "",
-      "journal_ref": "",
-      "topics": [
-        "LLM Serving",
-        "Efficient Inference"
-      ],
-      "primary_topic": "LLM Serving",
-      "age_days": 10,
-      "quality": {
-        "score": 72,
-        "tier": "B",
-        "label": "较高",
-        "stars": 4,
-        "verdict": "问题重要且方案完整，但创新与实证广度待加强。",
-        "pros": [
-          "聚焦跨厂商集群重构这一高价值且少被系统化研究的问题",
-          "联合芯片增减与互连升级两类投资路径，并给出统一成本建模与优化框架"
-        ],
-        "cons": [
-          "仅在两种模型、三类负载和两套集群上验证，泛化性与统计稳健性证据不足"
-        ],
-        "dimensions": {
-          "novelty": 3,
-          "significance": 4,
-          "rigor": 3,
-          "clarity": 4
-        },
-        "source": "llm",
-        "model": "gpt-5.3-codex"
-      },
-      "title_zh": "Refit：模型和工作负载驱动的跨供应商集群重新配置，以实现经济高效的 LLM 服务",
-      "summary_zh": "大型语言模型 (LLM) 服务越来越多地在跨供应商集群上运行。现有的工作重点是优化这些集群上的模型部署，以最大限度地提高 LLM 服务性能。然而，现有集群很少针对它们所服务的模型和工作负载进行配置，这使得即使经过优化的模型部署也很难最大限度地提高服务成本效率。重新配置现有跨供应商集群有两种投资途径：(i) 添加或删除加速器芯片以及 (ii) 升级或降级连接现有加速器芯片的互连链路。我们描述了跨供应商集群上的两条路径的特征，展示了每条路径的优势如何随着模型和工作负载的不同而变化，以及两条路径如何交互。这促进了现有跨供应商集群的模型和工作负载驱动的重新配置，共同调整加速器芯片和互连链路以最大限度地提高服务成本效率，并为未来跨供应商集群的配置提供信息。因此，我们引入了 Refit，这是一个集群重新配置框架，它采用目标模型、其工作负载、现有的跨供应商集群和投资预算，并返回最大化服务成本效率的重新配置。 Refit 使用成本模型以一种货币对两条投资路径进行定价，模拟每个候选重新配置，并使用两级调度算法选择重新配置及其模型部署。在 NVIDIA 和 AMD GPU 的两个跨供应商集群上的两个模型和三个工作负载中，Refit 比现有跨供应商集群上的优化模型部署平均提高服务成本效率 45%（高达 70%），比单独调整加速器芯片平均提高 12%（高达 38%），比单独调整互连链路平均提高 34%（高达 64%）。"
-    },
-    {
-      "id": "2612.15798",
-      "title": "Beyond the Homogeneity Wall: A System-Level Perspective on Emerging Accelerators for Heterogeneous Agent Serving Clusters",
-      "authors": [
-        "Haoran Wu",
-        "Can Xiao",
-        "Hanzhang Shen",
-        "Keran Zheng",
-        "Youhe Jiang",
-        "Zeyu Cao",
-        "Kevin Wong",
-        "Cheuk Hang Lau",
-        "Zhiwen Mo",
-        "Yu Gao",
-        "Songqi Wang",
-        "Jiayi Nie",
-        "Jianyi Cheng",
-        "Robert Mullins",
-        "Ilia Shumailov",
-        "Aaron Zhao"
-      ],
-      "summary": "Over the past three years, academic researchers have proposed more than 150 accelerator designs for AI inference, and 48 hardware vendors and startups have announced approximately 500 accelerators. Few studies, however, examine how these accelerators perform in large, interconnected serving systems. We present QuettaSim, a composable framework for cluster-scale LLM serving simulation that enables system-level evaluation of existing and emerging accelerators. QuettaSim extrapolates from a small set of kernel-level measurements to predict end-to-end latency, throughput, power, and cost for realistic multi-turn workloads. It explores parallelization strategies, hierarchical KV caching, PD/AF/PDAF disaggregation, and speculative decoding. We validate QuettaSim using more than 10,000 profiling runs covering 16 device types from five vendors, measurements from a production-scale 96-GPU cluster, and real human-agent traces spanning six task types and multiple modalities, including language, image, video, and speech generation. We then use published specifications to simulate more than 100 types of commercially available and emerging accelerators. Our simulations identify a performance limit for clusters built from a single hardware type today, which we call the homogeneity wall. Heterogeneous deployments can surpass this limit by assigning different devices to the serving stages they execute most efficiently.",
-      "published": "2026-12-09T21:15:46Z",
-      "updated": "2026-12-09T21:15:46Z",
-      "categories": [
-        "cs.DC",
-        "cs.AR"
-      ],
-      "abs_url": "https://arxiv.org/abs/2612.15798v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.15798v1",
-      "comment": "",
-      "journal_ref": "",
-      "topics": [
-        "LLM Serving",
-        "Speculative Decoding",
-        "Long Context",
-        "Efficient Inference"
-      ],
-      "primary_topic": "LLM Serving",
-      "age_days": 10,
-      "quality": {
-        "score": 79,
-        "tier": "B",
-        "label": "较高",
-        "stars": 4,
-        "verdict": "问题重要且框架有价值，但因果与外推仍待实证加固",
-        "pros": [
-          "聚焦异构集群系统级评估，命中当前推理服务关键痛点",
-          "覆盖设备与工作负载范围广，提出“同构墙”具启发性"
-        ],
-        "cons": [
-          "核心结论高度依赖仿真与规格外推，跨厂商可比性与现实部署可复现性风险较高"
-        ],
-        "dimensions": {
-          "novelty": 4,
-          "significance": 5,
-          "rigor": 3,
-          "clarity": 4
-        },
-        "source": "llm",
-        "model": "gpt-5.3-codex"
-      },
-      "title_zh": "超越同质性墙：异构代理服务集群新兴加速器的系统级视角",
-      "summary_zh": "过去三年来，学术研究人员提出了超过 150 种用于 AI 推理的加速器设计，48 家硬件供应商和初创公司已推出约 500 种加速器。然而，很少有研究探讨这些加速器在大型互连服务系统中的表现。我们推出了 QuettaSim，这是一个用于集群规模 LLM 服务模拟的可组合框架，可以对现有和新兴加速器进行系统级评估。 QuettaSim 根据一小组内核级测量进行推断，以预测实际多轮工作负载的端到端延迟、吞吐量、功耗和成本。它探索了并行化策略、分层 KV 缓存、PD/AF/PDAF 分解和推测解码。我们使用涵盖来自五个供应商的 16 种设备类型的 10,000 多次分析运行、来自生产规模 96-GPU 集群的测量以及跨越六种任务类型和多种模式（包括语言、图像、视频和语音生成）的真实人类代理跟踪来验证 QuettaSim。然后，我们使用已发布的规范来模拟 100 多种商用和新兴加速器。我们的模拟确定了当今由单一硬件类型构建的集群的性能限制，我们称之为同质墙。通过将不同的设备分配到它们执行效率最高的服务阶段，异构部署可以超越此限制。"
-    },
-    {
-      "id": "2612.15731",
-      "title": "HeteroLLM: Efficient Deployment Framework for Fine-grained Disaggregated LLM Inference",
-      "authors": [
-        "Zifan He",
-        "Rui Ma",
-        "Yang Wang",
-        "David Sun",
-        "Jason Cong"
-      ],
-      "summary": "Long-context techniques in agentic LLM workloads, such as sparse attention, retrieval-augmented generation (RAG), and recurrent models, introduce computational heterogeneity across fine-grained sub-computations, while emerging systems pair dense, compute-centric hardware (e.g., GPUs) with dataflow, SRAM-centric hardware (e.g., FPGAs). This motivates fine-grained disaggregated inference beyond the prefill-decode separation. Prior work demonstrates its potential, but relies on manual deployment that requires a significant amount of device-specific code, making it challenging to integrate into LLM serving frameworks and limiting it to specific heterogeneous systems. We present HeteroLLM, a framework that automates this deployment with (1) a Memory Processing Pipeline (MPP) programming abstraction for development with a Pythonic interface for deployment, (2) a modeling- and profiling-guided explorer that finds the optimal mapping while reducing unnecessary development, and (3) a unified runtime that dynamically schedules across devices. Compared to manual deployment, HeteroLLM requires $3.5\\sim 63\\times$ fewer lines of code while maintaining or improving the performance. It generalizes across three levels of integration, achieving up to $1.66\\times$ speedup and $1.17\\sim2.70\\times$ energy reduction over GPU-centric baselines on a PCIe-connected GPU-FPGA system, up to $2.5\\times$ speedup on Ethernet-connected AWS G6E + F2 instances, and up to $1.14\\times$ speedup on the AWS Trainium heterogeneous ASIC.",
-      "published": "2026-12-09T19:44:45Z",
-      "updated": "2026-12-09T19:44:45Z",
-      "categories": [
-        "cs.DC"
-      ],
-      "abs_url": "https://arxiv.org/abs/2612.15731v1",
-      "pdf_url": "https://arxiv.org/pdf/2612.15731v1",
-      "comment": "",
-      "journal_ref": "",
-      "topics": [
-        "LLM Serving",
-        "Sparsity / MoE",
-        "Long Context"
-      ],
-      "primary_topic": "LLM Serving",
-      "age_days": 10,
-      "quality": {
-        "score": 79,
-        "tier": "B",
-        "label": "较高",
-        "stars": 4,
-        "verdict": "问题重要且方案完整，但严谨性证据仍待加强。",
-        "pros": [
-          "瞄准细粒度异构推理部署痛点，系统目标契合前沿趋势",
-          "同时覆盖抽象、映射搜索与统一运行时，并展示跨平台收益"
-        ],
-        "cons": [
-          "摘要缺少关键实验细节与统计严谨性信息，泛化与最优性证明有限"
-        ],
-        "dimensions": {
-          "novelty": 4,
-          "significance": 4,
-          "rigor": 3,
-          "clarity": 4
-        },
-        "source": "llm",
-        "model": "gpt-5.3-codex"
-      },
-      "title_zh": "HeteroLLM：细粒度分解 LLM 推理的高效部署框架",
-      "summary_zh": "代理LLM工作负载中的长上下文技术，例如稀疏注意力、检索增强生成（RAG）和循环模型，在细粒度子计算中引入了计算异构性，而新兴系统将密集的、以计算为中心的硬件（例如GPU）与数据流、以SRAM为中心的硬件（例如FPGA）配对。这激发了预填充-解码分离之外的细粒度分类推理。之前的工作展示了其潜力，但依赖于手动部署，需要大量特定于设备的代码，这使得集成到 LLM 服务框架中并限制其只能用于特定的异构系统具有挑战性。我们提出了 HeteroLLM，这是一个自动化部署的框架，它具有 (1) 用于开发的内存处理管道 (MPP) 编程抽象，以及用于部署的 Pythonic 接口；(2) 一个建模和分析引导的浏览器，可找到最佳映射，同时减少不必要的开发；(3) 跨设备动态调度的统一运行时。与手动部署相比，HeteroLLM 在保持或提高性能的同时需要减少 $3.5\\sim 63\\times$ 的代码行。它涵盖三个级别的集成，在 PCIe 连接的 GPU-FPGA 系统上，与以 GPU 为中心的基准相比，可实现高达 1.66\\times$ 的加速和 $1.17\\sim2.70\\times$ 的能耗，在以太网连接的 AWS G6E + F2 实例上实现高达 2.5\\times$ 的加速，在 AWS Trainium 异构 ASIC 上实现高达 $1.14\\times$ 的加速。"
     }
   ]
 }
